@@ -315,7 +315,7 @@ const GlobalTokens: React.FC = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: `${space.sm}px 0`,
+        padding: `${space.xs}px 0`,
         marginBottom: '0',
       },
       themeLabel: {
@@ -323,7 +323,7 @@ const GlobalTokens: React.FC = () => {
         color: c.text,
         padding: `2px ${space.sm}px`,
         borderRadius: radius.sm,
-        fontSize: font.size.lg,
+        fontSize: font.size.md,
       },
       headerContainer: {
         display: 'flex',
@@ -359,7 +359,7 @@ const GlobalTokens: React.FC = () => {
   
   return (
     <div style={{
-      padding: space.lg,
+      padding: `${space.md}px ${space.lg}px`,
       color: c.text,
       display: 'flex',
       flexDirection: 'column',
@@ -367,8 +367,8 @@ const GlobalTokens: React.FC = () => {
     }}>
       {/* Info bar */}
       <div style={styles.infoBar}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ fontWeight: 500, fontSize: '14px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+          <div style={{ fontWeight: 500, fontSize: font.size.md, whiteSpace: 'nowrap' }}>
             {isEditingCollectionName ? (
               <TextInput
                 value={editingCollectionName}
@@ -417,33 +417,33 @@ const GlobalTokens: React.FC = () => {
           </div>
         </div>
         
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           {/* Theme Toggle */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ 
-              fontSize: '14px', 
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{
+              fontSize: font.size.md,
               fontWeight: 500,
               filter: theme === 'dark' ? 'grayscale(100%)' : 'none',
               opacity: theme === 'dark' ? 0.5 : 1
             }}>☀️</span>
-            <Toggle 
+            <Toggle
               isChecked={theme === 'dark'}
               onChange={handleThemeToggle}
               isDarkTheme={theme === 'dark'}
             />
-            <span style={{ 
-              fontSize: '14px', 
+            <span style={{
+              fontSize: font.size.md,
               fontWeight: 500,
               filter: theme === 'light' ? 'grayscale(100%)' : 'none',
               opacity: theme === 'light' ? 0.5 : 1
             }}>🌙</span>
           </div>
 
-          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 24, alignSelf: 'center' }} />
+          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 20, alignSelf: 'center' }} />
 
           {/* Manual Mode Toggle */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '14px', fontWeight: 500 }}>Manual:</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ fontSize: font.size.sm, fontWeight: 500 }}>Manual</span>
             <Toggle
               isChecked={manualMode}
               onChange={handleManualToggle}
@@ -451,11 +451,11 @@ const GlobalTokens: React.FC = () => {
             />
           </div>
 
-          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 24, alignSelf: 'center' }} />
+          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 20, alignSelf: 'center' }} />
 
           {/* A11Y Mode Checkbox */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '14px', fontWeight: 500 }}>A11Y:</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ fontSize: font.size.sm, fontWeight: 500 }}>A11Y</span>
             <Toggle
               isChecked={a11yMode}
               onChange={handleA11yToggle}
@@ -463,11 +463,11 @@ const GlobalTokens: React.FC = () => {
             />
           </div>
 
-          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 24, alignSelf: 'center' }} />
+          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 20, alignSelf: 'center' }} />
 
           {/* Shade count controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: font.size.lg, fontWeight: font.weight.medium, marginRight: '4px' }}>Shades:</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ fontSize: font.size.sm, fontWeight: font.weight.medium, marginRight: '2px' }}>Shades</span>
             <IconButton
               isDarkTheme={isDark}
               size={24}
@@ -491,7 +491,7 @@ const GlobalTokens: React.FC = () => {
             </IconButton>
           </div>
           
-          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 24, alignSelf: 'center' }} />
+          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 20, alignSelf: 'center' }} />
           
           {/* Add palette button */}
           <Button variant="secondary" size="sm" isDarkTheme={isDark} onClick={handleAddPalette}>
@@ -501,7 +501,7 @@ const GlobalTokens: React.FC = () => {
       </div>
       
       {/* Line separator after info bar */}
-      <Divider isDarkTheme={isDark} spacing={8} />
+      <Divider isDarkTheme={isDark} spacing={6} />
       
       {/* Column headers */}
       <div style={styles.headerContainer}>
