@@ -1,0 +1,89 @@
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 14px;
+  color: #333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Global styles */
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+  position: absolute;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Dark theme scrollbar */
+body[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+body[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Floating scroll style for containers */
+.scroll-container {
+  scrollbar-width: thin;
+  -ms-overflow-style: -ms-autohiding-scrollbar;
+  overflow: overlay !important;  /* Makes scrollbar float on top of content in supported browsers */
+  position: relative;
+  height: 100%;
+}
+
+/* Hide scrollbar by default and show on hover */
+.scroll-container::-webkit-scrollbar {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.scroll-container:hover::-webkit-scrollbar {
+  opacity: 1;
+}
+
+/* Fixed position for scrollbars in containers */
+.scroll-container::-webkit-scrollbar {
+  position: absolute;
+  right: 0;
+}
+
+/* Firefox specific scrollbar style */
+@supports (scrollbar-width: thin) {
+  .scroll-container {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+  }
+  
+  body[data-theme="dark"] .scroll-container {
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  }
+} 

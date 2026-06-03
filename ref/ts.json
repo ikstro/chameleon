@@ -1,0 +1,3912 @@
+{
+  "$metadata": {
+    "tokenSetOrder": {
+      "0": {
+        "value": "Global Colors.Lightrere",
+        "type": "other"
+      },
+      "1": {
+        "value": "Global Colors.Dark",
+        "type": "other"
+      }
+    },
+    "paletteOrder": {
+      "Lightrere": {
+        "0": {
+          "value": "4",
+          "type": "other"
+        },
+        "1": {
+          "value": "3",
+          "type": "other"
+        },
+        "2": {
+          "value": "tertiary",
+          "type": "other"
+        },
+        "3": {
+          "value": "positive",
+          "type": "other"
+        },
+        "4": {
+          "value": "32",
+          "type": "other"
+        },
+        "5": {
+          "value": "1",
+          "type": "other"
+        },
+        "6": {
+          "value": "attention",
+          "type": "other"
+        },
+        "7": {
+          "value": "info",
+          "type": "other"
+        },
+        "8": {
+          "value": "system",
+          "type": "other"
+        },
+        "9": {
+          "value": "neutral",
+          "type": "other"
+        },
+        "10": {
+          "value": "New Palette",
+          "type": "other"
+        },
+        "11": {
+          "value": "New Palette",
+          "type": "other"
+        }
+      },
+      "Dark": {
+        "0": {
+          "value": "4",
+          "type": "other"
+        },
+        "1": {
+          "value": "3",
+          "type": "other"
+        },
+        "2": {
+          "value": "tertiary",
+          "type": "other"
+        },
+        "3": {
+          "value": "positive",
+          "type": "other"
+        },
+        "4": {
+          "value": "32",
+          "type": "other"
+        },
+        "5": {
+          "value": "1",
+          "type": "other"
+        },
+        "6": {
+          "value": "attention",
+          "type": "other"
+        },
+        "7": {
+          "value": "info",
+          "type": "other"
+        },
+        "8": {
+          "value": "system",
+          "type": "other"
+        },
+        "9": {
+          "value": "neutral",
+          "type": "other"
+        },
+        "10": {
+          "value": "New Palette",
+          "type": "other"
+        },
+        "11": {
+          "value": "New Palette",
+          "type": "other"
+        }
+      }
+    },
+    "shadeOrder": {
+      "Lightrere": {
+        "1": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "3": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "4": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "32": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "tertiary": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "positive": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "attention": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "info": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "system": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "neutral": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "New Palette": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "700",
+            "type": "other"
+          },
+          "8": {
+            "value": "800",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        }
+      },
+      "Dark": {
+        "1": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "3": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "4": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "32": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "tertiary": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "positive": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "attention": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "info": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "system": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "neutral": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "70",
+            "type": "other"
+          },
+          "8": {
+            "value": "80rere0",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        },
+        "New Palette": {
+          "0": {
+            "value": "50",
+            "type": "other"
+          },
+          "1": {
+            "value": "100",
+            "type": "other"
+          },
+          "2": {
+            "value": "200",
+            "type": "other"
+          },
+          "3": {
+            "value": "300",
+            "type": "other"
+          },
+          "4": {
+            "value": "400",
+            "type": "other"
+          },
+          "5": {
+            "value": "500",
+            "type": "other"
+          },
+          "6": {
+            "value": "600",
+            "type": "other"
+          },
+          "7": {
+            "value": "700",
+            "type": "other"
+          },
+          "8": {
+            "value": "800",
+            "type": "other"
+          },
+          "9": {
+            "value": "900",
+            "type": "other"
+          },
+          "10": {
+            "value": "950",
+            "type": "other"
+          },
+          "11": {
+            "value": "1000",
+            "type": "other"
+          }
+        }
+      }
+    }
+  },
+  "Global Colors": {
+    "Lightrere": {
+      "1": {
+        "50": {
+          "type": "color",
+          "value": "#fef3e7",
+          "description": "Lightrere 1 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fef3e7"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#e07400",
+          "description": "Lightrere 1 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#e07400"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#fbd5ad",
+          "description": "Lightrere 1 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fbd5ad"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#fcc183",
+          "description": "Lightrere 1 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fcc183"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#fbb060",
+          "description": "Lightrere 1 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fbb060"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#ff9c33",
+          "description": "Lightrere 1 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#ff9c33"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#ff8b0f",
+          "description": "Lightrere 1 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#ff8b0f"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#ff8400",
+          "description": "Base: #ff8400",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#ff8400"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#a35400",
+          "description": "Lightrere 1 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#a35400"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#854500",
+          "description": "Lightrere 1 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#854500"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#663500",
+          "description": "Lightrere 1 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#663500"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#c26400",
+          "description": "Lightrere 1 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#c26400"
+          }
+        }
+      },
+      "3": {
+        "50": {
+          "type": "color",
+          "value": "#f0e9fc",
+          "description": "Lightrere 3 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#f0e9fc"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#560ed2",
+          "description": "Lightrere 3 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#560ed2"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#dacaf7",
+          "description": "Lightrere 3 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#dacaf7"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#c1a4f4",
+          "description": "Lightrere 3 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#c1a4f4"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#ac84f0",
+          "description": "Lightrere 3 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#ac84f0"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#925cf0",
+          "description": "Lightrere 3 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#925cf0"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#7c3bed",
+          "description": "Lightrere 3 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#7c3bed"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#6316e9",
+          "description": "Base: #6316e9",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#6316e9"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#350981",
+          "description": "Lightrere 3 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#350981"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#290566",
+          "description": "Lightrere 3 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#290566"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#1d0349",
+          "description": "Lightrere 3 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#1d0349"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#410b9d",
+          "description": "Lightrere 3 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#410b9d"
+          }
+        }
+      },
+      "4": {
+        "50": {
+          "type": "color",
+          "value": "#e7f0fe",
+          "description": "Lightrere 4 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#e7f0fe"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#0056e0",
+          "description": "Lightrere 4 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0056e0"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#c5dafc",
+          "description": "Lightrere 4 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#c5dafc"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#9cc1fc",
+          "description": "Lightrere 4 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#9cc1fc"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#79abfc",
+          "description": "Lightrere 4 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#79abfc"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#4d91ff",
+          "description": "Lightrere 4 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#4d91ff"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#297bff",
+          "description": "Lightrere 4 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#297bff"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#0062ff",
+          "description": "Base: #0062ff",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#0062ff"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#003fa3",
+          "description": "Lightrere 4 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#003fa3"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#003385",
+          "description": "Lightrere 4 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#003385"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#002766",
+          "description": "Lightrere 4 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#002766"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#004ac2",
+          "description": "Lightrere 4 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#004ac2"
+          }
+        }
+      },
+      "32": {
+        "50": {
+          "type": "color",
+          "value": "#fce9e9",
+          "description": "Lightrere 32 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fce9e9"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#d20e0e",
+          "description": "Lightrere 32 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#d20e0e"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#f7caca",
+          "description": "Lightrere 32 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#f7caca"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#f4a4a4",
+          "description": "Lightrere 32 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#f4a4a4"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#f08484",
+          "description": "Lightrere 32 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#f08484"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#f05c5c",
+          "description": "Lightrere 32 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#f05c5c"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#ed3b3b",
+          "description": "Lightrere 32 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#ed3b3b"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#e91616",
+          "description": "Base: #e91616",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#e91616"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#990a0a",
+          "description": "Lightrere 32 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#990a0a"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#7f0606",
+          "description": "Lightrere 32 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#7f0606"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#620404",
+          "description": "Lightrere 32 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#620404"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#b50c0c",
+          "description": "Lightrere 32 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#b50c0c"
+          }
+        }
+      },
+      "tertiary": {
+        "50": {
+          "type": "color",
+          "value": "#e8f6fc",
+          "description": "Lightrere tertiary 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#e8f6fc"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#0b99d6",
+          "description": "Lightrere tertiary 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0b99d6"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#b2e1f5",
+          "description": "Lightrere tertiary 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#b2e1f5"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#8bd4f4",
+          "description": "Lightrere tertiary 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#8bd4f4"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#6ac8f0",
+          "description": "Lightrere tertiary 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#6ac8f0"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#41bcf1",
+          "description": "Lightrere tertiary 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#41bcf1"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#20b0ee",
+          "description": "Lightrere tertiary 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#20b0ee"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#12abed",
+          "description": "Base: #12abed",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#12abed"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#086f9b",
+          "description": "Lightrere tertiary 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#086f9b"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#045b81",
+          "description": "Lightrere tertiary 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#045b81"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#034663",
+          "description": "Lightrere tertiary 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#034663"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#0984b8",
+          "description": "Lightrere tertiary 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0984b8"
+          }
+        }
+      },
+      "positive": {
+        "50": {
+          "type": "color",
+          "value": "#f1f8ed",
+          "description": "Lightrere positive 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#f1f8ed"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#63aa36",
+          "description": "Lightrere positive 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#63aa36"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#cfe7c1",
+          "description": "Lightrere positive 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#cfe7c1"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#b8dda1",
+          "description": "Lightrere positive 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#b8dda1"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#a4d487",
+          "description": "Lightrere positive 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#a4d487"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#8dcb67",
+          "description": "Lightrere positive 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#8dcb67"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#79c24c",
+          "description": "Lightrere positive 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#79c24c"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#71be41",
+          "description": "Base: #71be41",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#71be41"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#487c28",
+          "description": "Lightrere positive 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#487c28"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#3a661f",
+          "description": "Lightrere positive 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#3a661f"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#2d4e18",
+          "description": "Lightrere positive 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#2d4e18"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#55932f",
+          "description": "Lightrere positive 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#55932f"
+          }
+        }
+      },
+      "attention": {
+        "50": {
+          "type": "color",
+          "value": "#fef7e7",
+          "description": "Lightrere attention 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fef7e7"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#e09d00",
+          "description": "Lightrere attention 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#e09d00"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#fbe3ad",
+          "description": "Lightrere attention 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fbe3ad"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#fcd783",
+          "description": "Lightrere attention 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fcd783"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#fbcc60",
+          "description": "Lightrere attention 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fbcc60"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#ffc233",
+          "description": "Lightrere attention 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#ffc233"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#ffb70f",
+          "description": "Lightrere attention 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#ffb70f"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#ffb300",
+          "description": "Base: #ffb300",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#ffb300"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#a37200",
+          "description": "Lightrere attention 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#a37200"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#855d00",
+          "description": "Lightrere attention 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#855d00"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#664700",
+          "description": "Lightrere attention 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#664700"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#c28800",
+          "description": "Lightrere attention 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#c28800"
+          }
+        }
+      },
+      "info": {
+        "50": {
+          "type": "color",
+          "value": "#e7f0fe",
+          "description": "Lightrere info 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#e7f0fe"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#0056e0",
+          "description": "Lightrere info 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0056e0"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#c5dafc",
+          "description": "Lightrere info 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#c5dafc"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#9cc1fc",
+          "description": "Lightrere info 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#9cc1fc"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#79abfc",
+          "description": "Lightrere info 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#79abfc"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#4d91ff",
+          "description": "Lightrere info 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#4d91ff"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#297bff",
+          "description": "Lightrere info 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#297bff"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#0062ff",
+          "description": "Base: #0062ff",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#0062ff"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#003fa3",
+          "description": "Lightrere info 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#003fa3"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#003385",
+          "description": "Lightrere info 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#003385"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#002766",
+          "description": "Lightrere info 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#002766"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#004ac2",
+          "description": "Lightrere info 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#004ac2"
+          }
+        }
+      },
+      "system": {
+        "50": {
+          "type": "color",
+          "value": "#e7f0fe",
+          "description": "Lightrere system 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#e7f0fe"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#0056e0",
+          "description": "Lightrere system 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0056e0"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#c5dafc",
+          "description": "Lightrere system 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#c5dafc"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#9cc1fc",
+          "description": "Lightrere system 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#9cc1fc"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#79abfc",
+          "description": "Lightrere system 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#79abfc"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#4d91ff",
+          "description": "Lightrere system 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#4d91ff"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#297bff",
+          "description": "Lightrere system 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#297bff"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#0062ff",
+          "description": "Base: #0062ff",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#0062ff"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#003fa3",
+          "description": "Lightrere system 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#003fa3"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#003385",
+          "description": "Lightrere system 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#003385"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#002766",
+          "description": "Lightrere system 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#002766"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#004ac2",
+          "description": "Lightrere system 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#004ac2"
+          }
+        }
+      },
+      "neutral": {
+        "50": {
+          "type": "color",
+          "value": "#f2f2f2",
+          "description": "Lightrere neutral 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#f2f2f2"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#707070",
+          "description": "Lightrere neutral 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#707070"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#d4d4d4",
+          "description": "Lightrere neutral 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#d4d4d4"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#bfbfbf",
+          "description": "Lightrere neutral 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#bfbfbf"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#adadad",
+          "description": "Lightrere neutral 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#adadad"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#999999",
+          "description": "Lightrere neutral 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#999999"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#878787",
+          "description": "Lightrere neutral 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#878787"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#808080",
+          "description": "Base: #808080",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#808080"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#525252",
+          "description": "Lightrere neutral 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#525252"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#424242",
+          "description": "Lightrere neutral 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#424242"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#333333",
+          "description": "Lightrere neutral 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#333333"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#616161",
+          "description": "Lightrere neutral 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#616161"
+          }
+        }
+      },
+      "New Palette": {
+        "50": {
+          "type": "color",
+          "value": "#e8f0fd",
+          "description": "Lightrere New Palette 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#e8f0fd"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#b5cef8",
+          "description": "Lightrere New Palette 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#b5cef8"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#97bcf7",
+          "description": "Lightrere New Palette 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#97bcf7"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#7facf5",
+          "description": "Lightrere New Palette 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#7facf5"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#629af3",
+          "description": "Lightrere New Palette 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#629af3"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#4186f6",
+          "description": "Lightrere New Palette 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#4186f6"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#3b82f6",
+          "description": "Base: #3b82f6",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#3b82f6"
+          }
+        },
+        "700": {
+          "type": "color",
+          "value": "#1f71f4",
+          "description": "Lightrere New Palette 700",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#1f71f4"
+          }
+        },
+        "800": {
+          "type": "color",
+          "value": "#055fef",
+          "description": "Lightrere New Palette 800",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#055fef"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#0553d1",
+          "description": "Lightrere New Palette 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0553d1"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#0447b4",
+          "description": "Lightrere New Palette 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0447b4"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#033b96",
+          "description": "Lightrere New Palette 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#033b96"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "1": {
+        "50": {
+          "type": "color",
+          "value": "#4d2800",
+          "description": "Dark 1 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#4d2800"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#fe972a",
+          "description": "Dark 1 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fe972a"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#6b3700",
+          "description": "Dark 1 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#6b3700"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#8a4700",
+          "description": "Dark 1 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#8a4700"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#a85700",
+          "description": "Dark 1 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#a85700"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#c26400",
+          "description": "Dark 1 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#c26400"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#e07400",
+          "description": "Dark 1 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#e07400"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#ff8400",
+          "description": "Base: #ff8400",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#ff8400"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#fdbf7c",
+          "description": "Dark 1 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fdbf7c"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#fdd3a5",
+          "description": "Dark 1 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fdd3a5"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#fee6cd",
+          "description": "Dark 1 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fee6cd"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#fdab53",
+          "description": "Dark 1 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fdab53"
+          }
+        }
+      },
+      "3": {
+        "50": {
+          "type": "color",
+          "value": "#1d024b",
+          "description": "Dark 3 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#1d024b"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#7c3cec",
+          "description": "Dark 3 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#7c3cec"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#280468",
+          "description": "Dark 3 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#280468"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#340684",
+          "description": "Dark 3 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#340684"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#40099f",
+          "description": "Dark 3 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#40099f"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#4a0cb5",
+          "description": "Dark 3 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#4a0cb5"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#5711d0",
+          "description": "Dark 3 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#5711d0"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#6316e9",
+          "description": "Base: #6316e9",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#6316e9"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#ae87f2",
+          "description": "Dark 3 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#ae87f2"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#c7adf6",
+          "description": "Dark 3 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#c7adf6"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#e0d1fa",
+          "description": "Dark 3 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#e0d1fa"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#9562ef",
+          "description": "Dark 3 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#9562ef"
+          }
+        }
+      },
+      "4": {
+        "50": {
+          "type": "color",
+          "value": "#001d4d",
+          "description": "Dark 4 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#001d4d"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#2a7bfe",
+          "description": "Dark 4 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#2a7bfe"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#00296b",
+          "description": "Dark 4 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#00296b"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#00358a",
+          "description": "Dark 4 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#00358a"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#0041a8",
+          "description": "Dark 4 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0041a8"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#004ac2",
+          "description": "Dark 4 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#004ac2"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#0056e0",
+          "description": "Dark 4 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0056e0"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#0062ff",
+          "description": "Base: #0062ff",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#0062ff"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#7caefd",
+          "description": "Dark 4 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#7caefd"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#a5c7fd",
+          "description": "Dark 4 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#a5c7fd"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#cde0fe",
+          "description": "Dark 4 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#cde0fe"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#5394fd",
+          "description": "Dark 4 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#5394fd"
+          }
+        }
+      },
+      "32": {
+        "50": {
+          "type": "color",
+          "value": "#4b0202",
+          "description": "Dark 32 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#4b0202"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#ec3c3c",
+          "description": "Dark 32 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#ec3c3c"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#680404",
+          "description": "Dark 32 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#680404"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#840606",
+          "description": "Dark 32 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#840606"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#9f0909",
+          "description": "Dark 32 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#9f0909"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#b50c0c",
+          "description": "Dark 32 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#b50c0c"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#d01111",
+          "description": "Dark 32 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#d01111"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#e91616",
+          "description": "Base: #e91616",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#e91616"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#f28787",
+          "description": "Dark 32 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#f28787"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#f6adad",
+          "description": "Dark 32 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#f6adad"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#fad1d1",
+          "description": "Dark 32 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fad1d1"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#ef6262",
+          "description": "Dark 32 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#ef6262"
+          }
+        }
+      },
+      "tertiary": {
+        "50": {
+          "type": "color",
+          "value": "#00354c",
+          "description": "Dark tertiary 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#00354c"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#39b8ef",
+          "description": "Dark tertiary 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#39b8ef"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#024a69",
+          "description": "Dark tertiary 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#024a69"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#045f86",
+          "description": "Dark tertiary 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#045f86"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#0673a2",
+          "description": "Dark tertiary 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0673a2"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#0984b8",
+          "description": "Dark tertiary 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0984b8"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#0d98d3",
+          "description": "Dark tertiary 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0d98d3"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#12abed",
+          "description": "Base: #12abed",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#12abed"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#85d3f4",
+          "description": "Dark tertiary 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#85d3f4"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#abe0f7",
+          "description": "Dark tertiary 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#abe0f7"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#d1eefa",
+          "description": "Dark tertiary 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#d1eefa"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#5fc6f1",
+          "description": "Dark tertiary 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#5fc6f1"
+          }
+        }
+      },
+      "positive": {
+        "50": {
+          "type": "color",
+          "value": "#213c11",
+          "description": "Dark positive 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#213c11"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#88c860",
+          "description": "Dark positive 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#88c860"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#2f5318",
+          "description": "Dark positive 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#2f5318"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#3c6a20",
+          "description": "Dark positive 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#3c6a20"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#4a8028",
+          "description": "Dark positive 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#4a8028"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#55932f",
+          "description": "Dark positive 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#55932f"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#63a938",
+          "description": "Dark positive 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#63a938"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#71be41",
+          "description": "Base: #71be41",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#71be41"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#b5dc9d",
+          "description": "Dark positive 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#b5dc9d"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#cce7bc",
+          "description": "Dark positive 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#cce7bc"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#e3f1da",
+          "description": "Dark positive 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#e3f1da"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#9fd27f",
+          "description": "Dark positive 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#9fd27f"
+          }
+        }
+      },
+      "attention": {
+        "50": {
+          "type": "color",
+          "value": "#4d3600",
+          "description": "Dark attention 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#4d3600"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#febe2a",
+          "description": "Dark attention 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#febe2a"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#6b4b00",
+          "description": "Dark attention 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#6b4b00"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#8a6000",
+          "description": "Dark attention 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#8a6000"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#a87600",
+          "description": "Dark attention 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#a87600"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#c28800",
+          "description": "Dark attention 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#c28800"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#e09d00",
+          "description": "Dark attention 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#e09d00"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#ffb300",
+          "description": "Base: #ffb300",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#ffb300"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#fdd67c",
+          "description": "Dark attention 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fdd67c"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#fde3a5",
+          "description": "Dark attention 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fde3a5"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#feefcd",
+          "description": "Dark attention 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#feefcd"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#fdca53",
+          "description": "Dark attention 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#fdca53"
+          }
+        }
+      },
+      "info": {
+        "50": {
+          "type": "color",
+          "value": "#001d4d",
+          "description": "Dark info 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#001d4d"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#2a7bfe",
+          "description": "Dark info 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#2a7bfe"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#00296b",
+          "description": "Dark info 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#00296b"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#00358a",
+          "description": "Dark info 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#00358a"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#0041a8",
+          "description": "Dark info 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0041a8"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#004ac2",
+          "description": "Dark info 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#004ac2"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#0056e0",
+          "description": "Dark info 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0056e0"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#0062ff",
+          "description": "Base: #0062ff",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#0062ff"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#7caefd",
+          "description": "Dark info 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#7caefd"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#a5c7fd",
+          "description": "Dark info 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#a5c7fd"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#cde0fe",
+          "description": "Dark info 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#cde0fe"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#5394fd",
+          "description": "Dark info 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#5394fd"
+          }
+        }
+      },
+      "system": {
+        "50": {
+          "type": "color",
+          "value": "#001d4d",
+          "description": "Dark system 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#001d4d"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#2a7bfe",
+          "description": "Dark system 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#2a7bfe"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#00296b",
+          "description": "Dark system 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#00296b"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#00358a",
+          "description": "Dark system 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#00358a"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#0041a8",
+          "description": "Dark system 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0041a8"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#004ac2",
+          "description": "Dark system 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#004ac2"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#0056e0",
+          "description": "Dark system 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0056e0"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#0062ff",
+          "description": "Base: #0062ff",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#0062ff"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#7caefd",
+          "description": "Dark system 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#7caefd"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#a5c7fd",
+          "description": "Dark system 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#a5c7fd"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#cde0fe",
+          "description": "Dark system 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#cde0fe"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#5394fd",
+          "description": "Dark system 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#5394fd"
+          }
+        }
+      },
+      "neutral": {
+        "50": {
+          "type": "color",
+          "value": "#262626",
+          "description": "Dark neutral 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#262626"
+          }
+        },
+        "70": {
+          "type": "color",
+          "value": "#949494",
+          "description": "Dark neutral 70",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#949494"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#363636",
+          "description": "Dark neutral 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#363636"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#454545",
+          "description": "Dark neutral 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#454545"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#545454",
+          "description": "Dark neutral 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#545454"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#616161",
+          "description": "Dark neutral 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#616161"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#707070",
+          "description": "Dark neutral 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#707070"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#808080",
+          "description": "Base: #808080",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#808080"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#bdbdbd",
+          "description": "Dark neutral 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#bdbdbd"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#d1d1d1",
+          "description": "Dark neutral 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#d1d1d1"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#e6e6e6",
+          "description": "Dark neutral 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#e6e6e6"
+          }
+        },
+        "80rere0": {
+          "type": "color",
+          "value": "#a8a8a8",
+          "description": "Dark neutral 80rere0",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#a8a8a8"
+          }
+        }
+      },
+      "New Palette": {
+        "50": {
+          "type": "color",
+          "value": "#003180",
+          "description": "Dark New Palette 50",
+          "originalIndex": 0,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#003180"
+          }
+        },
+        "100": {
+          "type": "color",
+          "value": "#003d9e",
+          "description": "Dark New Palette 100",
+          "originalIndex": 1,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#003d9e"
+          }
+        },
+        "200": {
+          "type": "color",
+          "value": "#0048bd",
+          "description": "Dark New Palette 200",
+          "originalIndex": 2,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0048bd"
+          }
+        },
+        "300": {
+          "type": "color",
+          "value": "#0255d9",
+          "description": "Dark New Palette 300",
+          "originalIndex": 3,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#0255d9"
+          }
+        },
+        "400": {
+          "type": "color",
+          "value": "#055fef",
+          "description": "Dark New Palette 400",
+          "originalIndex": 4,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#055fef"
+          }
+        },
+        "500": {
+          "type": "color",
+          "value": "#1c70f7",
+          "description": "Dark New Palette 500",
+          "originalIndex": 5,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#1c70f7"
+          }
+        },
+        "600": {
+          "type": "color",
+          "value": "#3b82f6",
+          "description": "Base: #3b82f6",
+          "originalIndex": 6,
+          "metadata": {
+            "isBase": true,
+            "originalHex": "#3b82f6"
+          }
+        },
+        "700": {
+          "type": "color",
+          "value": "#5a96f6",
+          "description": "Dark New Palette 700",
+          "originalIndex": 7,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#5a96f6"
+          }
+        },
+        "800": {
+          "type": "color",
+          "value": "#78a9f7",
+          "description": "Dark New Palette 800",
+          "originalIndex": 8,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#78a9f7"
+          }
+        },
+        "900": {
+          "type": "color",
+          "value": "#95bbf8",
+          "description": "Dark New Palette 900",
+          "originalIndex": 9,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#95bbf8"
+          }
+        },
+        "950": {
+          "type": "color",
+          "value": "#b3cefa",
+          "description": "Dark New Palette 950",
+          "originalIndex": 10,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#b3cefa"
+          }
+        },
+        "1000": {
+          "type": "color",
+          "value": "#cfe0fc",
+          "description": "Dark New Palette 1000",
+          "originalIndex": 11,
+          "metadata": {
+            "isBase": false,
+            "originalHex": "#cfe0fc"
+          }
+        }
+      }
+    }
+  }
+}

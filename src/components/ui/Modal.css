@@ -1,0 +1,215 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  width: 460px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal.dark {
+  background-color: #1E1E1E;
+  color: #fff;
+}
+
+.modal-header {
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dark .modal-header {
+  border-bottom: 1px solid #3C3C3C;
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  color: #666;
+  padding: 0;
+  margin: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark .modal-close {
+  color: #FFFFFF;
+}
+
+.modal-content {
+  padding: 16px;
+  overflow-y: auto;
+  max-height: 520px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  border-top: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dark .modal-actions {
+  border-top: none;
+}
+
+.section-title {
+  display: inline;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #666;
+}
+
+.dark .section-title {
+  color: #ccc;
+}
+
+.collection-container {
+  margin-bottom: 16px;
+}
+
+.collection-header {
+  display: flex;
+  align-items: center;
+  height: 24px;
+}
+
+.checkbox-label {
+  margin-left: 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.label-secondary {
+  color: #888;
+  font-weight: normal;
+}
+
+.dark .label-secondary {
+  color: #bbb;
+}
+
+.themes-container {
+  margin-left: 24px;
+  margin-top: 8px;
+}
+
+.theme-checkbox {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  margin-bottom: 8px;
+}
+
+/* Стили для чекбоксов */
+input[type="checkbox"] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  position: relative;
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  background-color: transparent;
+  margin-right: 8px;
+}
+
+.dark input[type="checkbox"] {
+  border: 1px solid #3C3C3C;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #0C8CE9; /* для светлой темы */
+  border-color: #0C8CE9;
+  position: relative;
+}
+
+.dark input[type="checkbox"]:checked {
+  background-color: #0C8CE9; /* используем тот же синий цвет для темной темы */
+  border-color: #0C8CE9;
+}
+
+input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Стили для кнопок в модальном окне */
+.modal-actions button,
+.modal-actions .primary {
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.modal-actions button.primary,
+.modal-actions .primary {
+  background-color: #0C8CE9; /* используем тот же цвет, что и в основном интерфейсе */
+  color: white;
+  border: none;
+}
+
+.dark .modal-actions button.primary,
+.dark .modal-actions .primary {
+  background-color: #0C8CE9; /* используем тот же цвет и для темной темы */
+}
+
+.modal-actions button.secondary {
+  background-color: transparent;
+  color: #333;
+  border: 1px solid #d1d5db;
+}
+
+.dark .modal-actions button.secondary {
+  color: #fff;
+  border-color: #3C3C3C;
+}
+
+/* Убираем hover-эффекты */
+.modal-actions button:hover {
+  opacity: 1;
+} 
