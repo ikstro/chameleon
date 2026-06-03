@@ -449,8 +449,12 @@ const GlobalTokens: React.FC = () => {
           {/* Theme Toggle */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <span style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              height: 16,
+              lineHeight: 1,
               fontSize: font.size.md,
-              fontWeight: 500,
               filter: theme === 'dark' ? 'grayscale(100%)' : 'none',
               opacity: theme === 'dark' ? 0.5 : 1
             }}>☀️</span>
@@ -460,8 +464,12 @@ const GlobalTokens: React.FC = () => {
               isDarkTheme={theme === 'dark'}
             />
             <span style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              height: 16,
+              lineHeight: 1,
               fontSize: font.size.md,
-              fontWeight: 500,
               filter: theme === 'light' ? 'grayscale(100%)' : 'none',
               opacity: theme === 'light' ? 0.5 : 1
             }}>🌙</span>
