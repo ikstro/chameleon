@@ -407,6 +407,7 @@ const GlobalTokens: React.FC = () => {
                 className="cham-editable"
                 onClick={handleCollectionNameClick}
                 title="Click to rename collection"
+                style={styles.themeLabel}
               >
                 {editingCollectionName}
                 {pencilIcon}
@@ -571,6 +572,9 @@ const GlobalTokens: React.FC = () => {
           ))}
         </div>
         
+        {/* Reserved space for the manual-mode reset slot (mirrors the rows) */}
+        {manualMode && <div style={{ width: '24px', marginLeft: '6px', flexShrink: 0 }}></div>}
+
         {/* Empty space for delete button */}
         <div style={{ width: '24px', marginLeft: '6px', flexShrink: 0 }}></div>
       </div>
