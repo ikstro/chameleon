@@ -305,6 +305,11 @@ const GlobalTokens: React.FC = () => {
   const handleToggleShadeLock = (paletteId: string, shadeIndex: number) => {
     globalTokenActions.toggleShadeLock(paletteId, shadeIndex);
   };
+
+  // Manual mode: reset a whole row to default (clear locks in the active theme)
+  const handleResetLocks = (paletteId: string) => {
+    globalTokenActions.resetPaletteLocks(paletteId);
+  };
   
   const isDark = theme === 'dark';
   const c = getColors(isDark);
@@ -356,7 +361,25 @@ const GlobalTokens: React.FC = () => {
   };
 
   const styles = getControlStyles();
-  
+
+  // Pencil cue for editable labels — revealed on hover via .cham-editable.
+  const pencilIcon = (
+    <svg
+      className="cham-editable__pencil"
+      width="11"
+      height="11"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </svg>
+  );
+
   return (
     <div style={{
       padding: `${space.md}px ${space.lg}px`,
@@ -380,11 +403,13 @@ const GlobalTokens: React.FC = () => {
                 style={{ width: 150 }}
               />
             ) : (
-              <span 
+              <span
+                className="cham-editable"
                 onClick={handleCollectionNameClick}
-                style={{ cursor: 'pointer' }}
+                title="Click to rename collection"
               >
                 {editingCollectionName}
+                {pencilIcon}
               </span>
             )}
           </div>
@@ -404,14 +429,14 @@ const GlobalTokens: React.FC = () => {
                 style={{ width: 60 }}
               />
             ) : (
-              <span 
+              <span
+                className="cham-editable"
                 onClick={handleThemeNameClick}
-                style={{
-                  ...styles.themeLabel,
-                  cursor: 'pointer'
-                }}
+                title="Click to rename theme"
+                style={styles.themeLabel}
               >
                 {editingThemeName}
+                {pencilIcon}
               </span>
             )}
           </div>
@@ -577,6 +602,7 @@ const GlobalTokens: React.FC = () => {
             manualMode={manualMode}
             onSetShadeColor={handleSetShadeColor}
             onToggleShadeLock={handleToggleShadeLock}
+            onResetLocks={handleResetLocks}
           />
         ))}
       </ScrollContainer>

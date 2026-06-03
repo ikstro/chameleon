@@ -19,6 +19,7 @@ interface ColorPaletteRowProps {
   manualMode?: boolean;
   onSetShadeColor?: (paletteId: string, shadeIndex: number, color: string) => void;
   onToggleShadeLock?: (paletteId: string, shadeIndex: number) => void;
+  onResetLocks?: (paletteId: string) => void;
 }
 
 const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
@@ -32,9 +33,12 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
   isDarkTheme = false,
   manualMode = false,
   onSetShadeColor,
-  onToggleShadeLock
+  onToggleShadeLock,
+  onResetLocks
 }) => {
   const c = getColors(isDarkTheme);
+  // Reset is only meaningful in manual mode when the row has at least one lock.
+  const hasLocks = palette.shades.some(shade => shade.locked);
   const [isEditing, setIsEditing] = useState(false);
   const [editName, setEditName] = useState(palette.name);
   const [editingShadeIndex, setEditingShadeIndex] = useState<number | null>(null);
@@ -99,6 +103,11 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
   const handleDeleteClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     onDelete(palette.id);
+  };
+
+  const handleResetClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onResetLocks?.(palette.id);
   };
   
   const handleShadeNameClick = (index: number) => {
@@ -277,6 +286,20 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
         ))}
       </div>
       
+      {/* Reset to default — manual mode only, when the row has locks */}
+      {manualMode && hasLocks && onResetLocks && (
+        <IconButton
+          isDarkTheme={isDarkTheme}
+          size={24}
+          onClick={handleResetClick}
+          aria-label="Reset palette to default"
+          title="Reset row to default"
+          style={{ marginLeft: 6, fontSize: 15 }}
+        >
+          ↺
+        </IconButton>
+      )}
+
       {/* Delete button */}
       <IconButton
         isDarkTheme={isDarkTheme}

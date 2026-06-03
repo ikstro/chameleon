@@ -585,6 +585,56 @@ export const globalTokenActions = {
     });
 
     generateDarkTheme();
+  },
+
+  // Manual mode: reset a whole palette row to its default (algorithmic) ramp by
+  // clearing every lock in the ACTIVE theme. Locks are per-theme, so the other
+  // theme's locks are untouched.
+  resetPaletteLocks: (paletteId: string) => {
+    const store = useTokensStore.getState();
+    const theme = store.activeTheme;
+    const { shadeCount } = store.global.light;
+    const isA11yMode = store.a11yMode;
+
+    if (theme === 'dark') {
+      const palette = store.global.dark.palettes.find(p => p.id === paletteId);
+      if (!palette) return;
+      const cleared = palette.shades.map(shade => ({ ...shade, locked: false }));
+      useTokensStore.setState({
+        global: {
+          ...store.global,
+          dark: {
+            ...store.global.dark,
+            palettes: store.global.dark.palettes.map(p =>
+              p.id === paletteId ? { ...p, shades: cleared } : p
+            )
+          }
+        }
+      });
+      // Re-derive this palette's dark shades from light; other dark locks survive.
+      generateDarkTheme();
+      return;
+    }
+
+    // Light: drop all locks, regenerate a purely algorithmic ramp, then dark.
+    const palette = store.global.light.palettes.find(p => p.id === paletteId);
+    if (!palette) return;
+    const cleared = palette.shades.map(shade => ({ ...shade, locked: false }));
+    const newShades = regenerateLightShades(palette.baseColor, shadeCount, isA11yMode, cleared);
+
+    useTokensStore.setState({
+      global: {
+        ...store.global,
+        light: {
+          ...store.global.light,
+          palettes: store.global.light.palettes.map(p =>
+            p.id === paletteId ? { ...p, shades: newShades } : p
+          )
+        }
+      }
+    });
+
+    generateDarkTheme();
   }
 };
 
