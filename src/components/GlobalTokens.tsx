@@ -333,7 +333,7 @@ const GlobalTokens: React.FC = () => {
       headerContainer: {
         display: 'flex',
         alignItems: 'center',
-        padding: '4px 4px 4px 0',
+        padding: '4px 0 4px 0',
         width: '100%',
         marginBottom: space.sm,
         fontSize: font.size.sm,
@@ -353,7 +353,9 @@ const GlobalTokens: React.FC = () => {
       headerItem: {
         flexShrink: 0,
         textAlign: 'center' as const,
-        width: '24px',
+        // Match the row swatch cell width (ColorBox containerSize = 28 + 8) so
+        // the numbers sit centered over the swatches.
+        width: '36px',
         fontSize: font.size.sm,
         fontWeight: font.weight.medium,
       },
@@ -537,15 +539,18 @@ const GlobalTokens: React.FC = () => {
         </div>
         
         {/* Base color header */}
-        <div style={{ ...styles.headerColumn, marginRight: '8px', width: '24px', textAlign: 'center' }}>
+        <div style={{ ...styles.headerColumn, marginRight: '8px', width: '28px', textAlign: 'center' }}>
           Base
         </div>
-        
+
         {/* HEX header */}
-        <div style={{ ...styles.headerColumn, width: '72px', marginRight: '48px', textAlign: 'center' }}>
+        <div style={{ ...styles.headerColumn, width: '72px', marginRight: '32px', textAlign: 'center' }}>
           HEX
         </div>
-        
+
+        {/* Reserved space for the manual-mode reset slot (mirrors the rows) */}
+        {manualMode && <div style={{ width: '24px', marginRight: '8px', flexShrink: 0 }} />}
+
         {/* Shade headers */}
         <div style={styles.headerShades}>
           {shadeNames.map((name, index) => (
@@ -572,9 +577,6 @@ const GlobalTokens: React.FC = () => {
           ))}
         </div>
         
-        {/* Reserved space for the manual-mode reset slot (mirrors the rows) */}
-        {manualMode && <div style={{ width: '24px', marginLeft: '6px', flexShrink: 0 }}></div>}
-
         {/* Empty space for delete button */}
         <div style={{ width: '24px', marginLeft: '6px', flexShrink: 0 }}></div>
       </div>

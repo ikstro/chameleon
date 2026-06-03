@@ -242,7 +242,26 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
           style={{ width: '100%', background: 'transparent' }}
         />
       </div>
-      
+
+      {/* Reset slot — reserved for every row in manual mode so shades stay
+          aligned across rows; holds the ↺ button only when the row has locks. */}
+      {manualMode && (
+        <div style={{ width: 24, marginRight: 8, flexShrink: 0, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+          {hasLocks && onResetLocks && (
+            <IconButton
+              isDarkTheme={isDarkTheme}
+              size={24}
+              onClick={handleResetClick}
+              aria-label="Reset palette to default"
+              title="Reset row to default"
+              style={{ fontSize: 15 }}
+            >
+              ↺
+            </IconButton>
+          )}
+        </div>
+      )}
+
       {/* Shades */}
       <div 
         style={{ 
@@ -286,25 +305,6 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
         ))}
       </div>
       
-      {/* Reset slot — reserved for every row in manual mode so shades stay
-          aligned across rows; holds the ↺ button only when the row has locks. */}
-      {manualMode && (
-        <div style={{ width: 24, marginLeft: 6, flexShrink: 0, display: 'flex', justifyContent: 'center' }}>
-          {hasLocks && onResetLocks && (
-            <IconButton
-              isDarkTheme={isDarkTheme}
-              size={24}
-              onClick={handleResetClick}
-              aria-label="Reset palette to default"
-              title="Reset row to default"
-              style={{ fontSize: 15 }}
-            >
-              ↺
-            </IconButton>
-          )}
-        </div>
-      )}
-
       {/* Delete button */}
       <IconButton
         isDarkTheme={isDarkTheme}
