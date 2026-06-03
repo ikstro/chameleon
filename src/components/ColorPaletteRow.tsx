@@ -15,17 +15,24 @@ interface ColorPaletteRowProps {
   isSelected?: boolean;
   onRowClick?: (paletteId: string) => void;
   isDarkTheme?: boolean;
+  // Manual mode: per-shade editing (lock + manual color).
+  manualMode?: boolean;
+  onSetShadeColor?: (paletteId: string, shadeIndex: number, color: string) => void;
+  onToggleShadeLock?: (paletteId: string, shadeIndex: number) => void;
 }
 
-const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({ 
-  palette, 
-  onBaseColorChange, 
-  onNameChange, 
+const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
+  palette,
+  onBaseColorChange,
+  onNameChange,
   onDelete,
   onShadeNameChange,
   isSelected = false,
   onRowClick,
-  isDarkTheme = false
+  isDarkTheme = false,
+  manualMode = false,
+  onSetShadeColor,
+  onToggleShadeLock
 }) => {
   const c = getColors(isDarkTheme);
   const [isEditing, setIsEditing] = useState(false);
@@ -254,13 +261,17 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
               marginBottom: '2px'
             }}
           >
-            <ColorBox 
-              color={shade.value} 
+            <ColorBox
+              color={shade.value}
               size="small"
-              isBase={shade.isBase} 
+              isBase={shade.isBase}
               isLastColumn={index === palette.shades.length - 1}
               isDarkTheme={isDarkTheme}
               onColorBoxClick={onRowClick ? () => onRowClick(palette.id) : undefined}
+              manualMode={manualMode}
+              locked={shade.locked}
+              onSetColor={onSetShadeColor ? (color) => onSetShadeColor(palette.id, index, color) : undefined}
+              onToggleLock={onToggleShadeLock ? () => onToggleShadeLock(palette.id, index) : undefined}
             />
           </div>
         ))}

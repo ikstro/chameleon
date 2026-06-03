@@ -3,6 +3,7 @@ import { colord } from 'colord';
 import ReactDOM from 'react-dom';
 import { checkContrastCompliance } from '../utils/contrastChecker';
 import { getColors } from '../styles/tokens';
+import ShadeEditorPopover from './ShadeEditorPopover';
 
 interface ColorBoxProps {
   color: string;
@@ -12,6 +13,12 @@ interface ColorBoxProps {
   isDarkTheme?: boolean;
   adaptiveSize?: boolean;
   onColorBoxClick?: () => void;
+  // Manual mode: when on, clicking opens the shade editor instead of copying,
+  // and locked shades show a lock badge.
+  manualMode?: boolean;
+  locked?: boolean;
+  onSetColor?: (color: string) => void;
+  onToggleLock?: () => void;
 }
 
 // Component for rendering tooltip through portal
@@ -48,12 +55,19 @@ const ColorBox: React.FC<ColorBoxProps> = ({
   isLastColumn = false,
   isDarkTheme = false,
   adaptiveSize = false,
-  onColorBoxClick
+  onColorBoxClick,
+  manualMode = false,
+  locked = false,
+  onSetColor,
+  onToggleLock
 }) => {
   // States
   const [showTooltip, setShowTooltip] = useState(false);
   const [showCopyNotification, setShowCopyNotification] = useState(false);
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
+  const [editorAnchor, setEditorAnchor] = useState<DOMRect | null>(null);
+  // Manual mode is only actionable when the editing callbacks are wired in.
+  const isManualEditable = manualMode && !!onSetColor && !!onToggleLock;
   
   // Refs
   const boxRef = useRef<HTMLDivElement>(null);
@@ -229,6 +243,29 @@ const ColorBox: React.FC<ColorBoxProps> = ({
       zIndex: 2,
     }}></div>
   );
+
+  // Lock indicator — shown only in manual mode on pinned shades.
+  const lockBadge = manualMode && locked && (
+    <div style={{
+      position: 'absolute',
+      width: '13px',
+      height: '13px',
+      borderRadius: '50%',
+      backgroundColor: c.primary,
+      border: `1.5px solid ${c.surface}`,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      top: '0px',
+      left: '0px',
+      zIndex: 3,
+    }}>
+      <svg width="7" height="7" viewBox="0 0 14 14" fill="none">
+        <rect x="2.5" y="6" width="9" height="6" rx="1.2" fill="#fff" />
+        <path d="M4.3 6V4.4a2.7 2.7 0 0 1 5.4 0V6" stroke="#fff" strokeWidth="1.4" fill="none" />
+      </svg>
+    </div>
+  );
   
   return (
     <>
@@ -265,14 +302,21 @@ const ColorBox: React.FC<ColorBoxProps> = ({
           onMouseLeave={() => setShowTooltip(false)}
           onClick={(e) => {
             e.stopPropagation(); // Prevent event bubbling
-            copyColorToClipboard();
             if (onColorBoxClick) {
               onColorBoxClick();
             }
+            if (isManualEditable) {
+              // Manual mode: open the shade editor instead of copying.
+              setShowTooltip(false);
+              setEditorAnchor(boxRef.current?.getBoundingClientRect() ?? null);
+            } else {
+              copyColorToClipboard();
+            }
           }}
         />
-        
+
         {baseDot}
+        {lockBadge}
       </div>
       
       {/* Tooltip through portal */}
@@ -291,6 +335,19 @@ const ColorBox: React.FC<ColorBoxProps> = ({
         />
       )}
       
+      {/* Manual-mode shade editor popover */}
+      {isManualEditable && editorAnchor && (
+        <ShadeEditorPopover
+          color={color}
+          locked={locked}
+          isDarkTheme={isDarkTheme}
+          anchorRect={editorAnchor}
+          onSetColor={onSetColor!}
+          onToggleLock={onToggleLock!}
+          onClose={() => setEditorAnchor(null)}
+        />
+      )}
+
       {/* CSS for animation */}
       <style>
         {`

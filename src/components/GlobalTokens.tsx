@@ -12,6 +12,7 @@ const GlobalTokens: React.FC = () => {
   const store = useTokensStore.getState();
   const theme = store.activeTheme;
   const a11yMode = store.a11yMode;
+  const manualMode = store.manualMode;
   const globalTokens = store.global[theme];
   const otherTheme = theme === 'light' ? 'dark' : 'light';
   
@@ -289,6 +290,21 @@ const GlobalTokens: React.FC = () => {
   const handleA11yToggle = () => {
     globalTokenActions.toggleA11yMode();
   };
+
+  // Handle Manual mode toggle (per-shade editing + lock badges)
+  const handleManualToggle = () => {
+    globalTokenActions.toggleManualMode();
+  };
+
+  // Manual mode: set a shade's color (auto-locks it)
+  const handleSetShadeColor = (paletteId: string, shadeIndex: number, color: string) => {
+    globalTokenActions.setShadeColor(paletteId, shadeIndex, color);
+  };
+
+  // Manual mode: toggle a shade's lock
+  const handleToggleShadeLock = (paletteId: string, shadeIndex: number) => {
+    globalTokenActions.toggleShadeLock(paletteId, shadeIndex);
+  };
   
   const isDark = theme === 'dark';
   const c = getColors(isDark);
@@ -425,10 +441,22 @@ const GlobalTokens: React.FC = () => {
 
           <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 24, alignSelf: 'center' }} />
 
+          {/* Manual Mode Toggle */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <span style={{ fontSize: '14px', fontWeight: 500 }}>Manual:</span>
+            <Toggle
+              isChecked={manualMode}
+              onChange={handleManualToggle}
+              isDarkTheme={theme === 'dark'}
+            />
+          </div>
+
+          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 24, alignSelf: 'center' }} />
+
           {/* A11Y Mode Checkbox */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{ fontSize: '14px', fontWeight: 500 }}>A11Y:</span>
-            <Toggle 
+            <Toggle
               isChecked={a11yMode}
               onChange={handleA11yToggle}
               isDarkTheme={theme === 'dark'}
@@ -546,6 +574,9 @@ const GlobalTokens: React.FC = () => {
             isSelected={palette.id === selectedPaletteId}
             onRowClick={handleRowClick}
             isDarkTheme={theme === 'dark'}
+            manualMode={manualMode}
+            onSetShadeColor={handleSetShadeColor}
+            onToggleShadeLock={handleToggleShadeLock}
           />
         ))}
       </ScrollContainer>
