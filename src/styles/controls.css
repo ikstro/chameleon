@@ -1,0 +1,68 @@
+/**
+ * Interactive states for design-system controls.
+ *
+ * Inline styles can't express :hover/:focus/:active/:disabled, so the base look
+ * is applied inline from tokens.ts and these classes layer the states on top.
+ * Hover uses theme-agnostic techniques (brightness filter for filled controls,
+ * a neutral translucent wash for ghost controls) so a single rule works in both
+ * light and dark themes. The focus ring uses the brand blue (same in both themes).
+ */
+
+/* ---- Buttons -------------------------------------------------------------- */
+.cham-btn {
+  transition: filter 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.cham-btn:focus-visible {
+  outline: 2px solid #0C8CE9;
+  outline-offset: 1px;
+}
+.cham-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Filled / bordered buttons (primary, secondary, danger): darken on hover. */
+.cham-btn--solid:hover:not(:disabled) {
+  filter: brightness(0.93);
+}
+.cham-btn--solid:active:not(:disabled) {
+  filter: brightness(0.88);
+}
+
+/* Ghost buttons (transparent bg): wash with neutral translucent overlay. */
+.cham-btn--ghost:hover:not(:disabled) {
+  background-color: rgba(127, 127, 127, 0.12);
+}
+.cham-btn--ghost:active:not(:disabled) {
+  background-color: rgba(127, 127, 127, 0.2);
+}
+
+/* ---- Icon buttons -------------------------------------------------------- */
+.cham-icon-btn {
+  transition: background-color 0.15s ease, filter 0.15s ease, color 0.15s ease;
+}
+.cham-icon-btn:hover:not(:disabled) {
+  background-color: rgba(127, 127, 127, 0.14);
+}
+.cham-icon-btn:active:not(:disabled) {
+  background-color: rgba(127, 127, 127, 0.22);
+}
+.cham-icon-btn:focus-visible {
+  outline: 2px solid #0C8CE9;
+  outline-offset: 1px;
+}
+.cham-icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- Text inputs --------------------------------------------------------- */
+.cham-input {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.cham-input:focus,
+.cham-input:focus-visible {
+  outline: none;
+  border-color: #0C8CE9 !important;
+  box-shadow: 0 0 0 2px rgba(12, 140, 233, 0.2);
+}

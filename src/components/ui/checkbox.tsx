@@ -1,42 +1,42 @@
-import React, { forwardRef, InputHTMLAttributes } from "react";
+import React, { forwardRef, InputHTMLAttributes } from 'react';
+import { getColors } from '../../styles/tokens';
 
-export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
   indeterminate?: boolean;
+  isDarkTheme?: boolean;
 }
 
+/** Native checkbox tinted with the brand color via accent-color; theme-aware. */
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
-  ({ className = "", indeterminate = false, ...props }, ref) => {
-    // Используем useEffect для установки indeterminate состояния
+  ({ className = '', indeterminate = false, isDarkTheme = false, style, ...props }, ref) => {
     React.useEffect(() => {
       if (ref && 'current' in ref && ref.current) {
         ref.current.indeterminate = indeterminate;
       }
     }, [ref, indeterminate]);
 
+    const c = getColors(isDarkTheme);
+
     return (
-      <div className="relative inline-flex items-center">
-        <input
-          type="checkbox"
-          ref={ref}
-          className={`
-            w-4 h-4 
-            border border-[#DADADA] 
-            rounded-sm
-            bg-white
-            text-[#18A0FB]
-            focus:ring-[#18A0FB]
-            focus:ring-offset-0
-            focus:ring-1
-            cursor-pointer
-            ${className}
-          `}
-          {...props}
-        />
-      </div>
+      <input
+        type="checkbox"
+        ref={ref}
+        className={className}
+        style={{
+          width: 16,
+          height: 16,
+          margin: 0,
+          accentColor: c.primary,
+          cursor: 'pointer',
+          flexShrink: 0,
+          ...style,
+        }}
+        {...props}
+      />
     );
   }
 );
 
-Checkbox.displayName = "Checkbox";
+Checkbox.displayName = 'Checkbox';
 
-export { Checkbox }; 
+export { Checkbox };

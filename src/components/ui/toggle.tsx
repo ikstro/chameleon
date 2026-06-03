@@ -1,4 +1,5 @@
-import React from "react";
+import React from 'react';
+import { getColors } from '../../styles/tokens';
 
 interface ToggleProps {
   isChecked: boolean;
@@ -7,32 +8,37 @@ interface ToggleProps {
 }
 
 /**
- * Toggle component with proper styling for both light and dark themes
+ * Toggle switch — themed via tokens (brand blue when on, consistent with the
+ * rest of the design system).
  */
 const Toggle: React.FC<ToggleProps> = ({ isChecked, onChange, isDarkTheme }) => {
+  const c = getColors(isDarkTheme);
   return (
-    <div 
+    <div
       onClick={onChange}
       style={{
         width: '40px',
         height: '20px',
         borderRadius: '10px',
-        backgroundColor: isChecked 
-          ? '#18A0FB' // Blue when on (for both themes)
-          : isDarkTheme ? '#3C3C3C' : '#e5e7eb', // Dark gray in dark theme, light gray in light theme when off
+        backgroundColor: isChecked ? c.primary : c.border,
         position: 'relative',
         cursor: 'pointer',
         transition: 'background-color 0.2s',
+        flexShrink: 0,
       }}
     >
-      <div 
+      <div
         style={{
           width: '16px',
           height: '16px',
           borderRadius: '50%',
           backgroundColor: isChecked
-            ? (isDarkTheme ? '#2C2C2C' : 'white') // Dark in dark theme, white in light theme when on
-            : (isDarkTheme ? '#8E8E8E' : 'white'), // Gray in dark theme, white in light theme when off
+            ? isDarkTheme
+              ? c.surface
+              : '#ffffff'
+            : isDarkTheme
+              ? '#8E8E8E'
+              : '#ffffff',
           position: 'absolute',
           top: '2px',
           left: isChecked ? '22px' : '2px',
@@ -44,4 +50,4 @@ const Toggle: React.FC<ToggleProps> = ({ isChecked, onChange, isDarkTheme }) => 
   );
 };
 
-export { Toggle }; 
+export { Toggle };

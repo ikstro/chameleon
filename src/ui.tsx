@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import SimpleApp from './components/SimpleApp';
 import './styles/globals.css';
+import './styles/controls.css';
 import { ThemeMode } from './types';
 import AppLayout from './components/AppLayout';
 import { useTokensStore } from './store';
