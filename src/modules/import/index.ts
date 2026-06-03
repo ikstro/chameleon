@@ -6,7 +6,6 @@ export { importActions } from './utils/importActions';
 export { useImport } from './hooks/useImport';
 
 // Экспорт компонентов
-export { default as ImportModal } from './components/ImportModal';
 import FigmaImportModal from './components/FigmaImportModal';
 
 export {
