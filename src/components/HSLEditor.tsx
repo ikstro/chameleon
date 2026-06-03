@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { colord, HslaColor } from 'colord';
+import { getColors, space } from '../styles/tokens';
 
 interface HSLEditorProps {
   color: string;
@@ -76,12 +77,14 @@ const HSLEditor: React.FC<HSLEditorProps> = ({ color, onChange, isDarkTheme = fa
     transition: 'opacity 0.2s',
   };
   
+  const c = getColors(isDarkTheme);
+
   const containerStyle = {
     display: 'flex',
-    gap: '16px',
+    gap: space.lg,
     padding: '10px 8px 0px 8px',
-    backgroundColor: isDarkTheme ? 'transparent' : '#ffffff',
-    borderTop: `1px solid ${isDarkTheme ? '#3C3C3C' : '#e5e7eb'}`,
+    backgroundColor: isDarkTheme ? 'transparent' : c.bg,
+    borderTop: `1px solid ${c.border}`,
   };
   
   const sliderContainerStyle = {
@@ -95,7 +98,7 @@ const HSLEditor: React.FC<HSLEditorProps> = ({ color, onChange, isDarkTheme = fa
     display: 'flex',
     justifyContent: 'space-between',
     fontSize: '11px',
-    color: isDarkTheme ? '#B3B3B3' : '#4b5563',
+    color: c.textMuted,
   };
   
   // Style for slider markers (thumb)

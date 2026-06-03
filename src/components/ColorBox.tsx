@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { colord } from 'colord';
 import ReactDOM from 'react-dom';
 import { checkContrastCompliance } from '../utils/contrastChecker';
+import { getColors } from '../styles/tokens';
 
 interface ColorBoxProps {
   color: string;
@@ -67,6 +68,8 @@ const ColorBox: React.FC<ColorBoxProps> = ({
   
   // Getting contrast information
   const contrastInfo = checkContrastCompliance(color);
+  const c = getColors(isDarkTheme);
+  const swatchBorder = isDarkTheme ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.1)';
   
   // Updating tooltip position when shown
   useEffect(() => {
@@ -220,7 +223,7 @@ const ColorBox: React.FC<ColorBoxProps> = ({
       height: '10px',
       borderRadius: '50%',
       backgroundColor: '#ffc133',
-      border: `2px solid ${isDarkTheme ? '#2C2C2C' : 'white'}`,
+      border: `2px solid ${c.surface}`,
       top: '0px',
       right: '0px',
       zIndex: 2,
@@ -247,7 +250,7 @@ const ColorBox: React.FC<ColorBoxProps> = ({
             height: `${boxSize}px`,
             backgroundColor: color,
             borderRadius: '0px',
-            border: '1px solid rgba(0, 0, 0, 0.1)',
+            border: `1px solid ${swatchBorder}`,
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',

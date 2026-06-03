@@ -9,6 +9,8 @@ import { ImportExportModal } from '../modules/import-export';
 import { TokenStudioModal } from '../modules/tokenStudio';
 import { FigmaImportModal } from '../modules/import';
 import ConfirmModal from './ui/ConfirmModal';
+import { Button } from './ui';
+import { getColors, radius, space, font } from '../styles/tokens';
 
 interface AppLayoutProps {
   theme: 'light' | 'dark';
@@ -28,6 +30,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
   const { setActiveTheme } = useTokensStore();
   // Используем тему из пропсов вместо локального состояния
   const activeTheme = theme;
+  const c = getColors(isDarkTheme);
   
   // Состояние для управления модальными окнами экспорта и импорта
   const [isFigmaExportModalOpen, setIsFigmaExportModalOpen] = useState(false);
@@ -199,12 +202,12 @@ const AppLayout: React.FC<AppLayoutProps> = ({
   
   return (
     <>
-      <div style={{ 
-        display: 'flex', 
+      <div style={{
+        display: 'flex',
         flexDirection: 'column',
         height: '720px',
-        backgroundColor: isDarkTheme ? '#1E1E1E' : '#ffffff',
-        color: isDarkTheme ? '#FFFFFF' : '#111827',
+        backgroundColor: c.bg,
+        color: c.text,
       }}>
         {/* Main content */}
         <div style={{ 
@@ -222,38 +225,26 @@ const AppLayout: React.FC<AppLayoutProps> = ({
         <div style={{
           display: 'flex',
           justifyContent: 'space-between',
-          padding: '12px 16px',
-          borderTop: `1px solid ${isDarkTheme ? '#3C3C3C' : '#e5e7eb'}`,
+          padding: `${space.md}px ${space.lg}px`,
+          borderTop: `1px solid ${c.border}`,
         }}>
           {/* Left side - Reset button with Beta badge */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <button
-              onClick={handleResetClick}
-              style={{
-                padding: '8px 16px',
-                backgroundColor: 'transparent',
-                border: `1px solid ${isDarkTheme ? '#3C3C3C' : '#d1d5db'}`,
-                borderRadius: '4px',
-                color: isDarkTheme ? '#FFFFFF' : '#111827',
-                cursor: 'pointer',
-                fontSize: '13px',
-                fontWeight: '500'
-              }}
-            >
+          <div style={{ display: 'flex', alignItems: 'center', gap: space.sm }}>
+            <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleResetClick}>
               Reset
-            </button>
-            
+            </Button>
+
             <div ref={badgeRef} onClick={toggleBetaTooltip} style={{
                 position: 'relative',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '8px',
-                padding: '4px 12px',
+                gap: space.sm,
+                padding: `4px ${space.md}px`,
                 backgroundColor: isDarkTheme ? '#FFFFFF' : '#474747',
                 color: isDarkTheme ? '#474747' : '#FFFFFF',
-                borderRadius: '999px',
-                fontSize: '12px',
-                fontWeight: '500',
+                borderRadius: radius.pill,
+                fontSize: font.size.sm,
+                fontWeight: font.weight.medium,
                 cursor: 'pointer'
             }}>
                 <span>Beta build</span>
@@ -262,7 +253,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
                     height: '12px',
                     backgroundColor: isDarkTheme ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)'
                 }} />
-                <span style={{ fontSize: '12px', fontWeight: '500' }}>?</span>
+                <span style={{ fontSize: font.size.sm, fontWeight: font.weight.medium }}>?</span>
                 {isBetaTooltipOpen && (
                   <div style={{
                     position: 'absolute',
@@ -270,13 +261,13 @@ const AppLayout: React.FC<AppLayoutProps> = ({
                     left: '0',
                     zIndex: 1000,
                     width: '300px',
-                    padding: '12px',
-                    backgroundColor: isDarkTheme ? '#2E2E2E' : '#ffffff',
-                    border: `1px solid ${isDarkTheme ? '#3C3C3C' : '#d1d5db'}`,
-                    borderRadius: '4px',
+                    padding: space.md,
+                    backgroundColor: c.surface,
+                    border: `1px solid ${c.border}`,
+                    borderRadius: radius.md,
                     boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-                    color: isDarkTheme ? '#FFFFFF' : '#111827',
-                    fontSize: '12px',
+                    color: c.text,
+                    fontSize: font.size.sm,
                     lineHeight: '18px',
                     whiteSpace: 'pre-line'
                   }}>
@@ -287,72 +278,24 @@ const AppLayout: React.FC<AppLayoutProps> = ({
                 )}
             </div>
           </div>
-          
+
           {/* Right side - Export buttons */}
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <button
-              onClick={handleImportExport}
-              style={{
-                padding: '8px 16px',
-                backgroundColor: 'transparent',
-                border: `1px solid ${isDarkTheme ? '#3C3C3C' : '#d1d5db'}`,
-                borderRadius: '4px',
-                color: isDarkTheme ? '#FFFFFF' : '#111827',
-                cursor: 'pointer',
-                fontSize: '13px',
-                fontWeight: '500'
-              }}
-            >
+          <div style={{ display: 'flex', gap: space.sm }}>
+            <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleImportExport}>
               Export & Import
-            </button>
-            
-            <button
-              onClick={handleTokenStudio}
-              style={{
-                padding: '8px 16px',
-                backgroundColor: 'transparent',
-                border: `1px solid ${isDarkTheme ? '#3C3C3C' : '#d1d5db'}`,
-                borderRadius: '4px',
-                color: isDarkTheme ? '#FFFFFF' : '#111827',
-                cursor: 'pointer',
-                fontSize: '13px',
-                fontWeight: '500'
-              }}
-            >
+            </Button>
+
+            <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleTokenStudio}>
               Token Studio
-            </button>
-            
-            <button
-              onClick={handleFigmaImport}
-              style={{
-                padding: '8px 16px',
-                backgroundColor: 'transparent',
-                border: `1px solid ${isDarkTheme ? '#3C3C3C' : '#d1d5db'}`,
-                borderRadius: '4px',
-                color: isDarkTheme ? '#FFFFFF' : '#111827',
-                cursor: 'pointer',
-                fontSize: '13px',
-                fontWeight: '500'
-              }}
-            >
+            </Button>
+
+            <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleFigmaImport}>
               Load from Figma
-            </button>
-            
-            <button
-              onClick={handleFigmaExport}
-              style={{
-                padding: '8px 16px',
-                backgroundColor: '#0C8CE9',
-                color: 'white',
-                border: 'none',
-                borderRadius: '4px',
-                cursor: 'pointer',
-                fontSize: '13px',
-                fontWeight: '500'
-              }}
-            >
+            </Button>
+
+            <Button variant="primary" size="md" isDarkTheme={isDarkTheme} onClick={handleFigmaExport}>
               Send to Figma
-            </button>
+            </Button>
           </div>
         </div>
         

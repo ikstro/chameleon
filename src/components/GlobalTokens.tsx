@@ -5,6 +5,8 @@ import ColorPaletteRow from './ColorPaletteRow';
 import HSLEditor from './HSLEditor';
 import ScrollContainer from './ScrollContainer';
 import { Toggle } from './ui/toggle';
+import { Button, IconButton, TextInput, Divider } from './ui';
+import { getColors, radius, space, font } from '../styles/tokens';
 
 const GlobalTokens: React.FC = () => {
   const store = useTokensStore.getState();
@@ -288,77 +290,34 @@ const GlobalTokens: React.FC = () => {
     globalTokenActions.toggleA11yMode();
   };
   
+  const isDark = theme === 'dark';
+  const c = getColors(isDark);
+
   const getControlStyles = () => {
     return {
-      controlButton: {
-        width: '24px',
-        height: '24px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        border: `1px solid ${theme === 'light' ? '#d1d5db' : '#3C3C3C'}`,
-        borderRadius: '4px',
-        background: 'transparent',
-        color: theme === 'light' ? '#1e1e1e' : '#FFFFFF',
-        cursor: 'pointer',
-      },
-      addPaletteButton: {
-        width: 'auto',
-        height: '24px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        border: `1px solid ${theme === 'light' ? '#d1d5db' : '#3C3C3C'}`,
-        borderRadius: '4px',
-        background: 'transparent',
-        color: theme === 'light' ? '#1e1e1e' : '#FFFFFF',
-        cursor: 'pointer',
-        fontSize: '12px',
-        fontWeight: '500',
-        padding: '0 10px',
-      },
       infoBar: {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '8px 0',
+        padding: `${space.sm}px 0`,
         marginBottom: '0',
       },
       themeLabel: {
-        backgroundColor: theme === 'light' ? '#ffffff' : '#1e1e1e',
-        color: theme === 'light' ? '#000000' : '#ffffff',
-        padding: '2px 8px',
-        borderRadius: '4px',
-        fontSize: '14px',
-      },
-      inputField: {
-        padding: '2px 4px',
-        border: `1px solid ${theme === 'light' ? '#d1d5db' : '#4b5563'}`,
-        borderRadius: '4px',
-        fontSize: '14px',
-        width: '150px',
-        background: theme === 'light' ? '#ffffff' : '#1e1e1e',
-        color: theme === 'light' ? '#000000' : '#ffffff',
-      },
-      shadeNameInput: {
-        width: '24px',
-        fontSize: '10px',
-        padding: '2px',
-        textAlign: 'center' as const,
-        border: `1px solid ${theme === 'light' ? '#d1d5db' : '#4b5563'}`,
-        borderRadius: '4px',
-        background: theme === 'light' ? '#ffffff' : '#1e1e1e',
-        color: theme === 'light' ? '#000000' : '#ffffff',
+        backgroundColor: c.surfaceHover,
+        color: c.text,
+        padding: `2px ${space.sm}px`,
+        borderRadius: radius.sm,
+        fontSize: font.size.lg,
       },
       headerContainer: {
         display: 'flex',
         alignItems: 'center',
         padding: '4px 4px 4px 0',
         width: '100%',
-        marginBottom: '8px',
-        fontSize: '12px',
-        color: theme === 'light' ? '#6b7280' : '#B3B3B3',
-        fontWeight: 500,
+        marginBottom: space.sm,
+        fontSize: font.size.sm,
+        color: c.textMuted,
+        fontWeight: font.weight.medium,
       },
       headerColumn: {
         flexShrink: 0
@@ -374,18 +333,18 @@ const GlobalTokens: React.FC = () => {
         flexShrink: 0,
         textAlign: 'center' as const,
         width: '24px',
-        fontSize: '12px',
-        fontWeight: 500,
+        fontSize: font.size.sm,
+        fontWeight: font.weight.medium,
       },
     };
   };
-  
+
   const styles = getControlStyles();
   
   return (
-    <div style={{ 
-      padding: '16px',
-      color: theme === 'light' ? '#1e1e1e' : '#ffffff',
+    <div style={{
+      padding: space.lg,
+      color: c.text,
       display: 'flex',
       flexDirection: 'column',
       height: '100%',
@@ -395,14 +354,14 @@ const GlobalTokens: React.FC = () => {
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div style={{ fontWeight: 500, fontSize: '14px' }}>
             {isEditingCollectionName ? (
-              <input
-                type="text"
+              <TextInput
                 value={editingCollectionName}
                 onChange={handleCollectionNameChange}
                 onBlur={handleCollectionNameBlur}
                 onKeyDown={handleCollectionNameKeyDown}
                 autoFocus
-                style={styles.inputField}
+                isDarkTheme={isDark}
+                style={{ width: 150 }}
               />
             ) : (
               <span 
@@ -419,17 +378,14 @@ const GlobalTokens: React.FC = () => {
             gap: '4px',
           }}>
             {isEditingThemeName ? (
-              <input
-                type="text"
+              <TextInput
                 value={editingThemeName}
                 onChange={handleThemeNameChange}
                 onBlur={handleThemeNameBlur}
                 onKeyDown={handleThemeNameKeyDown}
                 autoFocus
-                style={{
-                  ...styles.inputField,
-                  width: '60px',
-                }}
+                isDarkTheme={isDark}
+                style={{ width: 60 }}
               />
             ) : (
               <span 
@@ -467,12 +423,7 @@ const GlobalTokens: React.FC = () => {
             }}>🌙</span>
           </div>
 
-          {/* Vertical Divider */}
-          <div style={{ 
-            height: '24px', 
-            width: '1px', 
-            backgroundColor: theme === 'light' ? '#e5e7eb' : '#3C3C3C' 
-          }} />
+          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 24, alignSelf: 'center' }} />
 
           {/* A11Y Mode Checkbox */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -484,65 +435,45 @@ const GlobalTokens: React.FC = () => {
             />
           </div>
 
-          {/* Vertical Divider */}
-          <div style={{ 
-            height: '24px', 
-            width: '1px', 
-            backgroundColor: theme === 'light' ? '#e5e7eb' : '#3C3C3C' 
-          }} />
+          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 24, alignSelf: 'center' }} />
 
           {/* Shade count controls */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '14px', fontWeight: 500, marginRight: '4px' }}>Shades:</span>
-            <button 
+            <span style={{ fontSize: font.size.lg, fontWeight: font.weight.medium, marginRight: '4px' }}>Shades:</span>
+            <IconButton
+              isDarkTheme={isDark}
+              size={24}
               onClick={() => handleShadeCountChange(-1)}
-              style={{
-                ...styles.controlButton,
-                opacity: globalTokens.shadeCount <= 5 ? 0.5 : 1,
-                cursor: globalTokens.shadeCount <= 5 ? 'not-allowed' : 'pointer'
-              }}
               disabled={globalTokens.shadeCount <= 5}
+              aria-label="Decrease shade count"
+              style={{ border: `1px solid ${c.border}`, color: c.text }}
             >
-              -
-            </button>
-            <span>{globalTokens.shadeCount}</span>
-            <button
+              −
+            </IconButton>
+            <span style={{ minWidth: 16, textAlign: 'center' }}>{globalTokens.shadeCount}</span>
+            <IconButton
+              isDarkTheme={isDark}
+              size={24}
               onClick={() => handleShadeCountChange(1)}
-              style={{
-                ...styles.controlButton,
-                opacity: globalTokens.shadeCount >= 15 ? 0.5 : 1,
-                cursor: globalTokens.shadeCount >= 15 ? 'not-allowed' : 'pointer'
-              }}
               disabled={globalTokens.shadeCount >= 15}
+              aria-label="Increase shade count"
+              style={{ border: `1px solid ${c.border}`, color: c.text }}
             >
               +
-            </button>
+            </IconButton>
           </div>
           
-          {/* Vertical Divider */}
-          <div style={{ 
-            height: '24px', 
-            width: '1px', 
-            backgroundColor: theme === 'light' ? '#e5e7eb' : '#3C3C3C' 
-          }} />
+          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 24, alignSelf: 'center' }} />
           
           {/* Add palette button */}
-          <button
-            onClick={handleAddPalette}
-            style={styles.addPaletteButton}
-          >
+          <Button variant="secondary" size="sm" isDarkTheme={isDark} onClick={handleAddPalette}>
             Add Palette
-          </button>
+          </Button>
         </div>
       </div>
       
       {/* Line separator after info bar */}
-      <div style={{
-        height: '1px',
-        backgroundColor: theme === 'light' ? '#e5e7eb' : '#3C3C3C',
-        marginTop: '8px',
-        marginBottom: '8px',
-      }} />
+      <Divider isDarkTheme={isDark} spacing={8} />
       
       {/* Column headers */}
       <div style={styles.headerContainer}>
@@ -570,14 +501,15 @@ const GlobalTokens: React.FC = () => {
               onClick={() => handleShadeNameClick(index, name)}
             >
               {editingShadeIndex === index ? (
-                <input
-                  type="text"
+                <TextInput
                   value={editingShadeValue}
                   onChange={handleShadeNameInputChange}
                   onBlur={handleShadeNameBlur}
                   onKeyDown={handleShadeNameKeyDown}
                   autoFocus
-                  style={styles.shadeNameInput}
+                  isDarkTheme={isDark}
+                  size="sm"
+                  style={{ width: 28, height: 22, fontSize: 10, padding: 2, textAlign: 'center' }}
                 />
               ) : (
                 name
@@ -591,11 +523,7 @@ const GlobalTokens: React.FC = () => {
       </div>
       
       {/* Line separator */}
-      <div style={{
-        height: '1px',
-        backgroundColor: theme === 'light' ? '#e5e7eb' : '#3C3C3C',
-        marginBottom: '10px',
-      }} />
+      <Divider isDarkTheme={isDark} style={{ marginBottom: 10 }} />
       
       {/* Palette list - use ScrollContainer */}
       <ScrollContainer 

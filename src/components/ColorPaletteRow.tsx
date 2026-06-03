@@ -3,6 +3,8 @@ import ColorBox from './ColorBox';
 import { ColorPalette } from '../types';
 import ScrollContainer from './ScrollContainer';
 import { colord } from 'colord';
+import { IconButton, TextInput } from './ui';
+import { getColors, radius, space, font } from '../styles/tokens';
 
 interface ColorPaletteRowProps {
   palette: ColorPalette;
@@ -25,6 +27,7 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
   onRowClick,
   isDarkTheme = false
 }) => {
+  const c = getColors(isDarkTheme);
   const [isEditing, setIsEditing] = useState(false);
   const [editName, setEditName] = useState(palette.name);
   const [editingShadeIndex, setEditingShadeIndex] = useState<number | null>(null);
@@ -123,10 +126,10 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
     width: '28px',
     height: '28px',
     borderRadius: '0px',
-    border: '1px solid rgba(0, 0, 0, 0.1)',
+    border: `1px solid ${c.border}`,
     backgroundColor: palette.baseColor,
     cursor: 'pointer',
-    marginRight: '8px',
+    marginRight: space.sm,
     flexShrink: 0,
     position: 'relative' as const,
     overflow: 'hidden',
@@ -150,8 +153,8 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
         display: 'flex',
         alignItems: 'center',
         padding: '4px 0 4px 4px',
-        borderBottom: `1px solid ${isDarkTheme ? '#3C3C3C' : '#e5e7eb'}`,
-        backgroundColor: isSelected ? (isDarkTheme ? '#2C2C2C' : '#f3f4f6') : 'transparent',
+        borderBottom: `1px solid ${c.border}`,
+        backgroundColor: isSelected ? c.surfaceHover : 'transparent',
         cursor: 'pointer',
         borderRadius: '0px',
         width: '100%',
@@ -163,27 +166,20 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
       {/* Palette name */}
       <div style={{ width: '80px', marginRight: '8px', flexShrink: 0, marginLeft: '4px' }}>
         {isEditing ? (
-          <input
-            type="text"
+          <TextInput
             value={editName}
             onChange={handleNameChange}
             onBlur={handleNameBlur}
             onKeyDown={handleNameKeyDown}
             onFocus={() => onRowClick && onRowClick(palette.id)}
             autoFocus
+            isDarkTheme={isDarkTheme}
+            size="sm"
             onClick={(e) => {
               e.stopPropagation();
               e.currentTarget.select();
             }}
-            style={{
-              width: '90%',
-              padding: '2px 4px',
-              border: `1px solid ${isDarkTheme ? '#4b5563' : '#d1d5db'}`,
-              borderRadius: '4px',
-              fontSize: '14px',
-              background: isDarkTheme ? '#1e1e1e' : '#ffffff',
-              color: isDarkTheme ? '#ffffff' : '#000000'
-            }}
+            style={{ width: '90%' }}
           />
         ) : (
           <div 
@@ -217,24 +213,17 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
       
       {/* Color input */}
       <div style={{ marginRight: '32px', width: '72px', flexShrink: 0 }}>
-        <input
-          type="text"
+        <TextInput
           value={palette.baseColor}
           onChange={handleColorChange}
           onFocus={() => onRowClick && onRowClick(palette.id)}
+          isDarkTheme={isDarkTheme}
+          size="sm"
           onClick={(e) => {
             e.stopPropagation();
             e.currentTarget.select();
           }}
-          style={{
-            width: '100%',
-            padding: '4px',
-            border: `1px solid ${isDarkTheme ? '#3C3C3C' : '#d1d5db'}`,
-            borderRadius: '4px',
-            fontSize: '14px',
-            background: 'transparent',
-            color: isDarkTheme ? '#FFFFFF' : '#000000'
-          }}
+          style={{ width: '100%', background: 'transparent' }}
         />
       </div>
       
@@ -278,27 +267,15 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
       </div>
       
       {/* Delete button */}
-      <button
+      <IconButton
+        isDarkTheme={isDarkTheme}
+        size={24}
         onClick={handleDeleteClick}
-        style={{
-          background: 'none',
-          border: 'none',
-          cursor: 'pointer',
-          color: isDarkTheme ? '#B3B3B3' : '#6b7280',
-          fontSize: '16px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '4px',
-          borderRadius: '4px',
-          marginLeft: '6px',
-          marginRight: '0px',
-          flexShrink: 0,
-          width: '24px'
-        }}
+        aria-label="Delete palette"
+        style={{ marginLeft: 6, fontSize: 16 }}
       >
         ×
-      </button>
+      </IconButton>
     </div>
   );
 };
