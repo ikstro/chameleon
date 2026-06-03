@@ -548,9 +548,6 @@ const GlobalTokens: React.FC = () => {
           HEX
         </div>
 
-        {/* Reserved space for the manual-mode reset slot (mirrors the rows) */}
-        {manualMode && <div style={{ width: '24px', marginRight: '8px', flexShrink: 0 }} />}
-
         {/* Shade headers */}
         <div style={styles.headerShades}>
           {shadeNames.map((name, index) => (

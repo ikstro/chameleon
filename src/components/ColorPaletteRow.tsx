@@ -227,8 +227,10 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
         />
       </div>
       
-      {/* Color input */}
-      <div style={{ marginRight: '32px', width: '72px', flexShrink: 0 }}>
+      {/* HEX zone — fixed 104px (input + the empty gap before the ramp), so the
+          ramp always starts at the same x whether or not manual mode is on. The
+          reset ↺ lives absolutely inside the gap, costing zero flow space. */}
+      <div style={{ position: 'relative', width: 104, flexShrink: 0, display: 'flex', alignItems: 'center' }}>
         <TextInput
           value={palette.baseColor}
           onChange={handleColorChange}
@@ -239,28 +241,21 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
             e.stopPropagation();
             e.currentTarget.select();
           }}
-          style={{ width: '100%', background: 'transparent' }}
+          style={{ width: 76, background: 'transparent', fontSize: font.size.md }}
         />
+        {manualMode && hasLocks && onResetLocks && (
+          <IconButton
+            isDarkTheme={isDarkTheme}
+            size={22}
+            onClick={handleResetClick}
+            aria-label="Reset palette to default"
+            title="Reset row to default"
+            style={{ position: 'absolute', right: 2, top: '50%', transform: 'translateY(-50%)', fontSize: 15 }}
+          >
+            ↺
+          </IconButton>
+        )}
       </div>
-
-      {/* Reset slot — reserved for every row in manual mode so shades stay
-          aligned across rows; holds the ↺ button only when the row has locks. */}
-      {manualMode && (
-        <div style={{ width: 24, marginRight: 8, flexShrink: 0, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-          {hasLocks && onResetLocks && (
-            <IconButton
-              isDarkTheme={isDarkTheme}
-              size={24}
-              onClick={handleResetClick}
-              aria-label="Reset palette to default"
-              title="Reset row to default"
-              style={{ fontSize: 15 }}
-            >
-              ↺
-            </IconButton>
-          )}
-        </div>
-      )}
 
       {/* Shades */}
       <div 
@@ -298,6 +293,7 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
               onColorBoxClick={onRowClick ? () => onRowClick(palette.id) : undefined}
               manualMode={manualMode}
               locked={shade.locked}
+              shadeName={shade.name}
               onSetColor={onSetShadeColor ? (color) => onSetShadeColor(palette.id, index, color) : undefined}
               onToggleLock={onToggleShadeLock ? () => onToggleShadeLock(palette.id, index) : undefined}
             />

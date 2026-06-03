@@ -17,6 +17,8 @@ interface ColorBoxProps {
   // and locked shades show a lock badge.
   manualMode?: boolean;
   locked?: boolean;
+  /** Shade name (e.g. "200") shown in the editor so the target is clear. */
+  shadeName?: string;
   onSetColor?: (color: string) => void;
   onToggleLock?: () => void;
 }
@@ -58,6 +60,7 @@ const ColorBox: React.FC<ColorBoxProps> = ({
   onColorBoxClick,
   manualMode = false,
   locked = false,
+  shadeName,
   onSetColor,
   onToggleLock
 }) => {
@@ -340,6 +343,7 @@ const ColorBox: React.FC<ColorBoxProps> = ({
         <ShadeEditorPopover
           color={color}
           locked={locked}
+          shadeName={shadeName}
           isDarkTheme={isDarkTheme}
           anchorRect={editorAnchor}
           onSetColor={onSetColor!}
