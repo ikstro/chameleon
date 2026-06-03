@@ -1,5 +1,7 @@
 import React from 'react';
 import Modal from './Modal';
+import { Button } from './button';
+import { getColors, space, font } from '../../styles/tokens';
 
 interface ConfirmModalProps {
   isOpen: boolean;
@@ -20,8 +22,9 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({
   message,
   confirmText = 'Confirm',
   cancelText = 'Cancel',
-  isDarkTheme = false
+  isDarkTheme = false,
 }) => {
+  const c = getColors(isDarkTheme);
   return (
     <Modal
       isOpen={isOpen}
@@ -31,56 +34,32 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({
       width="500px"
     >
       <div style={{ padding: '8px 0' }}>
-        <p style={{ 
-          fontSize: '14px',
+        <p style={{
+          fontSize: font.size.lg,
           lineHeight: '20px',
-          marginBottom: '24px',
-          color: isDarkTheme ? '#e5e7eb' : '#111827'
+          marginBottom: space.xl,
+          color: c.text,
         }}>
           {message}
         </p>
 
-        <div style={{ 
+        <div style={{
           display: 'flex',
           justifyContent: 'flex-end',
-          gap: '8px',
-          borderTop: `1px solid ${isDarkTheme ? '#3C3C3C' : '#e5e7eb'}`,
-          paddingTop: '16px'
+          gap: space.sm,
+          borderTop: `1px solid ${c.border}`,
+          paddingTop: space.lg,
         }}>
-          <button
-            onClick={onClose}
-            style={{
-              padding: '8px 16px',
-              backgroundColor: 'transparent',
-              border: `1px solid ${isDarkTheme ? '#3C3C3C' : '#d1d5db'}`,
-              borderRadius: '4px',
-              color: isDarkTheme ? '#FFFFFF' : '#111827',
-              cursor: 'pointer',
-              fontSize: '14px',
-              fontWeight: '500'
-            }}
-          >
+          <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={onClose}>
             {cancelText}
-          </button>
-          <button
-            onClick={onConfirm}
-            style={{
-              padding: '8px 16px',
-              backgroundColor: '#18A0FB',
-              color: 'white',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontSize: '14px',
-              fontWeight: '500'
-            }}
-          >
+          </Button>
+          <Button variant="primary" size="md" isDarkTheme={isDarkTheme} onClick={onConfirm}>
             {confirmText}
-          </button>
+          </Button>
         </div>
       </div>
     </Modal>
   );
 };
 
-export default ConfirmModal; 
+export default ConfirmModal;

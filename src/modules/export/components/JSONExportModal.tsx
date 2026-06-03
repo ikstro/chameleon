@@ -212,16 +212,15 @@ const JSONExportModal: React.FC<JSONExportModalProps> = ({ open, onClose }) => {
       </div>
       
       <div className="modal-actions">
-        <button 
-          className="secondary"
-          onClick={onClose}
-        >
+        <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={onClose}>
           Cancel
-        </button>
-        <Button 
+        </Button>
+        <Button
+          variant="primary"
+          size="md"
+          isDarkTheme={isDarkTheme}
           onClick={handleExport}
           disabled={!collections.some(c => c.checked)}
-          className="primary"
         >
           Export JSON
         </Button>

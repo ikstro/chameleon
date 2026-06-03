@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTokensStore } from '../../../store';
 import { Button } from '../../../components/ui/button';
+import { Callout, Divider } from '../../../components/ui';
+import { getColors, space } from '../../../styles/tokens';
 import Modal from '../../../components/ui/Modal';
 import { useImport } from '../../import/hooks/useImport';
 import { figmaService } from '../../../services/figmaService';
@@ -20,7 +22,8 @@ interface FigmaCollection {
 const FigmaImportModal: React.FC<FigmaImportModalProps> = ({ open, onClose }) => {
   // Получаем текущую тему интерфейса
   const isDarkTheme = useTokensStore(state => state.activeTheme === 'dark');
-  
+  const c = getColors(isDarkTheme);
+
   // Состояние для хранения коллекций из Figma
   const [collections, setCollections] = useState<FigmaCollection[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -193,21 +196,21 @@ const FigmaImportModal: React.FC<FigmaImportModalProps> = ({ open, onClose }) =>
       className={isDarkTheme ? "dark" : ""}
     >
       <div style={{ padding: "0 0" }}>
-        <h3 style={{ 
-          fontSize: "14px", 
+        <h3 style={{
+          fontSize: "14px",
           fontWeight: "normal",
           marginBottom: "20px",
-          color: isDarkTheme ? "#e5e7eb" : "#111827"
+          color: c.text
         }}>
           Select a collection matching our plugin's structure.
         </h3>
         
         <div>
           {collections.length === 0 ? (
-            <div style={{ 
-              padding: "24px", 
+            <div style={{
+              padding: "24px",
               textAlign: "center",
-              color: isDarkTheme ? "#e5e7eb" : "#111827"
+              color: c.textMuted
             }}>
               No collections found in Figma file
             </div>
@@ -226,41 +229,32 @@ const FigmaImportModal: React.FC<FigmaImportModalProps> = ({ open, onClose }) =>
                   justifyContent: "space-between",
                   alignItems: "center",
                   padding: "12px 16px",
-                  borderRadius: "4px",
+                  borderRadius: 6,
                   marginBottom: "8px",
-                  backgroundColor: isDarkTheme ? "#2C2C2C" : "#f9fafb",
-                  border: `1px solid ${isDarkTheme ? "#3C3C3C" : "#e5e7eb"}`,
+                  backgroundColor: c.surfaceHover,
+                  border: `1px solid ${c.border}`,
                 }}>
                   <div>
-                    <div style={{ 
-                      fontSize: "14px", 
+                    <div style={{
+                      fontSize: "14px",
                       fontWeight: 500,
-                      color: isDarkTheme ? "#e5e7eb" : "#111827",
+                      color: c.text,
                       marginBottom: "4px"
                     }}>
                       {collection.name}
                     </div>
-                    <div style={{ 
-                      fontSize: "12px", 
-                      color: isDarkTheme ? "#B3B3B3" : "#6b7280"
+                    <div style={{
+                      fontSize: "12px",
+                      color: c.textMuted
                     }}>
                       Variables: {collection.variablesCount}, Modes: {collection.modes.join(', ')}
                     </div>
                   </div>
                   <Button
+                    variant="primary"
+                    size="sm"
+                    isDarkTheme={isDarkTheme}
                     onClick={() => handleImport(collection.id)}
-                    className="primary"
-                    style={{ 
-                      padding: "8px 16px",
-                      fontSize: "13px",
-                      height: "auto",
-                      minWidth: "auto",
-                      backgroundColor: "#0C8CE9",
-                      color: "white",
-                      border: "none",
-                      borderRadius: "4px",
-                      fontWeight: "500"
-                    }}
                   >
                     Import
                   </Button>
@@ -271,70 +265,34 @@ const FigmaImportModal: React.FC<FigmaImportModalProps> = ({ open, onClose }) =>
           
           {/* Результат импорта */}
           {importResult && (
-            <div style={{ 
-              padding: "12px 16px", 
-              borderRadius: "4px", 
-              backgroundColor: importResult.success 
-                ? (isDarkTheme ? "#064e3b" : "#ecfdf5") 
-                : (isDarkTheme ? "#7f1d1d" : "#fef2f2"),
-              color: importResult.success 
-                ? (isDarkTheme ? "#6ee7b7" : "#047857") 
-                : (isDarkTheme ? "#fecaca" : "#dc2626"),
-              marginBottom: "16px"
-            }}>
-              <div style={{ 
-                display: "flex",
-                alignItems: "center"
-              }}>
-                <span style={{ 
-                  marginRight: "8px"
-                }}>
-                  {importResult.success ? (
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M8 0C3.6 0 0 3.6 0 8C0 12.4 3.6 16 8 16C12.4 16 16 12.4 16 8C16 3.6 12.4 0 8 0ZM7 11.4L3.6 8L5 6.6L7 8.6L11 4.6L12.4 6L7 11.4Z" 
-                        fill={isDarkTheme ? "#6ee7b7" : "#047857"} />
-                    </svg>
-                  ) : (
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M8 0C3.6 0 0 3.6 0 8C0 12.4 3.6 16 8 16C12.4 16 16 12.4 16 8C16 3.6 12.4 0 8 0ZM12 10.5L10.5 12L8 9.5L5.5 12L4 10.5L6.5 8L4 5.5L5.5 4L8 6.5L10.5 4L12 5.5L9.5 8L12 10.5Z" 
-                        fill={isDarkTheme ? "#fecaca" : "#dc2626"} />
-                    </svg>
-                  )}
-                </span>
-                <span>{importResult.message}</span>
-              </div>
-            </div>
+            <Callout
+              tone={importResult.success ? 'success' : 'error'}
+              isDarkTheme={isDarkTheme}
+              style={{ marginBottom: space.lg, display: 'flex', alignItems: 'center', gap: space.sm }}
+            >
+              {importResult.success ? (
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
+                  <path d="M8 0C3.6 0 0 3.6 0 8C0 12.4 3.6 16 8 16C12.4 16 16 12.4 16 8C16 3.6 12.4 0 8 0ZM7 11.4L3.6 8L5 6.6L7 8.6L11 4.6L12.4 6L7 11.4Z" fill="currentColor" />
+                </svg>
+              ) : (
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
+                  <path d="M8 0C3.6 0 0 3.6 0 8C0 12.4 3.6 16 8 16C12.4 16 16 12.4 16 8C16 3.6 12.4 0 8 0ZM12 10.5L10.5 12L8 9.5L5.5 12L4 10.5L6.5 8L4 5.5L5.5 4L8 6.5L10.5 4L12 5.5L9.5 8L12 10.5Z" fill="currentColor" />
+                </svg>
+              )}
+              <span>{importResult.message}</span>
+            </Callout>
           )}
         </div>
         
         {/* Divider */}
-        <div 
-          style={{ 
-            borderTop: `1px solid ${isDarkTheme ? '#3C3C3C' : '#e5e7eb'}`,
-            marginTop: '16px',
-            marginBottom: '16px'
-          }} 
-        />
-        
-        <div style={{ 
-          display: "flex", 
+        <Divider isDarkTheme={isDarkTheme} spacing={16} />
+
+        <div style={{
+          display: "flex",
           justifyContent: "flex-end",
-          gap: "8px"
+          gap: space.sm
         }}>
-          <Button 
-            onClick={handleClose}
-            variant="secondary"
-            style={{ 
-              minWidth: "80px",
-              padding: "8px 16px",
-              borderRadius: "4px",
-              backgroundColor: "transparent",
-              border: `1px solid ${isDarkTheme ? "#3C3C3C" : "#d1d5db"}`,
-              color: isDarkTheme ? "#FFFFFF" : "#111827",
-              fontSize: "13px",
-              fontWeight: "500"
-            }}
-          >
+          <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleClose}>
             Cancel
           </Button>
         </div>

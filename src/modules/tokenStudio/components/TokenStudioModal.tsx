@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Modal from '../../../components/ui/Modal';
 import ConfirmModal from '../../../components/ui/ConfirmModal';
+import { Button, Callout } from '../../../components/ui';
+import { getColors, space } from '../../../styles/tokens';
 import { useTokensStore } from '../../../store';
 import { convertGlobalToTokenStudio } from '../../export/utils/convertToTokenStudio';
 import { importFromTokenStudioJson } from '../utils/tokenStudioImport';
@@ -27,6 +29,7 @@ const TokenStudioModal: React.FC<TokenStudioModalProps> = ({ open, onClose }) =>
   const store = useTokensStore();
   const { activeTheme } = store;
   const isDarkTheme = activeTheme === 'dark';
+  const c = getColors(isDarkTheme);
   
   // Using textmate as the only theme for light mode
   const lightCodeTheme = 'textmate';
@@ -233,18 +236,9 @@ const TokenStudioModal: React.FC<TokenStudioModalProps> = ({ open, onClose }) =>
           }}
         >
           {error && (
-            <div 
-              style={{ 
-                padding: '10px', 
-                backgroundColor: '#fee2e2', 
-                color: '#b91c1c',
-                borderRadius: '4px',
-                marginBottom: '12px',
-                flexShrink: 0 
-              }}
-            >
+            <Callout tone="error" isDarkTheme={isDarkTheme} style={{ marginBottom: space.md, flexShrink: 0 }}>
               {error}
-            </div>
+            </Callout>
           )}
           
           <div style={{ 
@@ -271,87 +265,39 @@ const TokenStudioModal: React.FC<TokenStudioModalProps> = ({ open, onClose }) =>
               }}
               style={{
                 fontFamily: 'monospace',
-                border: `1px solid ${isDarkTheme ? '#3C3C3C' : '#d1d5db'}`,
+                border: `1px solid ${c.border}`,
                 borderRadius: '4px'
               }}
             />
           </div>
-          
-          <div 
-            style={{ 
-              display: 'flex', 
+
+          <div
+            style={{
+              display: 'flex',
               justifyContent: 'space-between',
-              borderTop: `1px solid ${isDarkTheme ? '#3C3C3C' : '#e5e7eb'}`,
-              paddingTop: '16px',
-              flexShrink: 0 
+              borderTop: `1px solid ${c.border}`,
+              paddingTop: space.lg,
+              flexShrink: 0
             }}
           >
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <button
-                onClick={onClose}
-                style={{
-                  padding: '8px 16px',
-                  backgroundColor: 'transparent',
-                  border: `1px solid ${isDarkTheme ? '#3C3C3C' : '#d1d5db'}`,
-                  borderRadius: '4px',
-                  color: isDarkTheme ? '#FFFFFF' : '#111827',
-                  cursor: 'pointer',
-                  fontSize: '13px',
-                  fontWeight: '500'
-                }}
-              >
+            <div style={{ display: 'flex', gap: space.sm }}>
+              <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={onClose}>
                 Cancel
-              </button>
+              </Button>
             </div>
 
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <button
-                onClick={handleCopyToClipboard}
-                style={{
-                  padding: '8px 16px',
-                  backgroundColor: 'transparent',
-                  border: `1px solid ${isDarkTheme ? '#3C3C3C' : '#d1d5db'}`,
-                  borderRadius: '4px',
-                  color: isDarkTheme ? '#FFFFFF' : '#111827',
-                  cursor: 'pointer',
-                  fontSize: '13px',
-                  fontWeight: '500'
-                }}
-              >
+            <div style={{ display: 'flex', gap: space.sm }}>
+              <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleCopyToClipboard}>
                 {isCopied ? 'Copied!' : 'Copy'}
-              </button>
-              
-              <button
-                onClick={handleExportJSON}
-                style={{
-                  padding: '8px 16px',
-                  backgroundColor: 'transparent',
-                  border: `1px solid ${isDarkTheme ? '#3C3C3C' : '#d1d5db'}`,
-                  borderRadius: '4px',
-                  color: isDarkTheme ? '#FFFFFF' : '#111827',
-                  cursor: 'pointer',
-                  fontSize: '13px',
-                  fontWeight: '500'
-                }}
-              >
+              </Button>
+
+              <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleExportJSON}>
                 Export JSON
-              </button>
-              
-              <button
-                onClick={handleApply}
-                style={{
-                  padding: '8px 16px',
-                  backgroundColor: '#0c8ce9',
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: '4px',
-                  cursor: 'pointer',
-                  fontSize: '13px',
-                  fontWeight: '500'
-                }}
-              >
+              </Button>
+
+              <Button variant="primary" size="md" isDarkTheme={isDarkTheme} onClick={handleApply}>
                 Apply to plugin
-              </button>
+              </Button>
             </div>
           </div>
         </div>

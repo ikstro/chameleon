@@ -194,24 +194,15 @@ const FigmaExportModal: React.FC<FigmaExportModalProps> = ({ open, onClose }) =>
           justifyContent: 'space-between'
         }}
       >
-        <button 
-          className="secondary"
-          onClick={onClose}
-          style={{
-            fontSize: '13px',
-            fontWeight: '500'
-          }}
-        >
+        <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={onClose}>
           Cancel
-        </button>
-        <Button 
+        </Button>
+        <Button
+          variant="primary"
+          size="md"
+          isDarkTheme={isDarkTheme}
           onClick={handleExport}
           disabled={!collections.some(c => c.checked)}
-          className="primary"
-          style={{
-            fontSize: '13px',
-            fontWeight: '500'
-          }}
         >
           Export
         </Button>
