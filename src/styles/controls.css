@@ -56,31 +56,6 @@
   cursor: not-allowed;
 }
 
-/* ---- Editable inline labels ---------------------------------------------- */
-/* Plain text that turns into an input on click. Hover reveals a neutral wash
-   and a pencil icon to signal "click to edit". Pencil tints with currentColor,
-   so it works in both themes. */
-.cham-editable {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 4px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-.cham-editable:hover {
-  background-color: rgba(127, 127, 127, 0.14);
-}
-.cham-editable__pencil {
-  opacity: 0;
-  flex-shrink: 0;
-  transition: opacity 0.15s ease;
-}
-.cham-editable:hover .cham-editable__pencil {
-  opacity: 0.55;
-}
-
 /* ---- Text inputs --------------------------------------------------------- */
 .cham-input {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;

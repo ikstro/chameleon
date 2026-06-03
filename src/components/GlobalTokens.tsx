@@ -6,7 +6,7 @@ import HSLEditor from './HSLEditor';
 import ScrollContainer from './ScrollContainer';
 import { Toggle } from './ui/toggle';
 import { Button, IconButton, TextInput, Divider } from './ui';
-import { getColors, radius, space, font } from '../styles/tokens';
+import { getColors, space, font } from '../styles/tokens';
 
 const GlobalTokens: React.FC = () => {
   const store = useTokensStore.getState();
@@ -21,12 +21,8 @@ const GlobalTokens: React.FC = () => {
     globalTokens.palettes.length > 0 ? globalTokens.palettes[0].id : null
   );
   
-  // For collection name editing
-  const [isEditingCollectionName, setIsEditingCollectionName] = useState(false);
+  // Collection / theme name editing (always-on inputs, committed on blur/Enter)
   const [editingCollectionName, setEditingCollectionName] = useState(globalTokens.name);
-  
-  // For theme name editing
-  const [isEditingThemeName, setIsEditingThemeName] = useState(false);
   const [editingThemeName, setEditingThemeName] = useState(globalTokens.themeName || (theme === 'light' ? 'Light' : 'Dark'));
   
   // Get the selected palette
@@ -218,15 +214,8 @@ const GlobalTokens: React.FC = () => {
     }
   };
   
-  // Handle collection name edit start
-  const handleCollectionNameClick = () => {
-    setIsEditingCollectionName(true);
-  };
-  
-  // Handle collection name edit end
+  // Commit collection name on blur / Enter
   const handleCollectionNameBlur = () => {
-    setIsEditingCollectionName(false);
-    
     if (editingCollectionName.trim() !== '') {
       globalTokenActions.updateCollectionName(editingCollectionName);
     } else {
@@ -246,17 +235,9 @@ const GlobalTokens: React.FC = () => {
     }
   };
   
-  // Handle theme name edit start
-  const handleThemeNameClick = () => {
-    setIsEditingThemeName(true);
-  };
-  
-  // Handle theme name edit end
+  // Commit theme name on blur / Enter
   const handleThemeNameBlur = () => {
-    setIsEditingThemeName(false);
-    
     if (editingThemeName.trim() !== '') {
-      // Update theme name
       globalTokenActions.updateThemeName(editingThemeName.trim());
     } else {
       setEditingThemeName(globalTokens.themeName || (theme === 'light' ? 'Light' : 'Dark'));
@@ -323,13 +304,6 @@ const GlobalTokens: React.FC = () => {
         padding: `${space.xs}px 0`,
         marginBottom: '0',
       },
-      themeLabel: {
-        backgroundColor: c.surfaceHover,
-        color: c.text,
-        padding: `2px ${space.sm}px`,
-        borderRadius: radius.sm,
-        fontSize: font.size.md,
-      },
       headerContainer: {
         display: 'flex',
         alignItems: 'center',
@@ -364,24 +338,6 @@ const GlobalTokens: React.FC = () => {
 
   const styles = getControlStyles();
 
-  // Pencil cue for editable labels — revealed on hover via .cham-editable.
-  const pencilIcon = (
-    <svg
-      className="cham-editable__pencil"
-      width="11"
-      height="11"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M12 20h9" />
-      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-    </svg>
-  );
-
   return (
     <div style={{
       padding: `${space.md}px ${space.lg}px`,
@@ -392,57 +348,29 @@ const GlobalTokens: React.FC = () => {
     }}>
       {/* Info bar */}
       <div style={styles.infoBar}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
-          <div style={{ fontWeight: 500, fontSize: font.size.md, whiteSpace: 'nowrap' }}>
-            {isEditingCollectionName ? (
-              <TextInput
-                value={editingCollectionName}
-                onChange={handleCollectionNameChange}
-                onBlur={handleCollectionNameBlur}
-                onKeyDown={handleCollectionNameKeyDown}
-                autoFocus
-                isDarkTheme={isDark}
-                style={{ width: 150 }}
-              />
-            ) : (
-              <span
-                className="cham-editable"
-                onClick={handleCollectionNameClick}
-                title="Click to rename collection"
-                style={styles.themeLabel}
-              >
-                {editingCollectionName}
-                {pencilIcon}
-              </span>
-            )}
-          </div>
-          <div style={{ 
-            display: 'flex',
-            alignItems: 'center',
-            gap: '4px',
-          }}>
-            {isEditingThemeName ? (
-              <TextInput
-                value={editingThemeName}
-                onChange={handleThemeNameChange}
-                onBlur={handleThemeNameBlur}
-                onKeyDown={handleThemeNameKeyDown}
-                autoFocus
-                isDarkTheme={isDark}
-                style={{ width: 60 }}
-              />
-            ) : (
-              <span
-                className="cham-editable"
-                onClick={handleThemeNameClick}
-                title="Click to rename theme"
-                style={styles.themeLabel}
-              >
-                {editingThemeName}
-                {pencilIcon}
-              </span>
-            )}
-          </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+          {/* Collection name — always an input (like HEX) so it reads as editable */}
+          <TextInput
+            value={editingCollectionName}
+            onChange={handleCollectionNameChange}
+            onBlur={handleCollectionNameBlur}
+            onKeyDown={handleCollectionNameKeyDown}
+            isDarkTheme={isDark}
+            size="sm"
+            title="Rename collection"
+            style={{ width: 132, fontSize: font.size.md, fontWeight: 500 }}
+          />
+          {/* Theme name — same treatment */}
+          <TextInput
+            value={editingThemeName}
+            onChange={handleThemeNameChange}
+            onBlur={handleThemeNameBlur}
+            onKeyDown={handleThemeNameKeyDown}
+            isDarkTheme={isDark}
+            size="sm"
+            title="Rename theme"
+            style={{ width: 64, fontSize: font.size.md }}
+          />
         </div>
         
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
