@@ -17,9 +17,9 @@ const Toggle: React.FC<ToggleProps> = ({ isChecked, onChange, isDarkTheme }) => 
     <div
       onClick={onChange}
       style={{
-        width: '40px',
-        height: '20px',
-        borderRadius: '10px',
+        width: '32px',
+        height: '16px',
+        borderRadius: '8px',
         backgroundColor: isChecked ? c.primary : c.border,
         position: 'relative',
         cursor: 'pointer',
@@ -29,8 +29,8 @@ const Toggle: React.FC<ToggleProps> = ({ isChecked, onChange, isDarkTheme }) => 
     >
       <div
         style={{
-          width: '16px',
-          height: '16px',
+          width: '12px',
+          height: '12px',
           borderRadius: '50%',
           backgroundColor: isChecked
             ? isDarkTheme
@@ -41,7 +41,7 @@ const Toggle: React.FC<ToggleProps> = ({ isChecked, onChange, isDarkTheme }) => 
               : '#ffffff',
           position: 'absolute',
           top: '2px',
-          left: isChecked ? '22px' : '2px',
+          left: isChecked ? '18px' : '2px',
           transition: 'left 0.2s',
           boxShadow: '0 1px 2px rgba(0, 0, 0, 0.2)',
         }}
