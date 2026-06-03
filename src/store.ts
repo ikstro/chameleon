@@ -256,10 +256,17 @@ export const useTokensStore = create<TokensStore>()(
       
       // A11Y mode
       a11yMode: false,
-      
+
+      // Manual editing mode (UI affordance; not persisted, resets per session)
+      manualMode: false,
+
       // Theme setter
-      setActiveTheme: (theme: ThemeMode) => 
+      setActiveTheme: (theme: ThemeMode) =>
         set(() => ({ activeTheme: theme })),
+
+      // Manual mode setter
+      setManualMode: (enabled: boolean) =>
+        set(() => ({ manualMode: enabled })),
       
       // A11Y mode setter
       setA11yMode: (enabled: boolean) => 
@@ -299,8 +306,9 @@ export const useTokensStore = create<TokensStore>()(
           },
           activeTheme: 'light',
           a11yMode: false,
+          manualMode: false,
         });
-        
+
         console.log('Store reset to default values');
         
         // Recalculate dark theme

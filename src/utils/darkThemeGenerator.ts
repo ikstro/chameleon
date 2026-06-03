@@ -4,6 +4,7 @@ import a11yPlugin from 'colord/plugins/a11y';
 import { useTokensStore } from '../store';
 import { GlobalTokens, ColorPalette, ColorShade } from '../types';
 import { generateColorShades, ShadeGeneratorOptions } from './colorShadeGenerator';
+import { applyLockedShades } from './shadeLocks';
 
 // Extending colord with plugins
 extend([mixPlugin, a11yPlugin]);
@@ -395,15 +396,21 @@ export function generateDarkTheme(
       };
     });
     
-    // 4. Create a new dark theme
+    // 4. Preserve any per-shade dark locks across regeneration (no-op if none).
+    const darkPalettesWithLocks = darkPalettes.map(palette => {
+      const previous = currentDarkTheme.palettes.find(p => p.name === palette.name);
+      return { ...palette, shades: applyLockedShades(palette.shades, previous?.shades) };
+    });
+
+    // 5. Create a new dark theme
     const darkTheme: GlobalTokens = {
       ...lightTheme,
       name: lightTheme.name,
       themeName: darkThemeName,
-      palettes: darkPalettes
+      palettes: darkPalettesWithLocks
     };
-    
-    // 5. Update dark theme in store
+
+    // 6. Update dark theme in store
     useTokensStore.setState({
       global: {
         ...store.global,
@@ -413,11 +420,18 @@ export function generateDarkTheme(
   } 
   else {
     // For regular mode, use the new base-500 algorithm
+    const darkPalettes = lightTheme.palettes.map(palette => {
+      const generated = transformPalette(palette, options);
+      // Preserve per-shade dark locks across regeneration (no-op if none).
+      const previous = currentDarkTheme.palettes.find(p => p.name === palette.name);
+      return { ...generated, shades: applyLockedShades(generated.shades, previous?.shades) };
+    });
+
     const darkTheme: GlobalTokens = {
       ...lightTheme,
       name: lightTheme.name,
       themeName: darkThemeName, // Use the saved name
-      palettes: lightTheme.palettes.map(palette => transformPalette(palette, options))
+      palettes: darkPalettes
     };
 
     // Update dark theme in store

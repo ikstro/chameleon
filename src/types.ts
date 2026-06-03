@@ -21,6 +21,9 @@ export interface ColorShade {
   name: string;
   value: string;
   isBase?: boolean;
+  // Manual mode: when true, the shade holds a user-picked color and acts as an
+  // interpolation anchor; unlocked shades around it are recalculated.
+  locked?: boolean;
 }
 
 // Color palette definition
@@ -95,8 +98,12 @@ export interface TokensStore {
   };
   activeTheme: ThemeMode;
   a11yMode: boolean;
+  // Manual editing mode: gates per-shade editing (popover) and lock badges.
+  // Does NOT gate the locks themselves — locks always affect generation.
+  manualMode: boolean;
   setActiveTheme: (theme: ThemeMode) => void;
   setA11yMode: (enabled: boolean) => void;
+  setManualMode: (enabled: boolean) => void;
   resetStore: () => boolean;
   actions?: TokenStoreActions;
 }

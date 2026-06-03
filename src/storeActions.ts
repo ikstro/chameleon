@@ -3,9 +3,10 @@ import { ColorPalette, SemanticCategory, Component, GlobalTokens, TokenData, Col
 import { colord } from 'colord';
 import { generateDarkTheme } from './utils/darkThemeGenerator';
 import { generateA11yColorShades } from './utils/colorShadeGenerator';
-import { 
-  updateA11yShadesCount 
+import {
+  updateA11yShadesCount
 } from './utils/colorShadeGenerator';
+import { applyLockedShades } from './utils/shadeLocks';
 import { 
   convertGlobalToFigmaVariables as convertGlobalToFigma, 
   convertSemanticToFigmaVariables as convertSemanticToFigma 
@@ -31,17 +32,21 @@ function regenerateLightShades(
   a11yMode: boolean,
   existingShades?: ColorShade[]
 ): ColorShade[] {
+  let generated: ColorShade[];
   if (a11yMode) {
     const result = generateA11yColorShades(baseColor, shadeCount);
-    return result.colors.map((color, index) => ({
+    generated = result.colors.map((color, index) => ({
       name: existingShades && existingShades[index]
         ? existingShades[index].name
         : (index === 0 ? '50' : `${index * 100}`),
       value: color,
       isBase: index === result.baseColorIndex && !result.baseColorClamped,
     }));
+  } else {
+    generated = generateShades(baseColor, shadeCount, existingShades);
   }
-  return generateShades(baseColor, shadeCount, existingShades);
+  // Preserve manual shade locks across regeneration (no-op when nothing locked).
+  return applyLockedShades(generated, existingShades);
 }
 
 // Actions for Global Tokens
@@ -443,6 +448,142 @@ export const globalTokenActions = {
     });
     
     // Update dark theme based on light theme
+    generateDarkTheme();
+  },
+
+  // Toggle manual editing mode (gates per-shade editing + lock badges in UI)
+  toggleManualMode: () => {
+    const store = useTokensStore.getState();
+    useTokensStore.setState({ manualMode: !store.manualMode });
+  },
+
+  // Manual mode: set a shade's color and lock it (acts as interpolation anchor).
+  // Light theme is authoritative → edit light, regenerate dark.
+  // Dark theme keeps its own locks → edit dark directly, no dark regeneration.
+  setShadeColor: (paletteId: string, shadeIndex: number, color: string) => {
+    const store = useTokensStore.getState();
+    const theme = store.activeTheme;
+    const { shadeCount } = store.global.light;
+    const isA11yMode = store.a11yMode;
+
+    if (theme === 'dark') {
+      // Pin the color directly in the dark palette, then re-interpolate around it.
+      useTokensStore.setState({
+        global: {
+          ...store.global,
+          dark: {
+            ...store.global.dark,
+            palettes: store.global.dark.palettes.map(palette => {
+              if (palette.id !== paletteId) return palette;
+              const updated = palette.shades.map((shade, index) =>
+                index === shadeIndex
+                  ? { ...shade, value: color, locked: true }
+                  : shade
+              );
+              return { ...palette, shades: applyLockedShades(updated, updated) };
+            })
+          }
+        }
+      });
+      return;
+    }
+
+    // Light theme: map by id, pin + lock, regenerate the ramp, then dark.
+    const targetPalette = store.global.light.palettes.find(p => p.id === paletteId);
+    if (!targetPalette) {
+      console.error(`Palette not found for ID: ${paletteId}`);
+      return;
+    }
+    const lockedShades = targetPalette.shades.map((shade, index) =>
+      index === shadeIndex ? { ...shade, value: color, locked: true } : shade
+    );
+    const newShades = regenerateLightShades(targetPalette.baseColor, shadeCount, isA11yMode, lockedShades);
+
+    useTokensStore.setState({
+      global: {
+        ...store.global,
+        light: {
+          ...store.global.light,
+          palettes: store.global.light.palettes.map(palette =>
+            palette.id === paletteId ? { ...palette, shades: newShades } : palette
+          )
+        }
+      }
+    });
+
+    generateDarkTheme();
+  },
+
+  // Manual mode: toggle a shade's lock. Locking pins the current color;
+  // unlocking returns the shade to its algorithmic value and re-flows the segment.
+  toggleShadeLock: (paletteId: string, shadeIndex: number) => {
+    const store = useTokensStore.getState();
+    const theme = store.activeTheme;
+    const { shadeCount } = store.global.light;
+    const isA11yMode = store.a11yMode;
+
+    if (theme === 'dark') {
+      const palette = store.global.dark.palettes.find(p => p.id === paletteId);
+      if (!palette) return;
+      const willUnlock = palette.shades[shadeIndex]?.locked === true;
+      const toggled = palette.shades.map((shade, index) =>
+        index === shadeIndex ? { ...shade, locked: !shade.locked } : shade
+      );
+
+      // Write the toggled lock state into the dark palette first.
+      useTokensStore.setState({
+        global: {
+          ...store.global,
+          dark: {
+            ...store.global.dark,
+            palettes: store.global.dark.palettes.map(p =>
+              p.id === paletteId ? { ...p, shades: toggled } : p
+            )
+          }
+        }
+      });
+
+      if (willUnlock) {
+        // Revert the shade to algorithmic: regenerate dark from light, which
+        // re-derives unlocked dark shades and preserves the remaining dark locks.
+        generateDarkTheme();
+      } else {
+        // Newly locked: re-anchor and re-interpolate around it.
+        useTokensStore.setState(prev => ({
+          global: {
+            ...prev.global,
+            dark: {
+              ...prev.global.dark,
+              palettes: prev.global.dark.palettes.map(p =>
+                p.id === paletteId ? { ...p, shades: applyLockedShades(p.shades, p.shades) } : p
+              )
+            }
+          }
+        }));
+      }
+      return;
+    }
+
+    // Light theme: toggle, regenerate (unlocked shade reverts), then dark.
+    const palette = store.global.light.palettes.find(p => p.id === paletteId);
+    if (!palette) return;
+    const toggled = palette.shades.map((shade, index) =>
+      index === shadeIndex ? { ...shade, locked: !shade.locked } : shade
+    );
+    const newShades = regenerateLightShades(palette.baseColor, shadeCount, isA11yMode, toggled);
+
+    useTokensStore.setState({
+      global: {
+        ...store.global,
+        light: {
+          ...store.global.light,
+          palettes: store.global.light.palettes.map(p =>
+            p.id === paletteId ? { ...p, shades: newShades } : p
+          )
+        }
+      }
+    });
+
     generateDarkTheme();
   }
 };

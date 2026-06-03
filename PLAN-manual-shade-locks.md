@@ -1,6 +1,14 @@
-# [ОТЛОЖЕНО] Ручной режим: замки на отдельных шейдах (per-theme)
+# Ручной режим: замки на отдельных шейдах (per-theme)
 
-> Статус: **отложено**. Делается ПОСЛЕ рефактора `regenerateLightShades` (см. отдельный план рефактора). Этот документ — спецификация клиентской фичи, к реализации не приступать без отдельного решения.
+> Статус: **готов к реализации**. Предусловие (рефактор `regenerateLightShades`) выполнено и закоммичено (`084cc9c`). Продуктовые развилки закрыты — см. «Решения».
+
+## Решения (финал)
+
+- **Режим Б — глобальный тумблер «Manual»** в шапке Global Tokens. Один на все палитры.
+- **Manual OFF (дефолт):** клик по свотчу = копировать (текущее поведение, не трогаем), бейджи-замки скрыты, popover не открывается.
+- **Manual ON:** клик по свотчу = открыть редактор; видны бейджи-замки на закреплённых.
+- **Замки всегда влияют на генерацию** независимо от тумблера. Тумблер гейтит только редактирование (popover) и показ бейджей — НЕ данные. Залоченный серый dark-фон держится и при выключенном Manual.
+- Состояние тумблера — `manualMode: boolean` в сторе (UI-стейт), дефолт `false`.
 
 ## Контекст (запрос клиентов)
 
@@ -51,11 +59,15 @@ colord c `mix`-плагином уже подключён ([darkThemeGenerator.t
 
 ## UI
 
-Новый `src/components/ShadeEditorPopover.tsx` — лёгкий popover через портал (паттерн `Tooltip` из [ColorBox.tsx:16-41](src/components/ColorBox.tsx#L16-L41)). Содержит: нативный `<input type="color">` (как в [ColorPaletteRow.tsx:206-216](src/components/ColorPaletteRow.tsx#L206-L216)), hex-инпут, переключатель Lock/Unlock (`Toggle` из [src/components/ui/toggle.tsx](src/components/ui/toggle.tsx)), кнопку Copy. Правка цвета → авто-lock.
+**Глобальный тумблер.** В шапке Global Tokens ([GlobalTokens.tsx](src/components/GlobalTokens.tsx)) — `Toggle` «Manual» из [src/components/ui/toggle.tsx](src/components/ui/toggle.tsx), читает/пишет `manualMode` стора.
 
-[src/components/ColorBox.tsx](src/components/ColorBox.tsx) — **клик по свотчу открывает редактор** (popover). Текущее «клик = копировать» убирается, копирование — кнопкой Copy внутри popover. Бейдж-замок поверх закреплённого свотча (`locked`).
+Новый `src/components/ShadeEditorPopover.tsx` — лёгкий popover через портал (паттерн `Tooltip` из ColorBox). Содержит: нативный `<input type="color">` (как в `ColorPaletteRow`), hex-инпут, переключатель Lock/Unlock (`Toggle`), кнопку Copy. Правка цвета → авто-lock.
 
-Проброс пропсов `paletteId / shadeIndex / theme / locked` + колбэков `onSetColor / onToggleLock` через [ColorPaletteRow.tsx:255-277](src/components/ColorPaletteRow.tsx#L255-L277) из `GlobalTokens.tsx`.
+[src/components/ColorBox.tsx](src/components/ColorBox.tsx) — поведение **зависит от `manualMode`**:
+- `manualMode === false` → клик = копировать (как сейчас), бейджи-замки НЕ рисуем.
+- `manualMode === true` → клик открывает `ShadeEditorPopover`; копирование — кнопкой Copy внутри popover; бейдж-замок поверх закреплённого свотча (`locked`).
+
+Проброс пропсов `paletteId / shadeIndex / theme / locked` + `manualMode` + колбэков `onSetColor / onToggleLock` через `ColorPaletteRow` из `GlobalTokens.tsx`. Номера строк в ссылках сдвинулись после миграции дизайн-системы — сверять при реализации.
 
 ## Граничные случаи
 
