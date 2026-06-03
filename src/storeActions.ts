@@ -16,6 +16,34 @@ import {
 } from './modules/export/utils/convertToTokenStudio';
 import { create } from 'zustand';
 
+/**
+ * Generates light-theme shades for a single palette, choosing the standard or
+ * A11Y algorithm based on `a11yMode`. Centralizes logic previously duplicated
+ * across globalTokenActions (base color / shade count / A11Y toggle / recalculate)
+ * and the JSON import path. Behavior matches the prior inline blocks exactly:
+ * - A11Y: generateA11yColorShades with default options (preserveBaseHue=true),
+ *   names taken from existingShades by index, default '50'/`index*100` otherwise.
+ * - standard: generateShades (which itself preserves names and sets isBase).
+ */
+function regenerateLightShades(
+  baseColor: string,
+  shadeCount: number,
+  a11yMode: boolean,
+  existingShades?: ColorShade[]
+): ColorShade[] {
+  if (a11yMode) {
+    const result = generateA11yColorShades(baseColor, shadeCount);
+    return result.colors.map((color, index) => ({
+      name: existingShades && existingShades[index]
+        ? existingShades[index].name
+        : (index === 0 ? '50' : `${index * 100}`),
+      value: color,
+      isBase: index === result.baseColorIndex && !result.baseColorClamped,
+    }));
+  }
+  return generateShades(baseColor, shadeCount, existingShades);
+}
+
 // Actions for Global Tokens
 export const globalTokenActions = {
   // Update theme name (Light/Dark)
@@ -50,32 +78,10 @@ export const globalTokenActions = {
     const { shadeCount } = global[operationalTheme];
     
     // Update each palette with the appropriate generation algorithm
-    const updatedPalettes = global[operationalTheme].palettes.map(palette => {
-      // Recalculate shades based on A11Y mode
-      const { baseColor, shades: existingShades } = palette;
-      
-      // Generate new shades with A11Y or standard algorithm
-      let newShades;
-      if (newA11yMode) {
-        // Use A11Y algorithm
-        const result = generateA11yColorShades(baseColor, shadeCount);
-        newShades = result.colors.map((color, index) => ({
-          name: index < existingShades.length 
-                ? existingShades[index].name 
-                : (index === 0 ? '50' : `${index * 100}`),
-          value: color,
-          isBase: index === result.baseColorIndex && !result.baseColorClamped
-        }));
-      } else {
-        // Use standard algorithm
-        newShades = generateShades(baseColor, shadeCount, existingShades);
-      }
-      
-      return {
-        ...palette,
-        shades: newShades
-      };
-    });
+    const updatedPalettes = global[operationalTheme].palettes.map(palette => ({
+      ...palette,
+      shades: regenerateLightShades(palette.baseColor, shadeCount, newA11yMode, palette.shades)
+    }));
     
     // Update all palettes at once
     useTokensStore.setState({
@@ -229,19 +235,7 @@ export const globalTokenActions = {
     const existingLightShades = currentLightPalette ? currentLightPalette.shades : [];
     
     // 3. Recalculate shades for the LIGHT theme based on the selected algorithm
-    let newLightShades; 
-    if (isA11yMode) {
-      // Use A11Y algorithm
-      const result = generateA11yColorShades(baseColor, shadeCount);
-      newLightShades = result.colors.map((color, index) => ({
-        name: existingLightShades[index] ? existingLightShades[index].name : `${index * 100}`,
-        value: color,
-        isBase: index === result.baseColorIndex && !result.baseColorClamped
-      }));
-    } else {
-      // Use standard algorithm
-      newLightShades = generateShades(baseColor, shadeCount, existingLightShades);
-    }
+    const newLightShades = regenerateLightShades(baseColor, shadeCount, isA11yMode, existingLightShades);
     
     // 4. Recalculate shades for the DARK theme using the same base color
     // Note: We use the *original* base color for dark theme calculation, not the potentially modified dark base color
@@ -331,20 +325,8 @@ export const globalTokenActions = {
     const paletteId = id || generateId();
     
     // Generate shades using the appropriate algorithm
-    let shades;
-    if (isA11yMode) {
-      // Use A11Y algorithm
-      const result = generateA11yColorShades(baseColor, shadeCount);
-      shades = result.colors.map((color, index) => ({
-        name: `${index === 0 ? '50' : index * 100}`, // Default names (50, 100, 200, ...)
-        value: color,
-        isBase: index === result.baseColorIndex && !result.baseColorClamped
-      }));
-    } else {
-      // Use standard algorithm
-      shades = generateShades(baseColor, shadeCount);
-    }
-    
+    const shades = regenerateLightShades(baseColor, shadeCount, isA11yMode);
+
     // Create new palette
     const newPalette: ColorPalette = {
       id: paletteId,
@@ -380,74 +362,29 @@ export const globalTokenActions = {
     // Ensure newCount is within valid range (5-15)
     const validCount = Math.max(5, Math.min(15, newCount));
 
-    // Если в A11Y режиме, нужна полная регенерация палитр
-    if (isA11yMode) {
-      // Сохраняем базовые цвета всех палитр
-      const paletteBaseColors = store.global[operationalTheme].palettes.map(palette => ({
-        id: palette.id,
-        baseColor: palette.baseColor,
-        name: palette.name
-      }));
-      
-      // Полностью регенерируем все палитры
-      const updatedLightPalettes = paletteBaseColors.map(({ id, baseColor, name }) => {
-        // Генерируем новую палитру с гарантированной монотонностью
-        const { colors, baseColorIndex } = generateA11yColorShades(
-          baseColor,
-          validCount,
-          { preserveBaseHue: true }
-        );
-        
-        // Создаем новые шейды
-        const shades = colors.map((color, index) => ({
-          name: index === 0 ? '50' : `${index * 100}`, // Имена шейдов по индексу
-          value: color,
-          isBase: index === baseColorIndex
-        }));
-        
-        return { id, name, baseColor, shades };
-      });
-      
-      // Обновляем state
-      useTokensStore.setState({
-        global: {
-          ...store.global,
-          [operationalTheme]: {
-            ...store.global[operationalTheme],
-            shadeCount: validCount,
-            palettes: updatedLightPalettes
-          }
+    // Regenerate every palette at the new shade count.
+    // A11Y branch historically resets shade names to defaults (no existingShades);
+    // standard branch passes existing shades to preserve names.
+    const updatedPalettes = store.global[operationalTheme].palettes.map(palette => ({
+      ...palette,
+      shades: regenerateLightShades(
+        palette.baseColor,
+        validCount,
+        isA11yMode,
+        isA11yMode ? undefined : palette.shades
+      )
+    }));
+
+    useTokensStore.setState({
+      global: {
+        ...store.global,
+        [operationalTheme]: {
+          ...store.global[operationalTheme],
+          shadeCount: validCount,
+          palettes: updatedPalettes
         }
-      });
-    } else {
-      // Standard approach for non-A11Y mode
-      // Generate new shades for each palette
-      const updatedPalettes = store.global[operationalTheme].palettes.map(palette => {
-        // Standard generator
-        const newShades = generateShades(
-          palette.baseColor, 
-          validCount, 
-          palette.shades // Pass existing shades to preserve names
-        );
-        
-        return {
-          ...palette,
-          shades: newShades
-        };
-      });
-      
-      // Update store
-      useTokensStore.setState({
-        global: {
-          ...store.global,
-          [operationalTheme]: {
-            ...store.global[operationalTheme],
-            shadeCount: validCount,
-            palettes: updatedPalettes
-          }
-        }
-      });
-    }
+      }
+    });
     
     // Automatic dark theme update
     generateDarkTheme();
@@ -489,31 +426,10 @@ export const globalTokenActions = {
     const lightTheme = store.global.light;
     
     // Regenerate shades for all palettes in light theme considering A11Y mode
-    const updatedPalettes = lightTheme.palettes.map(palette => {
-      const { baseColor, shades: existingShades } = palette;
-      
-      // Use different generation functions depending on accessibility mode
-      let newShades;
-      if (a11yMode) {
-        // Use A11Y algorithm
-        const result = generateA11yColorShades(baseColor, shadeCount);
-        newShades = result.colors.map((color, index) => ({
-          name: index < existingShades.length 
-                 ? existingShades[index].name 
-                 : (index === 0 ? '50' : `${index * 100}`),
-          value: color,
-          isBase: index === result.baseColorIndex && !result.baseColorClamped
-        }));
-      } else {
-        // Use standard algorithm
-        newShades = generateShades(baseColor, shadeCount, existingShades);
-      }
-      
-      return {
-        ...palette,
-        shades: newShades
-      };
-    });
+    const updatedPalettes = lightTheme.palettes.map(palette => ({
+      ...palette,
+      shades: regenerateLightShades(palette.baseColor, shadeCount, a11yMode, palette.shades)
+    }));
     
     // Update light theme
     useTokensStore.setState({
@@ -788,32 +704,10 @@ export const exportActions = {
         const { shadeCount } = global[operationalTheme];
         
         // Update each palette with the appropriate algorithm
-        const updatedPalettes = global[operationalTheme].palettes.map(palette => {
-          // Recalculate shades based on A11Y mode
-          const { baseColor, shades: existingShades } = palette;
-          
-          // Generate new shades with A11Y or standard algorithm
-          let newShades;
-          if (a11yMode) {
-            // Use A11Y algorithm
-            const result = generateA11yColorShades(baseColor, shadeCount);
-            newShades = result.colors.map((color, index) => ({
-              name: index < existingShades.length 
-                    ? existingShades[index].name 
-                    : (index === 0 ? '50' : `${index * 100}`),
-              value: color,
-              isBase: index === result.baseColorIndex && !result.baseColorClamped
-            }));
-          } else {
-            // Use standard algorithm
-            newShades = generateShades(baseColor, shadeCount, existingShades);
-          }
-          
-          return {
-            ...palette,
-            shades: newShades
-          };
-        });
+        const updatedPalettes = global[operationalTheme].palettes.map(palette => ({
+          ...palette,
+          shades: regenerateLightShades(palette.baseColor, shadeCount, a11yMode, palette.shades)
+        }));
         
         // Update all palettes at once
         useTokensStore.setState({
