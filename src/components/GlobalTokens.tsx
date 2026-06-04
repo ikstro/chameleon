@@ -5,7 +5,7 @@ import ColorPaletteRow from './ColorPaletteRow';
 import HSLEditor from './HSLEditor';
 import ScrollContainer from './ScrollContainer';
 import { Toggle } from './ui/toggle';
-import { Button, IconButton, TextInput, Divider } from './ui';
+import { IconButton, TextInput, Divider } from './ui';
 import { getColors, space, font } from '../styles/tokens';
 
 const GlobalTokens: React.FC = () => {
@@ -327,9 +327,9 @@ const GlobalTokens: React.FC = () => {
       headerItem: {
         flexShrink: 0,
         textAlign: 'center' as const,
-        // Match the row swatch cell width (ColorBox containerSize = 28 + 8) so
+        // Match the row swatch cell width (ColorBox containerSize = 22 + 8) so
         // the numbers sit centered over the swatches.
-        width: '36px',
+        width: '30px',
         fontSize: font.size.sm,
         fontWeight: font.weight.medium,
       },
@@ -340,7 +340,7 @@ const GlobalTokens: React.FC = () => {
 
   return (
     <div style={{
-      padding: `${space.md}px ${space.lg}px`,
+      padding: `${space.md}px ${space.md}px`,
       color: c.text,
       display: 'flex',
       flexDirection: 'column',
@@ -358,7 +358,7 @@ const GlobalTokens: React.FC = () => {
             isDarkTheme={isDark}
             size="sm"
             title="Rename collection"
-            style={{ width: 132, fontSize: font.size.md, fontWeight: 500 }}
+            style={{ width: 140, fontSize: font.size.md, fontWeight: 500 }}
           />
           {/* Theme name — same treatment */}
           <TextInput
@@ -369,7 +369,7 @@ const GlobalTokens: React.FC = () => {
             isDarkTheme={isDark}
             size="sm"
             title="Rename theme"
-            style={{ width: 64, fontSize: font.size.md }}
+            style={{ width: 140, fontSize: font.size.md }}
           />
         </div>
         
@@ -418,7 +418,7 @@ const GlobalTokens: React.FC = () => {
           <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 20, alignSelf: 'center' }} />
 
           {/* A11Y Mode Checkbox */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
             <span style={{ fontSize: font.size.sm, fontWeight: 500 }}>A11Y</span>
             <Toggle
               isChecked={a11yMode}
@@ -426,47 +426,12 @@ const GlobalTokens: React.FC = () => {
               isDarkTheme={theme === 'dark'}
             />
           </div>
-
-          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 20, alignSelf: 'center' }} />
-
-          {/* Shade count controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span style={{ fontSize: font.size.sm, fontWeight: font.weight.medium, marginRight: '2px' }}>Shades</span>
-            <IconButton
-              isDarkTheme={isDark}
-              size={24}
-              onClick={() => handleShadeCountChange(-1)}
-              disabled={globalTokens.shadeCount <= 5}
-              aria-label="Decrease shade count"
-              style={{ border: `1px solid ${c.border}`, color: c.text }}
-            >
-              −
-            </IconButton>
-            <span style={{ minWidth: 16, textAlign: 'center' }}>{globalTokens.shadeCount}</span>
-            <IconButton
-              isDarkTheme={isDark}
-              size={24}
-              onClick={() => handleShadeCountChange(1)}
-              disabled={globalTokens.shadeCount >= 15}
-              aria-label="Increase shade count"
-              style={{ border: `1px solid ${c.border}`, color: c.text }}
-            >
-              +
-            </IconButton>
-          </div>
-          
-          <Divider isDarkTheme={isDark} orientation="vertical" style={{ height: 20, alignSelf: 'center' }} />
-          
-          {/* Add palette button */}
-          <Button variant="secondary" size="sm" isDarkTheme={isDark} onClick={handleAddPalette}>
-            Add Palette
-          </Button>
         </div>
       </div>
-      
+
       {/* Line separator after info bar */}
       <Divider isDarkTheme={isDark} spacing={6} />
-      
+
       {/* Column headers */}
       <div style={styles.headerContainer}>
         {/* Name header */}
@@ -475,11 +440,11 @@ const GlobalTokens: React.FC = () => {
         </div>
         
         {/* Base color header */}
-        <div style={{ ...styles.headerColumn, marginRight: '8px', width: '28px', textAlign: 'center' }}>
+        <div style={{ ...styles.headerColumn, marginRight: '8px', width: '22px', textAlign: 'center' }}>
           Base
         </div>
 
-        {/* HEX header */}
+        {/* HEX header — width+marginRight must equal the row HEX zone (104px) so the ramp aligns */}
         <div style={{ ...styles.headerColumn, width: '72px', marginRight: '32px', textAlign: 'center' }}>
           HEX
         </div>
@@ -545,7 +510,60 @@ const GlobalTokens: React.FC = () => {
           />
         ))}
       </ScrollContainer>
-      
+
+      {/* Fixed row below the list: shade-count stepper (left) + Add Palette (right) */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 0' }}>
+        {/* Shade count controls */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <span style={{ fontSize: font.size.sm, fontWeight: font.weight.medium, marginRight: '2px', color: c.textMuted }}>Shades</span>
+          <IconButton
+            isDarkTheme={isDark}
+            size={24}
+            onClick={() => handleShadeCountChange(-1)}
+            disabled={globalTokens.shadeCount <= 5}
+            aria-label="Decrease shade count"
+            style={{ border: `1px solid ${c.border}`, color: c.text }}
+          >
+            −
+          </IconButton>
+          <span style={{ minWidth: 16, textAlign: 'center' }}>{globalTokens.shadeCount}</span>
+          <IconButton
+            isDarkTheme={isDark}
+            size={24}
+            onClick={() => handleShadeCountChange(1)}
+            disabled={globalTokens.shadeCount >= 15}
+            aria-label="Increase shade count"
+            style={{ border: `1px solid ${c.border}`, color: c.text }}
+          >
+            +
+          </IconButton>
+        </div>
+
+        {/* Add palette */}
+        <button
+          onClick={handleAddPalette}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '6px',
+            height: '32px',
+            padding: '0 16px',
+            flexShrink: 0,
+            border: `1px dashed ${c.border}`,
+            borderRadius: '6px',
+            background: 'transparent',
+            color: c.textMuted,
+            fontSize: font.size.md,
+            fontWeight: font.weight.medium,
+            cursor: 'pointer',
+          }}
+        >
+          <span style={{ fontSize: 16, lineHeight: 1 }}>+</span>
+          Add Palette
+        </button>
+      </div>
+
       {/* HSL editor for selected palette - fixed at bottom */}
       <div style={{ marginTop: 'auto' }}>
         {selectedPalette && (

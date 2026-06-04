@@ -2,8 +2,8 @@
 console.log('Plugin starting...');
 
 // Show UI with theme settings
-figma.showUI(__html__, { 
-  width: 800, 
+figma.showUI(__html__, {
+  width: 656,
   height: 720
 });
 

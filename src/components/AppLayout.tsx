@@ -225,7 +225,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
         <div style={{
           display: 'flex',
           justifyContent: 'space-between',
-          padding: `${space.md}px ${space.lg}px`,
+          padding: '10px 8px',
           borderTop: `1px solid ${c.border}`,
         }}>
           {/* Left side - Reset button with Beta badge */}
@@ -279,21 +279,21 @@ const AppLayout: React.FC<AppLayoutProps> = ({
             </div>
           </div>
 
-          {/* Right side - Export buttons */}
+          {/* Right side - Export buttons (compact: short labels + icons) */}
           <div style={{ display: 'flex', gap: space.sm }}>
-            <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleImportExport}>
-              Export & Import
+            <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleImportExport} title="Export & Import">
+              ⤓ Export
             </Button>
 
-            <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleTokenStudio}>
+            <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleTokenStudio} title="Token Studio">
               Token Studio
             </Button>
 
-            <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleFigmaImport}>
-              Load from Figma
+            <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleFigmaImport} title="Load from Figma">
+              ⤒ Load
             </Button>
 
-            <Button variant="primary" size="md" isDarkTheme={isDarkTheme} onClick={handleFigmaExport}>
+            <Button variant="primary" size="md" isDarkTheme={isDarkTheme} onClick={handleFigmaExport} title="Send to Figma">
               Send to Figma
             </Button>
           </div>

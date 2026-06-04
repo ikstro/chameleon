@@ -139,10 +139,10 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
   
   // Стиль для кнопки цветового пикера (как ColorBox)
   const colorPickerButtonStyle = {
-    width: '28px',
-    height: '28px',
+    width: '22px',
+    height: '22px',
     borderRadius: '0px',
-    border: `1px solid ${c.border}`,
+    border: `1px solid ${isDarkTheme ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.1)'}`,
     backgroundColor: palette.baseColor,
     cursor: 'pointer',
     marginRight: space.sm,
@@ -206,7 +206,7 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
               whiteSpace: 'nowrap',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
-              fontSize: '14px',
+              fontSize: '13px',
               color: isDarkTheme ? '#ffffff' : 'inherit'
             }}
           >
@@ -227,9 +227,9 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
         />
       </div>
       
-      {/* HEX zone — fixed 104px (input + the empty gap before the ramp), so the
-          ramp always starts at the same x whether or not manual mode is on. The
-          reset ↺ lives absolutely inside the gap, costing zero flow space. */}
+      {/* HEX zone — fixed 104px (input fits the full #rrggbb code + the empty gap
+          before the ramp), so the ramp always starts at the same x whether or not
+          manual mode is on. The reset ↺ lives absolutely inside the gap, costing zero flow space. */}
       <div style={{ position: 'relative', width: 104, flexShrink: 0, display: 'flex', alignItems: 'center' }}>
         <TextInput
           value={palette.baseColor}

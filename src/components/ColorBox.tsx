@@ -76,7 +76,7 @@ const ColorBox: React.FC<ColorBoxProps> = ({
   const boxRef = useRef<HTMLDivElement>(null);
   
   // Parameters
-  const baseBoxSize = size === 'small' ? 28 : 28; // Increasing to 28px
+  const baseBoxSize = size === 'small' ? 22 : 22; // Compact swatch size
   // If adaptiveSize is enabled, reduce the block size
   const boxSize = adaptiveSize ? Math.max(baseBoxSize - 6, 22) : baseBoxSize;
   
@@ -236,8 +236,8 @@ const ColorBox: React.FC<ColorBoxProps> = ({
   const baseDot = isBase && (
     <div style={{
       position: 'absolute',
-      width: '10px',
-      height: '10px',
+      width: '9px',
+      height: '9px',
       borderRadius: '50%',
       backgroundColor: '#ffc133',
       border: `2px solid ${c.surface}`,
@@ -251,8 +251,8 @@ const ColorBox: React.FC<ColorBoxProps> = ({
   const lockBadge = manualMode && locked && (
     <div style={{
       position: 'absolute',
-      width: '13px',
-      height: '13px',
+      width: '12px',
+      height: '12px',
       borderRadius: '50%',
       backgroundColor: c.primary,
       border: `1.5px solid ${c.surface}`,
