@@ -50,6 +50,7 @@ Three token tiers, each split by theme (`light` / `dark`):
 - [src/utils/darkThemeGenerator.ts](src/utils/darkThemeGenerator.ts) — inverts the lightness scale (50 ↔ 900), keeps base at 500, boosts saturation for dark shades.
 - [src/utils/contrastChecker.ts](src/utils/contrastChecker.ts) — WCAG contrast checks.
 - Color math throughout uses **colord** with `mix`, `names`, `a11y` plugins.
+- [src/utils/shadeLocks.ts](src/utils/shadeLocks.ts) — **manual mode**. When the user pins (`locked`) shades, `applyLockedShades` re-interpolates the unlocked shades that sit between anchors (perceptual LAB mix). Anchors are the ramp ends + locked shades **only** — the base shade is *not* an automatic anchor (it anchors solely if the user explicitly locks it); with no locks the ramp is returned untouched. Locks are per-theme. In the UI the yellow base dot is hidden ([ColorPaletteRow.tsx](src/components/ColorPaletteRow.tsx)) once the center swatch value diverges from `baseColor`, while the `isBase` data flag stays intact (export + dark-theme generation depend on it). `manualMode` is a UI-only gate, not persisted.
 
 Toggling A11Y mode or changing shade count triggers a full regeneration of every palette from its stored `baseColor`.
 

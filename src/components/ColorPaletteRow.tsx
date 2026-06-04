@@ -287,7 +287,10 @@ const ColorPaletteRow: React.FC<ColorPaletteRowProps> = ({
             <ColorBox
               color={shade.value}
               size="small"
-              isBase={shade.isBase}
+              isBase={
+                shade.isBase &&
+                colord(shade.value).toHex() === colord(palette.baseColor).toHex()
+              }
               isLastColumn={index === palette.shades.length - 1}
               isDarkTheme={isDarkTheme}
               onColorBoxClick={onRowClick ? () => onRowClick(palette.id) : undefined}
