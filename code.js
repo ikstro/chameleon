@@ -49,6 +49,13 @@ figma.ui.onmessage = async (msg) => {
     return;
   }
   
+  // Resize plugin window to fit the current shade ramp (width driven by shade count)
+  if (msg.type === 'RESIZE_WINDOW') {
+    const width = Math.max(656, Math.min(800, Math.round(msg.width) || 656));
+    figma.ui.resize(width, 720);
+    return;
+  }
+
   // Message to select first palette
   if (msg.type === 'SELECT_FIRST_PALETTE') {
     console.log('Message to select first palette received');

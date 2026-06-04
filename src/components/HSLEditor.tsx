@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { colord, HslaColor } from 'colord';
 import { getColors, space } from '../styles/tokens';
 
@@ -10,8 +10,7 @@ interface HSLEditorProps {
 
 const HSLEditor: React.FC<HSLEditorProps> = ({ color, onChange, isDarkTheme = false }) => {
   const [hsl, setHsl] = useState<HslaColor>(colord(color).toHsl());
-  const colorInputRef = useRef<HTMLInputElement>(null);
-  
+
   // Update HSL when color prop changes
   useEffect(() => {
     setHsl(colord(color).toHsl());
@@ -37,12 +36,6 @@ const HSLEditor: React.FC<HSLEditorProps> = ({ color, onChange, isDarkTheme = fa
     const newHsl = { ...hsl, l: newLightness };
     setHsl(newHsl);
     onChange(colord(newHsl).toHex());
-  };
-  
-  // Function to handle color change through native picker
-  const handleColorPickerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newColor = e.target.value;
-    onChange(newColor);
   };
   
   // Create gradient backgrounds for sliders
@@ -71,10 +64,8 @@ const HSLEditor: React.FC<HSLEditorProps> = ({ color, onChange, isDarkTheme = fa
     width: '100%',
     height: '8px',
     appearance: 'none' as const,
-    borderRadius: '1px',
+    borderRadius: '999px',
     outline: 'none',
-    opacity: 0.8,
-    transition: 'opacity 0.2s',
   };
   
   const c = getColors(isDarkTheme);
@@ -165,21 +156,32 @@ const HSLEditor: React.FC<HSLEditorProps> = ({ color, onChange, isDarkTheme = fa
         {`
           input[type=range]::-webkit-slider-thumb {
             appearance: none;
-            width: 16px;
-            height: 16px;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
-            background: white;
-            border: 2px solid ${thumbColor};
+            background: ${thumbColor};
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 1px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.35);
             cursor: pointer;
+            transition: transform .12s ease;
           }
-          
+          input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+          }
+
           input[type=range]::-moz-range-thumb {
-            width: 16px;
-            height: 16px;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
-            background: white;
-            border: 2px solid ${thumbColor};
+            background: ${thumbColor};
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 1px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.35);
             cursor: pointer;
+            transition: transform .12s ease;
+          }
+          input[type=range]::-moz-range-thumb:hover {
+            transform: scale(1.12);
           }
         `}
       </style>

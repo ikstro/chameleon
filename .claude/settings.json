@@ -3,7 +3,9 @@
     "allow": [
       "Bash(git add *)",
       "Bash(git commit *)",
-      "Bash(rm .git/COMMIT_EDITMSG_TMP)"
+      "Bash(rm .git/COMMIT_EDITMSG_TMP)",
+      "Bash(rm -f /c/Users/creoo/.claude/plans/slider-proto.html)",
+      "Bash(npm run *)"
     ]
   }
 }

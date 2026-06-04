@@ -8,6 +8,21 @@ import { Toggle } from './ui/toggle';
 import { IconButton, TextInput, Divider } from './ui';
 import { getColors, space, font } from '../styles/tokens';
 
+// Gap between shade swatches — tightens as the ramp gets denser.
+// Shared by the column-header ramp, the row ramp (ColorPaletteRow uses the same
+// thresholds) and the window-width calculation below.
+const shadeGap = (count: number): number => (count > 12 ? 1 : count > 10 ? 2 : 6);
+
+// The plugin window grows/shrinks so the fixed columns + shade ramp always fit
+// without overflowing. Swatches stay a constant 30px; only the window adapts.
+// Layout constants: non-ramp content = Name(96) + Base(30) + HEX(104) + delete(30) = 260,
+// GlobalTokens side padding = 24, swatch cell = 30, +8 safety buffer. Clamped 656–800.
+const SWATCH_CELL = 30;
+const fitWindowWidth = (count: number): number => {
+  const ramp = count * SWATCH_CELL + (count - 1) * shadeGap(count);
+  return Math.max(656, Math.min(800, 284 + ramp + 8));
+};
+
 const GlobalTokens: React.FC = () => {
   const store = useTokensStore.getState();
   const theme = store.activeTheme;
@@ -24,6 +39,15 @@ const GlobalTokens: React.FC = () => {
   // Collection / theme name editing (always-on inputs, committed on blur/Enter)
   const [editingCollectionName, setEditingCollectionName] = useState(globalTokens.name);
   const [editingThemeName, setEditingThemeName] = useState(globalTokens.themeName || (theme === 'light' ? 'Light' : 'Dark'));
+
+  // Resize the plugin window so the shade ramp always fits (runs on mount too,
+  // honoring the shade count restored from storage / after an import).
+  useEffect(() => {
+    parent.postMessage(
+      { pluginMessage: { type: 'RESIZE_WINDOW', width: fitWindowWidth(globalTokens.shadeCount) } },
+      '*'
+    );
+  }, [globalTokens.shadeCount]);
   
   // Get the selected palette
   const selectedPalette = selectedPaletteId 
@@ -511,8 +535,32 @@ const GlobalTokens: React.FC = () => {
         ))}
       </ScrollContainer>
 
-      {/* Fixed row below the list: shade-count stepper (left) + Add Palette (right) */}
+      {/* Fixed row below the list: Add Palette (left) + shade-count stepper (right) */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 0' }}>
+        {/* Add palette */}
+        <button
+          onClick={handleAddPalette}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '6px',
+            height: '32px',
+            padding: '0 16px',
+            flexShrink: 0,
+            border: `1px dashed ${c.border}`,
+            borderRadius: '6px',
+            background: 'transparent',
+            color: c.textMuted,
+            fontSize: font.size.md,
+            fontWeight: font.weight.medium,
+            cursor: 'pointer',
+          }}
+        >
+          <span style={{ fontSize: 16, lineHeight: 1 }}>+</span>
+          Add Palette
+        </button>
+
         {/* Shade count controls */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <span style={{ fontSize: font.size.sm, fontWeight: font.weight.medium, marginRight: '2px', color: c.textMuted }}>Shades</span>
@@ -538,30 +586,6 @@ const GlobalTokens: React.FC = () => {
             +
           </IconButton>
         </div>
-
-        {/* Add palette */}
-        <button
-          onClick={handleAddPalette}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '6px',
-            height: '32px',
-            padding: '0 16px',
-            flexShrink: 0,
-            border: `1px dashed ${c.border}`,
-            borderRadius: '6px',
-            background: 'transparent',
-            color: c.textMuted,
-            fontSize: font.size.md,
-            fontWeight: font.weight.medium,
-            cursor: 'pointer',
-          }}
-        >
-          <span style={{ fontSize: 16, lineHeight: 1 }}>+</span>
-          Add Palette
-        </button>
       </div>
 
       {/* HSL editor for selected palette - fixed at bottom */}
