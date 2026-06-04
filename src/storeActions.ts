@@ -394,7 +394,85 @@ export const globalTokenActions = {
     // Automatic dark theme update
     generateDarkTheme();
   },
-  
+
+  // Remove a single shade column by index (positional delete).
+  // Unlike updateShadeCount, this preserves every other shade's value/name —
+  // the ramp becomes non-uniform, like a manual list. Light is source of truth;
+  // dark is re-derived per-index by generateDarkTheme(). The index is valid in
+  // either theme because shades share order across themes (palettes don't).
+  removeShade: (index: number) => {
+    const store = useTokensStore.getState();
+    const operationalTheme = 'light'; // Always operate on light theme
+    const light = store.global[operationalTheme];
+
+    // Enforce minimum of 5 shades.
+    if (light.shadeCount <= 5) return;
+    if (index < 0 || index >= light.shadeCount) return;
+
+    const updatedPalettes = light.palettes.map(palette => ({
+      ...palette,
+      shades: palette.shades.filter((_, i) => i !== index)
+    }));
+
+    useTokensStore.setState({
+      global: {
+        ...store.global,
+        [operationalTheme]: {
+          ...light,
+          shadeCount: light.shadeCount - 1,
+          palettes: updatedPalettes
+        }
+      }
+    });
+
+    // Automatic dark theme update
+    generateDarkTheme();
+  },
+
+  // Append one shade at the end (positional add). Existing shades are untouched;
+  // the new shade continues the ramp one step darker. Symmetric with removeShade.
+  addShade: () => {
+    const store = useTokensStore.getState();
+    const operationalTheme = 'light'; // Always operate on light theme
+    const light = store.global[operationalTheme];
+
+    // Enforce maximum of 15 shades.
+    if (light.shadeCount >= 15) return;
+
+    // Next name in the standard sequence, based on the new (appended) index.
+    // Mirrors the fallback shadeNames formula in GlobalTokens.
+    const nextShadeName = (idx: number): string =>
+      idx < 10
+        ? ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'][idx]
+        : `${(idx - 9) * 100 + 900}`;
+
+    const updatedPalettes = light.palettes.map(palette => {
+      const last = palette.shades[palette.shades.length - 1];
+      const newShade: ColorShade = {
+        name: nextShadeName(palette.shades.length),
+        // Darker endpoint; .darken is a core colord method (no plugin needed)
+        // and clamps at the lightness floor on its own.
+        value: colord(last.value).darken(0.06).toHex(),
+        isBase: false
+      };
+      return { ...palette, shades: [...palette.shades, newShade] };
+    });
+
+    useTokensStore.setState({
+      global: {
+        ...store.global,
+        [operationalTheme]: {
+          ...light,
+          shadeCount: light.shadeCount + 1,
+          palettes: updatedPalettes
+        }
+      }
+    });
+
+    // Automatic dark theme update
+    generateDarkTheme();
+  },
+
   updateShadeNames: (shadeNames: string[]) => {
     const store = useTokensStore.getState();
     const theme = store.activeTheme;

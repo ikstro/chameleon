@@ -163,19 +163,14 @@ const GlobalTokens: React.FC = () => {
     setSelectedPaletteId(newPaletteId);
   };
   
-  // Handle shade count change
-  const handleShadeCountChange = (change: number) => {
-    // Calculate new shade count (from 5 to 15)
-    const currentCount = globalTokens.shadeCount;
-    const newCount = Math.max(5, Math.min(15, currentCount + change));
-    
-    // Check if we need to make any changes
-    if (newCount === currentCount) {
-      return; // No changes needed, exit
-    }
-    
-    // Call the function to change the shade count
-    globalTokenActions.updateShadeCount(newCount);
+  // Handle add a single shade at the end of the ramp
+  const handleAddShade = () => {
+    globalTokenActions.addShade();
+  };
+
+  // Handle remove a single shade column by index
+  const handleRemoveShade = (index: number) => {
+    globalTokenActions.removeShade(index);
   };
   
   // Handle HSL editor color change
@@ -512,7 +507,7 @@ const GlobalTokens: React.FC = () => {
           display: 'flex',
           flexDirection: 'column',
           gap: '4px',
-          marginBottom: '10px',
+          marginBottom: '0',
           flex: 1
         }}
       >
@@ -535,53 +530,64 @@ const GlobalTokens: React.FC = () => {
         ))}
       </ScrollContainer>
 
-      {/* Fixed row below the list: Add Palette (left) + shade-count stepper (right) */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 0' }}>
-        {/* Add palette */}
-        <button
-          onClick={handleAddPalette}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '6px',
-            height: '32px',
-            padding: '0 16px',
-            flexShrink: 0,
-            border: `1px dashed ${c.border}`,
-            borderRadius: '6px',
-            background: 'transparent',
-            color: c.textMuted,
-            fontSize: font.size.md,
-            fontWeight: font.weight.medium,
-            cursor: 'pointer',
-          }}
-        >
-          <span style={{ fontSize: 16, lineHeight: 1 }}>+</span>
-          Add Palette
-        </button>
-
-        {/* Shade count controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <span style={{ fontSize: font.size.sm, fontWeight: font.weight.medium, marginRight: '2px', color: c.textMuted }}>Shades</span>
-          <IconButton
-            isDarkTheme={isDark}
-            size={24}
-            onClick={() => handleShadeCountChange(-1)}
-            disabled={globalTokens.shadeCount <= 5}
-            aria-label="Decrease shade count"
-            style={{ border: `1px solid ${c.border}`, color: c.text }}
+      {/* Shade-management row, mirrors the column layout of the header so each ×
+          sits under its shade column: Add Palette (left zone) | per-shade × | add-shade + */}
+      <div style={{ display: 'flex', alignItems: 'center', padding: '5px 0' }}>
+        {/* Left zone — fixed 230px = header Name(96)+Base(30)+HEX(104), so the ramp aligns */}
+        <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0, width: '230px', paddingLeft: '8px', boxSizing: 'border-box' }}>
+          <button
+            onClick={handleAddPalette}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
+              height: '24px',
+              padding: '0 12px',
+              flexShrink: 0,
+              border: `1px dashed ${c.border}`,
+              borderRadius: '6px',
+              background: 'transparent',
+              color: c.textMuted,
+              fontSize: font.size.md,
+              fontWeight: font.weight.medium,
+              cursor: 'pointer',
+            }}
           >
-            −
-          </IconButton>
-          <span style={{ minWidth: 16, textAlign: 'center' }}>{globalTokens.shadeCount}</span>
+            <span style={{ fontSize: 16, lineHeight: 1 }}>+</span>
+            Add Palette
+          </button>
+        </div>
+
+        {/* Per-shade delete column — one × per shade, aligned under the swatches */}
+        <div style={styles.headerShades}>
+          {shadeNames.map((_, index) => (
+            <div key={index} style={{ ...styles.headerItem, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <IconButton
+                isDarkTheme={isDark}
+                size={22}
+                onClick={() => handleRemoveShade(index)}
+                disabled={globalTokens.shadeCount <= 5}
+                aria-label={`Remove shade ${shadeNames[index]}`}
+                title="Remove shade"
+                style={{ fontSize: 14 }}
+              >
+                ×
+              </IconButton>
+            </div>
+          ))}
+        </div>
+
+        {/* Add-shade slot — sits in the palette delete-column position */}
+        <div style={{ width: '24px', marginLeft: '6px', flexShrink: 0, display: 'flex', justifyContent: 'center' }}>
           <IconButton
             isDarkTheme={isDark}
             size={24}
-            onClick={() => handleShadeCountChange(1)}
+            onClick={handleAddShade}
             disabled={globalTokens.shadeCount >= 15}
-            aria-label="Increase shade count"
-            style={{ border: `1px solid ${c.border}`, color: c.text }}
+            aria-label="Add shade"
+            title="Add shade"
+            style={{ border: `1px dashed ${c.border}`, borderRadius: 6, background: 'transparent', color: c.textMuted, fontSize: 16 }}
           >
             +
           </IconButton>
@@ -589,7 +595,7 @@ const GlobalTokens: React.FC = () => {
       </div>
 
       {/* HSL editor for selected palette - fixed at bottom */}
-      <div style={{ marginTop: 'auto' }}>
+      <div>
         {selectedPalette && (
           <HSLEditor
             color={getLightPaletteForHSL()?.baseColor || selectedPalette.baseColor}

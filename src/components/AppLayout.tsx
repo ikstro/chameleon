@@ -9,6 +9,7 @@ import { ImportExportModal } from '../modules/import-export';
 import { TokenStudioModal } from '../modules/tokenStudio';
 import { FigmaImportModal } from '../modules/import';
 import ConfirmModal from './ui/ConfirmModal';
+import InfoModal from './InfoModal';
 import { Button } from './ui';
 import { getColors, radius, space, font } from '../styles/tokens';
 
@@ -38,9 +39,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
   const [isTokenStudioModalOpen, setIsTokenStudioModalOpen] = useState(false);
   const [isFigmaImportModalOpen, setIsFigmaImportModalOpen] = useState(false);
   const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
-  // Добавляем состояние для тултипа Beta
-  const [isBetaTooltipOpen, setIsBetaTooltipOpen] = useState(false);
-  const badgeRef = useRef<HTMLDivElement>(null);
+  const [isInfoModalOpen, setIsInfoModalOpen] = useState(false);
   
   // Добавляем обработчик сообщений от плагина
   useEffect(() => {
@@ -184,22 +183,6 @@ const AppLayout: React.FC<AppLayoutProps> = ({
     setIsTokenStudioModalOpen(true);
   };
   
-  // Функция для показа/скрытия тултипа Beta
-  const toggleBetaTooltip = () => {
-    setIsBetaTooltipOpen(!isBetaTooltipOpen);
-  };
-  
-  useEffect(() => {
-    if (!isBetaTooltipOpen) return;
-    const handleOutsideClick = (e: MouseEvent) => {
-      if (badgeRef.current && !badgeRef.current.contains(e.target as Node)) {
-        setIsBetaTooltipOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
-  }, [isBetaTooltipOpen]);
-  
   return (
     <>
       <div style={{
@@ -208,6 +191,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
         height: '720px',
         backgroundColor: c.bg,
         color: c.text,
+        overflow: 'hidden',
       }}>
         {/* Main content */}
         <div style={{ 
@@ -228,61 +212,20 @@ const AppLayout: React.FC<AppLayoutProps> = ({
           padding: '10px 8px',
           borderTop: `1px solid ${c.border}`,
         }}>
-          {/* Left side - Reset button with Beta badge */}
+          {/* Left side - Reset & Info buttons */}
           <div style={{ display: 'flex', alignItems: 'center', gap: space.sm }}>
             <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleResetClick}>
               Reset
             </Button>
-
-            <div ref={badgeRef} onClick={toggleBetaTooltip} style={{
-                position: 'relative',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: space.sm,
-                padding: `4px ${space.md}px`,
-                backgroundColor: isDarkTheme ? '#FFFFFF' : '#474747',
-                color: isDarkTheme ? '#474747' : '#FFFFFF',
-                borderRadius: radius.pill,
-                fontSize: font.size.sm,
-                fontWeight: font.weight.medium,
-                cursor: 'pointer'
-            }}>
-                <span>Beta build</span>
-                <div style={{
-                    width: '1px',
-                    height: '12px',
-                    backgroundColor: isDarkTheme ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)'
-                }} />
-                <span style={{ fontSize: font.size.sm, fontWeight: font.weight.medium }}>?</span>
-                {isBetaTooltipOpen && (
-                  <div style={{
-                    position: 'absolute',
-                    bottom: 'calc(100% + 8px)',
-                    left: '0',
-                    zIndex: 1000,
-                    width: '300px',
-                    padding: space.md,
-                    backgroundColor: c.surface,
-                    border: `1px solid ${c.border}`,
-                    borderRadius: radius.md,
-                    boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-                    color: c.text,
-                    fontSize: font.size.sm,
-                    lineHeight: '18px',
-                    whiteSpace: 'pre-line'
-                  }}>
-                    This plugin, its logic, and all algorithms were developed solely for my own projects and design systems. Everything you see is the result of personal research, experimentation, and taste.
-                    I'll keep fixing and improving it when I have time.
-                    Use at your own risk.
-                  </div>
-                )}
-            </div>
+            <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={() => setIsInfoModalOpen(true)} title="How to use Chameleon" aria-label="Info">
+              ?
+            </Button>
           </div>
 
-          {/* Right side - Export buttons (compact: short labels + icons) */}
+          {/* Right side - Export buttons (descriptive labels, no icons) */}
           <div style={{ display: 'flex', gap: space.sm }}>
             <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleImportExport} title="Export & Import">
-              ⤓ Export
+              Export JSON
             </Button>
 
             <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleTokenStudio} title="Token Studio">
@@ -290,7 +233,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
             </Button>
 
             <Button variant="secondary" size="md" isDarkTheme={isDarkTheme} onClick={handleFigmaImport} title="Load from Figma">
-              ⤒ Load
+              Load
             </Button>
 
             <Button variant="primary" size="md" isDarkTheme={isDarkTheme} onClick={handleFigmaExport} title="Send to Figma">
@@ -319,6 +262,12 @@ const AppLayout: React.FC<AppLayoutProps> = ({
           <FigmaImportModal
             open={isFigmaImportModalOpen}
             onClose={() => setIsFigmaImportModalOpen(false)}
+          />
+
+          <InfoModal
+            isOpen={isInfoModalOpen}
+            onClose={() => setIsInfoModalOpen(false)}
+            isDarkTheme={isDarkTheme}
           />
         </div>
       </div>
