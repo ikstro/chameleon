@@ -346,18 +346,19 @@ export const useTokensStore = create<TokensStore>()(
         component: state.component,
         a11yMode: state.a11yMode
       }),
-      // "A11Y on => OKLab always". Palettes persisted by older builds were generated
-      // in HSL; on rehydrate we recompute every light A11Y palette with the OKLab
-      // generator (manual locks preserved) and regenerate the dark theme. Deferred to
-      // a macrotask so it runs after the store is fully constructed, mirroring the
-      // generateDarkTheme() scheduling used by setA11yMode/toggleA11yMode.
+      // Both modes are OKLab now; the `a11yMode` flag only chooses base placement.
+      // Palettes persisted by older builds (HSL, or the previous OKLab tuning) are
+      // recomputed on rehydrate with the matching OKLab generator — manual locks
+      // preserved — and the dark theme regenerated. Deferred to a macrotask so it runs
+      // after the store is constructed, mirroring setA11yMode/toggleA11yMode scheduling.
       onRehydrateStorage: () => (state) => {
-        if (!state || !state.a11yMode) return;
+        if (!state) return;
         setTimeout(() => {
           const store = useTokensStore.getState();
           const light = store.global.light;
+          const generate = store.a11yMode ? generateA11yColorShades : generateColorShades;
           const updatedPalettes = light.palettes.map(palette => {
-            const result = generateA11yColorShades(palette.baseColor, light.shadeCount);
+            const result = generate(palette.baseColor, light.shadeCount);
             const regenerated: ColorShade[] = result.colors.map((color, index) => ({
               name: palette.shades[index]?.name ?? (index === 0 ? '50' : `${index * 100}`),
               value: color,

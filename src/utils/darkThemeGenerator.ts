@@ -2,8 +2,8 @@ import { colord, Colord, extend } from 'colord';
 import mixPlugin from 'colord/plugins/mix';
 import a11yPlugin from 'colord/plugins/a11y';
 import { useTokensStore } from '../store';
-import { GlobalTokens, ColorPalette, ColorShade } from '../types';
-import { generateColorShades, ShadeGeneratorOptions } from './colorShadeGenerator';
+import { GlobalTokens, ColorShade } from '../types';
+import { MIN_DELTA_L, createCenteredOklabScale } from './colorShadeGenerator';
 import { applyLockedShades } from './shadeLocks';
 import { hexToOklch, oklchToHex, oklabLightness } from './oklab';
 
@@ -24,664 +24,141 @@ const DEFAULT_OPTIONS: DarkThemeOptions = {
   invertLightnessForDarkShades: true
 };
 
-// Constant parameters for dark theme
-const MIN_LIGHTNESS = 10;  // Minimum lightness (shade 900)
-const MAX_LIGHTNESS = 90;  // Maximum lightness (shade 50)
-const MIN_SHADE_DIFF = 4;  // Minimum lightness difference between adjacent shades
+// Dark-theme target OKLab L endpoints: shade 50 (index 0) is the darkest,
+// shade 900 (last index) the lightest — the inverse of the light ramp.
+const DARK_MIN_L = 0.20;
+const DARK_MAX_L = 0.92;
 
 /**
- * Constants for the light theme HSL values - base 500
- * These define the standard lightness range for the light theme
- */
-const LIGHT_THEME_LIGHTNESS = {
-  50: 95,   // Lightest
-  100: 90,  // Very light
-  200: 82,  // Light
-  300: 74,  // Medium-light
-  400: 64,  // Lighter than medium
-  500: 55,  // Medium (base color)
-  600: 45,  // Darker than medium
-  700: 36,  // Medium-dark
-  800: 28,  // Dark
-  900: 20   // Darkest
-};
-
-/**
- * Constants for the dark theme HSL values - base 500
- * These define the inverted lightness range for the dark theme
- */
-const DARK_THEME_LIGHTNESS = {
-  50: 15,   // Darkest (inverted from lightest in light theme)
-  100: 22,  // Very dark
-  200: 29,  // Dark
-  300: 36,  // Medium-dark
-  400: 43,  // Darker than medium
-  500: 50,  // Medium (base color)
-  600: 57,  // Lighter than medium
-  700: 64,  // Medium-light
-  800: 72,  // Light
-  900: 80   // Lightest (inverted from darkest in light theme)
-};
-
-/**
- * Calculates adaptive minimum lightness based on base color lightness
- * Reduces minimum lightness for very dark base colors
- */
-function calculateMinLightness(baseLightness: number, isLightTheme: boolean): number {
-  // For dark theme (shade 50)
-  if (!isLightTheme) {
-    return 15; // Standard value for dark theme
-  } 
-  // For light theme (shade 900)
-  else {
-    return 20; // Standard value for light theme
-  }
-}
-
-/**
- * Creates adjusted lightness values based on base color lightness
- * If base color is dark, the palette will be darker; if light, the palette will be lighter
- */
-function createAdjustedLightnessScale(
-  baseLightness: number, 
-  isLightTheme: boolean, 
-  shadeCount: number = 10
-): number[] {
-  // Use appropriate base values depending on theme type
-  const baseValues = isLightTheme ? LIGHT_THEME_LIGHTNESS : DARK_THEME_LIGHTNESS;
-  
-  // Get the standard base (500) value
-  const standardBase = baseValues[500]; // 55 for light, 50 for dark
-  
-  // Calculate the adjustment factor based on how far the base color is from standard
-  const adjustment = baseLightness - standardBase;
-  
-  // Adjust all lightness values by the same factor
-  let adjustedValues: number[] = [];
-  
-  // Use adaptive minimum lightness
-  const minL = calculateMinLightness(baseLightness, isLightTheme);
-  
-  if (shadeCount === 10) {
-    // For standard 10 shades
-    const shadeKeys = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
-    
-    adjustedValues = shadeKeys.map(key => {
-      // Calculate adjusted lightness, with more impact for extreme shades
-      let scaleFactor = 1.0;
-      if (key <= 200 || key >= 800) {
-        scaleFactor = 0.7; // Reduce adjustment impact for extreme shades
-      } else if (key <= 300 || key >= 700) {
-        scaleFactor = 0.85; // Moderate adjustment for near-extreme shades
-      }
-      
-      let adjusted = baseValues[key as keyof typeof baseValues] + (adjustment * scaleFactor);
-      
-      // For darkest shade (50 for dark theme, 900 for light theme), use adaptive min lightness
-      if ((!isLightTheme && key === 50) || (isLightTheme && key === 900)) {
-        adjusted = Math.min(adjusted, minL);
-      }
-      
-      // Ensure values stay within safe range
-      return Math.max(isLightTheme ? minL : minL, Math.min(isLightTheme ? 98 : 85, adjusted));
-    });
-  } else {
-    // For custom number of shades, do linear interpolation
-    const maxL = isLightTheme ? 95 : 80; // Maximum lightness
-    const midIndex = Math.floor(shadeCount / 2);
-    
-    for (let i = 0; i < shadeCount; i++) {
-      let baseValue: number;
-      
-      if (i === midIndex) {
-        // This is the middle shade (equivalent to 500)
-        adjustedValues.push(baseLightness);
-        continue;
-      }
-      
-      if (i < midIndex) {
-        // Lighter shades (50-400)
-        const t = (midIndex - i) / midIndex;
-        baseValue = maxL - t * (maxL - minL);
-      } else {
-        // Darker shades (600-900)
-        const t = (i - midIndex) / (shadeCount - midIndex - 1);
-        baseValue = minL + t * (maxL - minL);
-      }
-      
-      // Apply adjustment with scaling
-      const scaleFactor = 1 - (Math.abs(i - midIndex) / midIndex) * 0.3;
-      let adjusted = baseValue + (adjustment * scaleFactor);
-      
-      // For extreme shade, use adaptive min lightness
-      if ((!isLightTheme && i === 0) || (isLightTheme && i === shadeCount - 1)) {
-        adjusted = Math.min(adjusted, minL);
-      }
-      
-      // Ensure values stay within safe range
-      adjusted = Math.max(minL, Math.min(isLightTheme ? 98 : 85, adjusted));
-      
-      adjustedValues.push(adjusted);
-    }
-  }
-  
-  return adjustedValues;
-}
-
-/**
- * Non-linear function for calculating shade brightness in dark theme
- * Creates a smoother transition between light shades (especially between 50 and 100)
- */
-function calculateDarkThemeBrightness(position: number, min: number, max: number): number {
-  // Non-linear function for smoother transitions in dark shades
-  // Lower power value gives smoother transitions in the dark part
-  const t = Math.pow(position, 1.5);
-  return min + (t * (max - min));
-}
-
-/**
- * Generates a dark theme based on a light theme
+ * Generates the dark theme from the light theme — a single OKLab engine for BOTH
+ * modes. The `a11yMode` flag only chooses base placement (the same fork as the light
+ * generator): 'perceptual' = base at the slot nearest its own lightness; 'center' =
+ * base pinned at 500. The dark ramp inverts lightness (50 dark → 900 light); each
+ * shade keeps its own hue/chroma (slightly boosted) at its dark target L. The base is
+ * kept verbatim and a monotonic repair fixes ordering around it. Per-shade locks win.
  */
 export function generateDarkTheme(
-  options: DarkThemeOptions = DEFAULT_OPTIONS
+  _options: DarkThemeOptions = DEFAULT_OPTIONS
 ): void {
   const store = useTokensStore.getState();
   const lightTheme = store.global.light;
   const currentDarkTheme = store.global.dark;
-  const isA11yMode = store.a11yMode;
-  
-  // Save custom theme name if it exists
   const darkThemeName = currentDarkTheme.themeName || 'Dark';
-  
-  // For A11Y mode, build the dark ramp directly in OKLab (mirror of the light path).
-  if (isA11yMode) {
-    const shadeCount = lightTheme.palettes[0]?.shades.length || 10;
 
-    // Dark-theme target OKLab L per array index: shade 50 (index 0) is darkest,
-    // shade 900 (last index) is lightest — the inverse of the light ramp. Linear,
-    // because OKLab L is perceptually uniform (no need for the old non-linear easing).
-    const DARK_MIN_L = 0.20; // OKLab L of the darkest dark-theme shade (index 0 / "50")
-    const DARK_MAX_L = 0.92; // OKLab L of the lightest dark-theme shade (last / "900")
-    const darkTargetL: number[] = [];
-    for (let i = 0; i < shadeCount; i++) {
-      const t = shadeCount > 1 ? i / (shadeCount - 1) : 0;
-      darkTargetL.push(DARK_MIN_L + t * (DARK_MAX_L - DARK_MIN_L));
-    }
+  const basePlacement: 'perceptual' | 'center' = store.a11yMode ? 'perceptual' : 'center';
+  const shadeCount = lightTheme.palettes[0]?.shades.length || 10;
+  const centerIndex = shadeCount === 10 ? 5 : Math.floor(shadeCount / 2);
 
-    // Each dark shade keeps its own hue/chroma at the dark target L, with a slight
-    // chroma boost (dark UIs read better with a touch more saturation).
-    const buildDarkShade = (sourceHex: string, targetL: number): string => {
-      const { C, h } = hexToOklch(sourceHex);
-      return oklchToHex({ L: targetL, C: C * 1.1, h });
-    };
+  // Fixed inverted OKLab-L scale for perceptual mode (index 0 darkest → last lightest).
+  const fixedDarkTargetL: number[] = [];
+  for (let i = 0; i < shadeCount; i++) {
+    const t = shadeCount > 1 ? i / (shadeCount - 1) : 0;
+    fixedDarkTargetL.push(DARK_MIN_L + t * (DARK_MAX_L - DARK_MIN_L));
+  }
 
-    const darkPalettes = lightTheme.palettes.map(palette => {
-      const baseShadeIndex = palette.shades.findIndex(shade => shade.isBase);
-      const baseShade = baseShadeIndex >= 0 ? palette.shades[baseShadeIndex] : null;
+  // Builds a dark shade from a source hex: keep its hue/chroma (boosted) at target L.
+  const buildDarkShade = (sourceHex: string, targetL: number): string => {
+    const { C, h } = hexToOklch(sourceHex);
+    return oklchToHex({ L: targetL, C: C * 1.1, h });
+  };
 
-      const darkHexes = palette.shades.map((shade, i) =>
-        buildDarkShade(shade.value, darkTargetL[i])
-      );
+  const darkPalettes = lightTheme.palettes.map(palette => {
+    const baseShadeIndex = palette.shades.findIndex(shade => shade.isBase);
+    const baseShade = baseShadeIndex >= 0 ? palette.shades[baseShadeIndex] : null;
 
-      // Place the base verbatim at the dark slot whose target L is nearest the base's own L.
-      let closestIndex = 0;
+    // Per-palette dark target scale + base slot, by placement mode.
+    let darkTargetL: number[];
+    let baseIndexDark = -1;
+    if (basePlacement === 'center') {
+      // Base pinned at 500; scale centered on the base's own L → strictly monotonic
+      // by construction (no enforce pass; index 0 darkest so startLighter = false).
+      baseIndexDark = centerIndex;
+      const pivotL = baseShade ? oklabLightness(baseShade.value) : 0.5;
+      darkTargetL = createCenteredOklabScale(shadeCount, pivotL, DARK_MIN_L, DARK_MAX_L, false);
+    } else {
+      // Honest placement: base at the fixed-scale slot nearest its own lightness.
+      darkTargetL = fixedDarkTargetL;
       if (baseShade) {
         const baseL = oklabLightness(baseShade.value);
         let minDiff = Number.MAX_VALUE;
         for (let i = 0; i < shadeCount; i++) {
           const diff = Math.abs(baseL - darkTargetL[i]);
-          if (diff < minDiff) {
-            minDiff = diff;
-            closestIndex = i;
-          }
+          if (diff < minDiff) { minDiff = diff; baseIndexDark = i; }
         }
       }
+    }
 
-      const finalDarkShades: ColorShade[] = palette.shades.map((shade, index) => {
-        if (baseShade && index === closestIndex) {
-          return { ...shade, value: baseShade.value, isBase: true };
-        }
-        return { ...shade, value: darkHexes[index], isBase: false };
-      });
+    const darkHexes = palette.shades.map((shade, i) => buildDarkShade(shade.value, darkTargetL[i]));
 
-      return { ...palette, shades: finalDarkShades };
-    });
-
-    // Preserve any per-shade dark locks across regeneration (no-op if none).
-    const darkPalettesWithLocks = darkPalettes.map(palette => {
-      const previous = currentDarkTheme.palettes.find(p => p.name === palette.name);
-      return { ...palette, shades: applyLockedShades(palette.shades, previous?.shades) };
-    });
-
-    const darkTheme: GlobalTokens = {
-      ...lightTheme,
-      name: lightTheme.name,
-      themeName: darkThemeName,
-      palettes: darkPalettesWithLocks
-    };
-
-    useTokensStore.setState({
-      global: {
-        ...store.global,
-        dark: darkTheme
+    if (baseShade) {
+      darkHexes[baseIndexDark] = baseShade.value;
+      // Perceptual inserts the base at a fixed slot → repair ordering (dark L increases
+      // with index). Centered is monotonic by construction, so it needs no repair.
+      if (basePlacement !== 'center') {
+        enforceMonotonicOklabDark(darkHexes, baseIndexDark, palette.shades, buildDarkShade);
       }
-    });
-  } 
-  else {
-    // For regular mode, use the new base-500 algorithm
-    const darkPalettes = lightTheme.palettes.map(palette => {
-      const generated = transformPalette(palette, options);
-      // Preserve per-shade dark locks across regeneration (no-op if none).
-      const previous = currentDarkTheme.palettes.find(p => p.name === palette.name);
-      return { ...generated, shades: applyLockedShades(generated.shades, previous?.shades) };
-    });
+    }
 
-    const darkTheme: GlobalTokens = {
-      ...lightTheme,
-      name: lightTheme.name,
-      themeName: darkThemeName, // Use the saved name
-      palettes: darkPalettes
-    };
+    const finalDarkShades: ColorShade[] = palette.shades.map((shade, index) => ({
+      ...shade,
+      value: darkHexes[index],
+      isBase: index === baseIndexDark,
+    }));
 
-    // Update dark theme in store
-    useTokensStore.setState({
-      global: {
-        ...store.global,
-        dark: darkTheme
-      }
-    });
-  }
-}
+    return { ...palette, shades: finalDarkShades };
+  });
 
-/**
- * Transforms a palette for the dark theme with base color at 500
- * Used only for non-A11Y mode
- */
-function transformPalette(
-  lightPalette: ColorPalette, 
-  options: DarkThemeOptions
-): ColorPalette {
-  const totalShades = lightPalette.shades.length;
-  const baseColor = lightPalette.baseColor;
-  
-  // Find the base color index in the light theme
-  const baseIndex = lightPalette.shades.findIndex(shade => shade.isBase);
+  // Preserve per-shade dark locks across regeneration (no-op if none).
+  const darkPalettesWithLocks = darkPalettes.map(palette => {
+    const previous = currentDarkTheme.palettes.find(p => p.name === palette.name);
+    return { ...palette, shades: applyLockedShades(palette.shades, previous?.shades) };
+  });
 
-  // Create a new base index - always at 500 position which is the middle of the scale
-  const base500Index = totalShades === 10 ? 5 : Math.floor(totalShades / 2);
-  
-  // Handle the case when no base color is found
-  if (baseIndex === -1 || !baseColor) {
-    return createSimpleDarkPalette(lightPalette, totalShades);
-  }
-  
-  // We have a base color - prepare to generate dark palette with base at 500
-  const baseColorObj = colord(baseColor);
-  const baseColorHsl = baseColorObj.toHsl();
-  
-  // Create the dark palette with the base color at position 500
-  return createDarkPaletteWithBaseAt500(lightPalette, base500Index, baseColor);
-}
-
-/**
- * Creates a simple dark palette without a base color
- */
-function createSimpleDarkPalette(
-  lightPalette: ColorPalette, 
-  totalShades: number
-): ColorPalette {
-  // Calculate average lightness of shades to determine palette "darkness"
-  const avgLightness = lightPalette.shades.reduce((sum, shade) => {
-    return sum + colord(shade.value).toHsl().l;
-  }, 0) / lightPalette.shades.length;
-  
-  // Создаем улучшенную шкалу яркости и насыщенности
-  // Creating improved lightness and saturation scale
-  const lightnessAndSaturation = createDarkThemeLightnessScale(avgLightness, totalShades);
-  
-  // Извлекаем значения яркости и множители насыщенности
-  // Extracting lightness values and saturation multipliers
-  const lightnessValues = lightnessAndSaturation.lightness;
-  const saturationMultipliers = lightnessAndSaturation.saturation;
-  
-  // Create dark shades with direct HSL lightness values
-  const darkShades: ColorShade[] = [];
-  
-  for (let i = 0; i < totalShades; i++) {
-    const originalShade = lightPalette.shades[i];
-    const originalColor = colord(originalShade.value);
-    const hsl = originalColor.toHsl();
-    
-    // Корректируем насыщенность с помощью множителя
-    // Adjusting saturation using the multiplier
-    const newSaturation = Math.min(100, Math.max(0, hsl.s * saturationMultipliers[i]));
-    
-    const newColor = colord({
-      h: hsl.h,
-      s: newSaturation,
-      l: lightnessValues[i]
-    }).toHex();
-    
-    darkShades.push({
-      name: originalShade.name,
-      value: newColor,
-      isBase: false
-    });
-  }
-  
-  return {
-    ...lightPalette,
-    baseColor: lightPalette.baseColor,
-    shades: darkShades
+  const darkTheme: GlobalTokens = {
+    ...lightTheme,
+    name: lightTheme.name,
+    themeName: darkThemeName,
+    palettes: darkPalettesWithLocks
   };
+
+  useTokensStore.setState({
+    global: {
+      ...store.global,
+      dark: darkTheme
+    }
+  });
 }
 
 /**
- * Создает корректную шкалу яркости и насыщенности для тёмной темы
- * Creates the correct lightness and saturation scale for dark theme
- * @param baseLightness Яркость базового цвета
- * @param shadeCount Количество шейдов
- * @returns Объект с массивами для яркости и коэффициентов насыщенности
+ * Enforces strictly increasing OKLab lightness with a minimum gap, walking outward
+ * from the (pinned) base slot so the base is never moved. Dark theme inverts the
+ * light direction: index 0 ("50") is darkest, the last index ("900") lightest.
+ * Adjusted slots are rebuilt from their own source hue/chroma via `buildDarkShade`.
  */
-function createDarkThemeLightnessScale(
-  baseLightness: number,
-  shadeCount: number = 10
-): {lightness: number[], saturation: number[]} {
-  // Индекс базы в массиве
-  const baseIndex = shadeCount === 10 ? 5 : Math.floor(shadeCount / 2);
-  
-  // Создаем пустые массивы для результатов
-  const lightnessScale: number[] = new Array(shadeCount);
-  const saturationScale: number[] = new Array(shadeCount);
-  
-  // Идеальные значения для стандартного случая (когда baseLightness ≈ 45-50%)
-  const IDEAL_BASE = 45;        // Идеальная яркость базового цвета для темной темы
-  const IDEAL_DARK_END = 15;    // Идеальная яркость для шейда 50 (темный край)
-  const IDEAL_LIGHT_END = 85;   // Идеальная яркость для шейда 900 (светлый край)
-  
-  // Определяем границы шкалы с учетом яркости базового цвета
-  let minDarkLightness; // Яркость для шейда 50 (темный край)
-  let maxLightLightness; // Яркость для шейда 900 (светлый край)
-  
-  // Если базовый цвет темнее идеального
-  if (baseLightness < IDEAL_BASE) {
-    // Уменьшаем яркость темного края пропорционально
-    // Чем темнее базовый цвет, тем темнее и темный край
-    const darkFactor = Math.max(0.3, baseLightness / IDEAL_BASE);
-    minDarkLightness = Math.max(5, IDEAL_DARK_END * darkFactor);
-    
-    // Уменьшаем яркость светлого края пропорционально
-    const lightReduction = (IDEAL_BASE - baseLightness) * 1.2;
-    maxLightLightness = Math.max(baseLightness + 15, IDEAL_LIGHT_END - lightReduction);
-    
-    // Для очень темных базовых цветов (менее 20%) дополнительно ограничиваем максимальную яркость
-    if (baseLightness < 20) {
-      maxLightLightness = Math.min(maxLightLightness, 70);
-    }
-  }
-  // Если базовый цвет светлее идеального
-  else if (baseLightness > IDEAL_BASE) {
-    // ИСПРАВЛЕНИЕ: Увеличиваем яркость темного края вместо уменьшения
-    // Чем светлее базовый цвет, тем светлее и темный край должен быть
-    const brightnessFactor = baseLightness / IDEAL_BASE;
-    minDarkLightness = Math.min(30, IDEAL_DARK_END + (baseLightness - IDEAL_BASE) * 0.5);
-    
-    // Увеличиваем яркость светлого края пропорционально
-    const baseExcess = baseLightness - IDEAL_BASE;
-    maxLightLightness = Math.min(95, IDEAL_LIGHT_END + baseExcess * 0.3);
-  }
-  // Если базовый цвет близок к идеальному
-  else {
-    // Используем стандартные значения
-    minDarkLightness = IDEAL_DARK_END;
-    maxLightLightness = IDEAL_LIGHT_END;
-  }
-  
-  // Дополнительная проверка граничных значений
-  minDarkLightness = Math.max(5, minDarkLightness);
-  maxLightLightness = Math.min(95, maxLightLightness);
-  
-  // Проверка что минимальная яркость < базовой яркости
-  // Критично для монотонности
-  if (minDarkLightness >= baseLightness) {
-    minDarkLightness = Math.max(5, baseLightness - 5);
-  }
-  
-  // Проверка что базовая яркость < максимальной яркости
-  // Критично для монотонности
-  if (maxLightLightness <= baseLightness) {
-    maxLightLightness = baseLightness + 5;
-  }
-  
-  // Set the base color brightness at position 500
-  lightnessScale[baseIndex] = baseLightness;
-  saturationScale[baseIndex] = 1.0; // Base saturation
-  
-  // Fill the dark part (from 50 to 400) - STRICTLY MONOTONIC
-  for (let i = 0; i < baseIndex; i++) {
-    // Нелинейное распределение для более плавного перехода в темной части
-    const t = i / baseIndex;
-    
-    // Особая нелинейная функция для очень темных базовых цветов (менее 20%)
-    let easedT;
-    if (baseLightness < 20) {
-      // Для очень темных базовых цветов используем более плавную кривую
-      // Это предотвратит скачки яркости между темными оттенками
-      easedT = Math.pow(t, 1.8);
-    } else if (baseLightness > 60) {
-      // ДОБАВЛЕНИЕ: Для очень светлых базовых цветов используем более крутую кривую
-      // Это обеспечит более плавный переход и лучшее распределение яркости
-      easedT = Math.pow(t, 1.3);
-    } else {
-      // Стандартная нелинейная функция для других базовых цветов
-      easedT = Math.pow(t, 1.5);
-    }
-    
-    // Дополнительная защита от слишком малой разницы между шейдами
-    lightnessScale[i] = minDarkLightness + easedT * (baseLightness - minDarkLightness);
-    
-    // Saturation for dark shades
-    const satFactor = 1 - (i / baseIndex);
-    saturationScale[i] = 1.0 + (satFactor * 0.15);
-  }
-  
-  // Fill the light part (from 600 to 900) - STRICTLY MONOTONIC
-  for (let i = baseIndex + 1; i < shadeCount; i++) {
-    const t = (i - baseIndex) / (shadeCount - baseIndex - 1);
-    
-    // Нелинейная функция и для светлой части, особенно для темных базовых цветов
-    let easedT = t;
-    if (baseLightness < 30) {
-      // Для темных базовых цветов замедляем рост яркости
-      // Это создаст более постепенный переход к максимальной яркости
-      easedT = Math.pow(t, 0.8);
-    } else if (baseLightness > 60) {
-      // ДОБАВЛЕНИЕ: Для светлых базовых цветов ускоряем рост яркости
-      // Это создаст более заметную разницу между оттенками
-      easedT = Math.pow(t, 1.1); 
-    }
-    
-    lightnessScale[i] = baseLightness + easedT * (maxLightLightness - baseLightness);
-    
-    // Saturation for light shades
-    saturationScale[i] = 1.0 - (t * 0.05);
-  }
-  
-  // ENSURE STRICT MONOTONICITY
-  // For dark theme: 50 (dark) -> 500 (base) -> 900 (light)
-  
-  // Check monotonicity for shades from 50 to 500
-  for (let i = 1; i <= baseIndex; i++) {
-    if (lightnessScale[i] <= lightnessScale[i-1]) {
-      // Current shade must be strictly lighter than previous
-      lightnessScale[i] = lightnessScale[i-1] + 2;
-    }
-  }
-  
-  // Check monotonicity for shades from 500 to 900
-  for (let i = baseIndex + 1; i < shadeCount; i++) {
-    if (lightnessScale[i] <= lightnessScale[i-1]) {
-      // Current shade must be strictly lighter than previous
-      lightnessScale[i] = lightnessScale[i-1] + 2;
-    }
-  }
-  
-  // Final check of extreme shades
-  // Shade 50 guaranteed darker than base
-  lightnessScale[0] = Math.min(lightnessScale[0], baseLightness - 2);
-  
-  // Shade 900 guaranteed lighter than base
-  lightnessScale[shadeCount-1] = Math.max(lightnessScale[shadeCount-1], baseLightness + 2);
-  
-  // ДОБАВЛЕНИЕ: Проверка минимальной разницы между соседними шейдами для всей палитры
-  // Это обеспечит хорошую видимость различий между соседними оттенками
-  const MIN_DIFF = baseLightness > 60 ? 3 : 2.5; // Для светлых базовых цветов увеличиваем минимальную разницу
-  
-  // Проверка от шейда 50 до 900
-  for (let i = 1; i < shadeCount; i++) {
-    // Пропускаем проверку для базового цвета
-    if (i === baseIndex || i - 1 === baseIndex) continue;
-    
-    const currentDiff = Math.abs(lightnessScale[i] - lightnessScale[i-1]);
-    if (currentDiff < MIN_DIFF) {
-      // Увеличиваем разницу до минимального значения
-      if (i < baseIndex) {
-        // Для темной части (50-400)
-        lightnessScale[i] = lightnessScale[i-1] + MIN_DIFF;
-      } else {
-        // Для светлой части (600-900)
-        lightnessScale[i] = lightnessScale[i-1] + MIN_DIFF;
-      }
-    }
-  }
-  
-  // Дополнительная проверка монотонности для очень темных базовых цветов
-  if (baseLightness < 20) {
-    // Проверяем минимальную разницу между соседними темными шейдами
-    const MIN_DIFF = 2.5; // Минимальная разница между соседними шейдами для темных базовых
-    
-    // Проверка от шейда 50 до 400
-    for (let i = 1; i < baseIndex; i++) {
-      if (lightnessScale[i] - lightnessScale[i-1] < MIN_DIFF) {
-        // Увеличиваем разницу до минимального значения
-        lightnessScale[i] = lightnessScale[i-1] + MIN_DIFF;
-      }
-    }
-  }
-  
-  // Округляем значения яркости
-  const roundedLightnessScale = lightnessScale.map(value => 
-    Math.max(1, Math.min(99, Math.round(value)))
-  );
-  
-  return {
-    lightness: roundedLightnessScale,
-    saturation: saturationScale
-  };
-}
-
-/**
- * Creates a dark palette with a base color at position 500
- */
-function createDarkPaletteWithBaseAt500(
-  lightPalette: ColorPalette,
-  base500Index: number,
-  baseColor: string
-): ColorPalette {
-  const totalShades = lightPalette.shades.length;
-  const baseColorObj = colord(baseColor);
-  const baseHsl = baseColorObj.toHsl();
-  
-  // Создаем улучшенную шкалу яркости и насыщенности
-  const lightnessAndSaturation = createDarkThemeLightnessScale(baseHsl.l, totalShades);
-  
-  // Извлекаем значения яркости и множители насыщенности
-  const lightnessValues = lightnessAndSaturation.lightness;
-  const saturationMultipliers = lightnessAndSaturation.saturation;
-  
-  // Создаем все шейды
-  const darkShades: ColorShade[] = [];
-  
-  // Генерируем все шейды на основе оттенка базового цвета
-  for (let i = 0; i < totalShades; i++) {
-    const originalShade = lightPalette.shades[i];
-    
-    if (i === base500Index) {
-      // Это позиция 500 - используем оригинальный базовый цвет
-      darkShades.push({
-        name: originalShade.name,
-        value: baseColor,
-        isBase: true
-      });
-    } else {
-      // Создаем новый шейд на основе оттенка базового цвета
-      const targetLightness = lightnessValues[i];
-      
-      // Корректируем насыщенность с помощью множителя
-      const newSaturation = Math.min(100, Math.max(0, baseHsl.s * saturationMultipliers[i]));
-      
-      const newColor = colord({
-        h: baseHsl.h,
-        s: newSaturation,
-        l: targetLightness
-      }).toHex();
-      
-      darkShades.push({
-        name: originalShade.name,
-        value: newColor,
-        isBase: false
-      });
-    }
-  }
-  
-  return {
-    ...lightPalette,
-    baseColor: baseColor,
-    shades: darkShades
-  };
-}
-
-/**
- * Ensures contrast between adjacent shades
- */
-function ensureContrastBetweenShades(
-  shades: ColorShade[], 
-  skipIndex: number = -1
+function enforceMonotonicOklabDark(
+  darkHexes: string[],
+  baseIndex: number,
+  sources: ColorShade[],
+  buildDarkShade: (sourceHex: string, targetL: number) => string
 ): void {
-  for (let i = 1; i < shades.length; i++) {
-    // Skip if current or previous is base color
-    if ((i === skipIndex) || (i - 1 === skipIndex)) {
-      continue;
+  // Lighter side (above base): each must be lighter than its lower-index neighbor.
+  for (let i = baseIndex + 1; i < darkHexes.length; i++) {
+    const minL = oklabLightness(darkHexes[i - 1]) + MIN_DELTA_L;
+    if (oklabLightness(darkHexes[i]) < minL) {
+      darkHexes[i] = buildDarkShade(sources[i].value, Math.min(0.98, minL));
     }
-    
-    const prevColor = colord(shades[i-1].value);
-    const currColor = colord(shades[i].value);
-    const contrast = prevColor.contrast(currColor);
-    
-    // If contrast is insufficient
-    if (contrast < 1.2) {
-      const currHsl = currColor.toHsl();
-      
-      // Adjust current shade to increase contrast
-      // Since we're in dark theme with inverted scale, higher index means lighter color
-      let newL = currHsl.l + 5;
-      
-      // Ensure we don't exceed maximum lightness
-      newL = Math.min(newL, 90);
-      
-      const adjustedColor = colord({
-        h: currHsl.h,
-        s: currHsl.s,
-        l: newL
-      }).toHex();
-      
-      shades[i].value = adjustedColor;
+  }
+  // Darker side (below base): each must be darker than its higher-index neighbor.
+  for (let i = baseIndex - 1; i >= 0; i--) {
+    const maxL = oklabLightness(darkHexes[i + 1]) - MIN_DELTA_L;
+    if (oklabLightness(darkHexes[i]) > maxL) {
+      darkHexes[i] = buildDarkShade(sources[i].value, Math.max(0.02, maxL));
     }
   }
 }
 
 /**
- * Checks and corrects contrast between colors
+ * Checks and corrects contrast between colors (kept utility; WCAG-based).
  */
 export function ensureContrast(
   foregroundColor: Colord,
@@ -689,29 +166,29 @@ export function ensureContrast(
   minRatio: number = 4.5
 ): Colord {
   let contrast = foregroundColor.contrast(backgroundColor);
-  
+
   // If contrast is insufficient
   if (contrast < minRatio) {
     const fgHsl = foregroundColor.toHsl();
     const bgHsl = backgroundColor.toHsl();
-    
+
     // Determine if we need to lighten or darken the color
     const shouldLighten = fgHsl.l < bgHsl.l;
-    
+
     // Gradually change lightness until we reach the desired contrast
     let step = 5;
     let adjustedColor = foregroundColor;
-    
+
     while (contrast < minRatio) {
       const currentHsl = adjustedColor.toHsl();
       let newL;
-      
+
       if (shouldLighten) {
         newL = Math.min(currentHsl.l + step, 95);
       } else {
         newL = Math.max(currentHsl.l - step, 5);
       }
-      
+
       // If we reached the lightness limit and contrast is still insufficient
       if (newL === currentHsl.l) {
         // Try changing saturation
@@ -720,19 +197,19 @@ export function ensureContrast(
       } else {
         adjustedColor = colord({ ...currentHsl, l: newL });
       }
-      
+
       contrast = adjustedColor.contrast(backgroundColor);
-      
+
       // Reduce step for more precise adjustment
       step = Math.max(step * 0.8, 1);
-      
+
       // If we made 10 iterations and contrast is still insufficient, exit
       if (step < 1) break;
     }
-    
+
     return adjustedColor;
   }
-  
+
   return foregroundColor;
 }
 
@@ -741,10 +218,10 @@ export function ensureContrast(
  */
 export function syncDarkTheme(): void {
   console.log('Syncing dark theme with light theme');
-  
+
   // Start generating dark theme with a small delay
   // to ensure all state updates are completed
   setTimeout(() => {
     generateDarkTheme();
   }, 0);
-} 
+}
