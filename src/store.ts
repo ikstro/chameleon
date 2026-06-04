@@ -3,9 +3,10 @@ import { ThemeMode, ColorPalette, ColorShade, GlobalTokens, SemanticTokens, Toke
 import { colord, extend } from 'colord';
 import mixPlugin from 'colord/plugins/mix';
 import namesPlugin from 'colord/plugins/names';
-import { generateColorShades, validateAndCorrectColor } from './utils/colorShadeGenerator';
+import { generateColorShades, generateA11yColorShades, validateAndCorrectColor } from './utils/colorShadeGenerator';
 import { persist } from 'zustand/middleware';
 import { generateDarkTheme } from './utils/darkThemeGenerator';
+import { applyLockedShades } from './utils/shadeLocks';
 
 // Initialize colord plugins
 extend([mixPlugin, namesPlugin]);
@@ -344,7 +345,32 @@ export const useTokensStore = create<TokensStore>()(
         semantic: state.semantic,
         component: state.component,
         a11yMode: state.a11yMode
-      })
+      }),
+      // "A11Y on => OKLab always". Palettes persisted by older builds were generated
+      // in HSL; on rehydrate we recompute every light A11Y palette with the OKLab
+      // generator (manual locks preserved) and regenerate the dark theme. Deferred to
+      // a macrotask so it runs after the store is fully constructed, mirroring the
+      // generateDarkTheme() scheduling used by setA11yMode/toggleA11yMode.
+      onRehydrateStorage: () => (state) => {
+        if (!state || !state.a11yMode) return;
+        setTimeout(() => {
+          const store = useTokensStore.getState();
+          const light = store.global.light;
+          const updatedPalettes = light.palettes.map(palette => {
+            const result = generateA11yColorShades(palette.baseColor, light.shadeCount);
+            const regenerated: ColorShade[] = result.colors.map((color, index) => ({
+              name: palette.shades[index]?.name ?? (index === 0 ? '50' : `${index * 100}`),
+              value: color,
+              isBase: index === result.baseColorIndex && !result.baseColorClamped,
+            }));
+            return { ...palette, shades: applyLockedShades(regenerated, palette.shades) };
+          });
+          useTokensStore.setState({
+            global: { ...store.global, light: { ...light, palettes: updatedPalettes } },
+          });
+          generateDarkTheme();
+        }, 0);
+      },
     }
   )
 ); 

@@ -1,6 +1,7 @@
 import { colord, extend } from 'colord';
 import mixPlugin from 'colord/plugins/mix';
 import a11yPlugin from 'colord/plugins/a11y';
+import { hexToOklch, oklchToHex, oklabLightness } from './oklab';
 
 // Extending colord with plugins
 extend([mixPlugin, a11yPlugin]);
@@ -70,19 +71,19 @@ function getPerceivedBrightness(color: any): number {
 }
 
 /**
- * Creates a map of target brightness values accounting for perception
- * for A11Y-compatible color scale placement
+ * Creates a linear target-lightness scale in OKLab L space (0 = black, 1 = white)
+ * for A11Y-compatible placement. OKLab L is perceptually ~uniform, so an evenly
+ * spaced scale already reads as evenly spaced to the eye — no per-step correction.
  */
 function createA11yBrightnessScale(shadeCount: number): number[] {
-  // Standard contrast values for shades from light to dark
-  const minBrightness = 0.15; // Minimum brightness for the darkest shade (900)
-  const maxBrightness = 0.95; // Maximum brightness for the lightest shade (50) - slightly increased from 0.92
-  
+  // OKLab L endpoints: lightest shade (50) near white, darkest (900) deep but not black.
+  const minBrightness = 0.27; // OKLab L for the darkest shade (900)
+  const maxBrightness = 0.96; // OKLab L for the lightest shade (50)
+
   // Creating an array for brightness scale
   const scale: number[] = [];
-  
-  // New simplified algorithm with linear brightness distribution - 
-  // this will make the scale more predictable and stable
+
+  // Linear distribution from light to dark — predictable and perceptually even in OKLab.
   const step = (maxBrightness - minBrightness) / (shadeCount - 1);
   for (let i = 0; i < shadeCount; i++) {
     // From lightest (shade 50, index 0) to darkest (shade 900, last index)
@@ -132,15 +133,19 @@ function isNeutralColor(color: any, threshold: number = 5): boolean {
 }
 
 /**
- * Generates shades with accessibility (A11Y) in mind
- * Adjusts color positions based on their perceived brightness
+ * Generates A11Y shades directly in OKLab space.
+ *
+ * OKLab L is perceptually ~uniform, so the ramp is built by assigning each slot
+ * its target L from a linear scale — no binary search on HSL lightness and no
+ * post-correction passes (those were artefacts of imitating perception on top of
+ * HSL). The base color is kept verbatim at the slot whose target L is nearest its
+ * own OKLab L, so its hex stays byte-exact and `isBase` highlighting is preserved.
  */
 export function generateA11yColorShades(
   baseColor: string,
   shadeCount: number = 10,
   options: Partial<ShadeGeneratorOptions> = {}
 ): GeneratorResult {
-  // Setting default values for options
   const mergedOptions: ShadeGeneratorOptions = {
     clampBaseColor: true,
     preserveBaseHue: true,
@@ -149,364 +154,97 @@ export function generateA11yColorShades(
     ...options
   };
 
-  // Converting base color to colord object and saving the original
+  // Verbatim base color plus an HSL-clamped copy used only to pick the base slot.
+  // `baseColorClamped` stays HSL-derived so isBase behaves exactly as before for
+  // out-of-range inputs (orthogonal to the OKLab change).
   const originalBaseColor = colord(baseColor);
   let baseColorObj = colord(baseColor);
   let baseColorHsl = baseColorObj.toHsl();
-  
-  // Variables for tracking adjustments
   let baseColorClamped = false;
-  
-  // Checking if the base color needs to be limited (only for index determination)
+
   if (mergedOptions.clampBaseColor) {
     const { h, s, l } = baseColorHsl;
-    
     if (l < VALID_LIGHTNESS_RANGE.min || l > VALID_LIGHTNESS_RANGE.max) {
-      const newL = Math.max(
-        VALID_LIGHTNESS_RANGE.min, 
-        Math.min(l, VALID_LIGHTNESS_RANGE.max)
-      );
+      const newL = Math.max(VALID_LIGHTNESS_RANGE.min, Math.min(l, VALID_LIGHTNESS_RANGE.max));
       baseColorObj = colord({ h, s, l: newL });
       baseColorHsl = baseColorObj.toHsl();
       baseColorClamped = true;
     }
   }
-  
-  // Creating an array of target brightness values for A11Y-compatible distribution
+
+  // Target OKLab L scale (light -> dark) and the slot nearest the base's own L.
   const brightnessScale = createA11yBrightnessScale(shadeCount);
-  
-  // Getting perceived brightness of the base color
-  const baseBrightness = getPerceivedBrightness(baseColorObj);
-  
-  // Finding the index on the brightness scale most closely matching the base color
-  const baseColorIndex = findA11yBrightnessIndex(baseBrightness, brightnessScale);
-  
-  // Creating a result array considering the base color in the center
-  const result: any[] = new Array(shadeCount);
-  
-  // Checking if the base color is neutral
+  const baseL = oklabLightness(baseColorObj.toHex());
+  const baseColorIndex = findA11yBrightnessIndex(baseL, brightnessScale);
+
+  // Hue + chroma source: the verbatim base (preserveBaseHue) or the clamped copy.
+  const baseHex = (mergedOptions.preserveBaseHue ? originalBaseColor : baseColorObj).toHex();
+  const baseOklch = hexToOklch(baseHex);
   const isNeutral = isNeutralColor(baseColorObj);
-  
-  // Setting original base color in its place
-  // NEW APPROACH: Always keep the original base color, don't adjust it to the scale
-  if (originalBaseColor !== null && mergedOptions.preserveBaseHue) {
-    result[baseColorIndex] = originalBaseColor;
-  } else {
-    result[baseColorIndex] = baseColorObj;
-  }
-  
-  // HSL of the base color
-  const baseHsl = result[baseColorIndex].toHsl();
-  
-  // Minimum brightness difference between adjacent shades
-  const MIN_BRIGHTNESS_DIFF = 0.05;
-  
-  // 1. Generating shades lighter than the base (indices from 0 to baseColorIndex-1)
-  // Going from base to the lightest (50)
-  for (let i = baseColorIndex - 1; i >= 0; i--) {
-    // Target brightness for current position
-    let targetBrightness = brightnessScale[i];
-    
-    // Ensuring minimum brightness difference with adjacent shade
-    if (i === baseColorIndex - 1) {
-      // For shade adjacent to the base
-      const minBrightness = getPerceivedBrightness(result[baseColorIndex]) + MIN_BRIGHTNESS_DIFF;
-      if (targetBrightness < minBrightness) {
-        targetBrightness = minBrightness;
-      }
-    } else if (i < shadeCount - 1) {
-      // For other shades relative to their neighbor
-      const prevBrightness = getPerceivedBrightness(result[i + 1]);
-      const minBrightness = prevBrightness + MIN_BRIGHTNESS_DIFF;
-      if (targetBrightness < minBrightness) {
-        targetBrightness = minBrightness;
-      }
-    }
-    
-    // Starting with base HSL
-    let h = baseHsl.h;
-    let s = baseHsl.s;
-    
-    // If color is neutral (gray)
+
+  // Builds a shade hex for a given target OKLab L, keeping the base hue and shaping
+  // chroma along the OKLab base->white / base->black geometry (the approach the genome
+  // generator uses). Lighter than the base, chroma fades toward white so light tints
+  // become pale regardless of hue — this is what stops saturated hues (green/yellow/
+  // cyan) from "popping" at shade 50. Darker than the base, chroma is kept rich (the
+  // gamut clamp in oklchToHex caps the ceiling), matching Tailwind-style deep shades.
+  const baseChromaL = baseOklch.L; // pivot: the verbatim base's own OKLab lightness
+  const shadeAt = (targetL: number): string => {
+    let chroma: number;
     if (isNeutral) {
-      s = 0;
-    } else if (mergedOptions.saturationPattern === 'gradual') {
-      // Light shades - less saturated
-      if (i < shadeCount * 0.3) { // Light shades (first 30%)
-        s = Math.max(5, baseHsl.s * SATURATION_CORRECTION.light);
-      } else if (i > shadeCount * 0.7) { // Dark shades (last 30%)
-        s = Math.min(100, baseHsl.s * SATURATION_CORRECTION.dark);
-      }
+      chroma = 0;
+    } else if (targetL >= baseChromaL) {
+      // Toward white: chroma = C * (1 - L) / (1 - baseL) — the OKLab base->white line.
+      const factor = Math.max(0, Math.min(1, (1 - targetL) / Math.max(0.001, 1 - baseChromaL)));
+      chroma = baseOklch.C * factor;
+    } else {
+      // Toward black: keep chroma (mild boost on the deepest shades), gamut clamp caps it.
+      chroma = baseOklch.C * (targetL < 0.35 ? SATURATION_CORRECTION.dark : 1);
     }
-    
-    // Gradually changing brightness (L in HSL) until reaching target perceived brightness
-    // Using binary search for efficiency
-    let minL = baseHsl.l;  // Starting from base color brightness
-    let maxL = 100;
-    let currentL = baseHsl.l;
-    let bestL = currentL;
-    let bestDiff = Number.MAX_VALUE;
-    
-    for (let attempt = 0; attempt < 10; attempt++) {  // Limiting iterations
-      currentL = (minL + maxL) / 2;
-      
-      // Checking current perceived brightness
-      const currentColor = colord({ h, s, l: currentL });
-      const currentBrightness = getPerceivedBrightness(currentColor);
-      
-      const diff = Math.abs(currentBrightness - targetBrightness);
-      if (diff < bestDiff) {
-        bestDiff = diff;
-        bestL = currentL;
-      }
-      
-      // Refining search range
-      if (Math.abs(currentBrightness - targetBrightness) < 0.01) {
-        break; // Enough close
-      } else if (currentBrightness > targetBrightness) {
-        maxL = currentL; // Too light
-      } else {
-        minL = currentL; // Too dark
-      }
-    }
-    
-    // Final saturation adjustment
-    let finalS = s;
-    if (mergedOptions.saturationPattern === 'gradual') {
-      if (bestL > 80) {
-        finalS = s * SATURATION_CORRECTION.light;
-      }
-    }
-    
-    // Creating shade with found brightness
-    result[i] = colord({ h, s: finalS, l: bestL });
-  }
-  
-  // 2. Generating shades darker than the base (indices from baseColorIndex+1 to shadeCount-1)
-  // Going from base to the darkest (900)
-  for (let i = baseColorIndex + 1; i < shadeCount; i++) {
-    // Target brightness for current position
-    let targetBrightness = brightnessScale[i];
-    
-    // Ensuring minimum brightness difference with adjacent shade
-    if (i === baseColorIndex + 1) {
-      // For shade adjacent to the base
-      const maxBrightness = getPerceivedBrightness(result[baseColorIndex]) - MIN_BRIGHTNESS_DIFF;
-      if (targetBrightness > maxBrightness) {
-        targetBrightness = maxBrightness;
-      }
-    } else if (i > 0) {
-      // For other shades relative to their neighbor
-      const prevBrightness = getPerceivedBrightness(result[i - 1]);
-      const maxBrightness = prevBrightness - MIN_BRIGHTNESS_DIFF;
-      if (targetBrightness > maxBrightness) {
-        targetBrightness = maxBrightness;
-      }
-    }
-    
-    // Starting with base HSL
-    let h = baseHsl.h;
-    let s = baseHsl.s;
-    
-    // If color is neutral (gray)
-    if (isNeutral) {
-      s = 0;
-    } else if (mergedOptions.saturationPattern === 'gradual') {
-      // Dark shades - more saturated
-      if (i > shadeCount * 0.7) { // Dark shades (last 30%)
-        s = Math.min(100, baseHsl.s * SATURATION_CORRECTION.dark);
-      } else if (i > shadeCount * 0.5) { // Medium shades (50-70%)
-        s = Math.min(100, baseHsl.s * 1.05);
-      }
-    }
-    
-    // Gradually changing brightness (L in HSL) until reaching target perceived brightness
-    // Using binary search for efficiency
-    let minL = 0;
-    let maxL = baseHsl.l;  // Starting from base color brightness
-    let currentL = baseHsl.l;
-    let bestL = currentL;
-    let bestDiff = Number.MAX_VALUE;
-    
-    for (let attempt = 0; attempt < 10; attempt++) {  // Limiting iterations
-      currentL = (minL + maxL) / 2;
-      
-      // Checking current perceived brightness
-      const currentColor = colord({ h, s, l: currentL });
-      const currentBrightness = getPerceivedBrightness(currentColor);
-      
-      const diff = Math.abs(currentBrightness - targetBrightness);
-      if (diff < bestDiff) {
-        bestDiff = diff;
-        bestL = currentL;
-      }
-      
-      // Refining search range
-      if (Math.abs(currentBrightness - targetBrightness) < 0.01) {
-        break; // Enough close
-      } else if (currentBrightness > targetBrightness) {
-        maxL = currentL; // Too light
-      } else {
-        minL = currentL; // Too dark
-      }
-    }
-    
-    // Final saturation adjustment
-    let finalS = s;
-    if (mergedOptions.saturationPattern === 'gradual') {
-      if (bestL < 30) {
-        finalS = Math.min(s * SATURATION_CORRECTION.dark, 100);
-      }
-    }
-    
-    // Creating shade with found brightness
-    result[i] = colord({ h, s: finalS, l: bestL });
-  }
-  
-  // Additional brightness check for shades (HSL) to ensure monotonicity
-  for (let i = 1; i < result.length; i++) {
-    // Skip base color
-    if (i === baseColorIndex || i - 1 === baseColorIndex) continue;
-    
-    const prevHsl = result[i-1].toHsl();
-    const currHsl = result[i].toHsl();
-    
-    // In light theme each next shade must be darker than the previous one
-    if (currHsl.l >= prevHsl.l) {
-      // Adjusting to ensure current is at least 3% darker than previous
-      const newL = Math.max(2, prevHsl.l - 3);
-      result[i] = colord({ ...currHsl, l: newL });
-    }
-  }
-  
-  // Checking and adjusting contrast between all adjacent shades,
-  // but skip base color!
-  if (mergedOptions.maintainContrast) {
-    ensureContrastBetweenA11yShades(result, 1.3, baseColorIndex); // Skip base color in correction
-  }
-  
-  // Final perceived brightness check and monotonicity
-  const brightnessValues = result.map(color => getPerceivedBrightness(color));
-  
-  // Checking decreasing brightness from index 0 to baseColorIndex-1
-  for (let i = 1; i < baseColorIndex; i++) {
-    if (brightnessValues[i] >= brightnessValues[i-1]) {
-      // Adjusting if not decreasing
-      const prevColor = result[i-1];
-      const currColor = result[i];
-      const currHsl = currColor.toHsl();
-      
-      // Decreasing brightness by 5% from previous value
-      const targetBrightness = brightnessValues[i-1] - 0.05;
-      
-      // Binary search for precise adjustment
-      let minL = 2;
-      let maxL = currHsl.l;
-      let bestL = currHsl.l;
-      
-      for (let attempt = 0; attempt < 5; attempt++) {
-        const midL = (minL + maxL) / 2;
-        const testColor = colord({ ...currHsl, l: midL });
-        const testBrightness = getPerceivedBrightness(testColor);
-        
-        if (Math.abs(testBrightness - targetBrightness) < 0.01) {
-          bestL = midL;
-          break;
-        } else if (testBrightness > targetBrightness) {
-          maxL = midL;
-        } else {
-          minL = midL;
-        }
-        
-        bestL = midL;
-      }
-      
-      // Applying adjustment
-      result[i] = colord({ ...currHsl, l: bestL });
-      brightnessValues[i] = getPerceivedBrightness(result[i]);
-    }
-  }
-  
-  // Checking decreasing brightness from baseColorIndex+1 to end
-  for (let i = baseColorIndex + 2; i < result.length; i++) {
-    if (brightnessValues[i] >= brightnessValues[i-1]) {
-      // Adjusting if not decreasing
-      const prevColor = result[i-1];
-      const currColor = result[i];
-      const currHsl = currColor.toHsl();
-      
-      // Decreasing brightness by 5% from previous value
-      const targetBrightness = brightnessValues[i-1] - 0.05;
-      
-      // Binary search for precise adjustment
-      let minL = 2;
-      let maxL = currHsl.l;
-      let bestL = currHsl.l;
-      
-      for (let attempt = 0; attempt < 5; attempt++) {
-        const midL = (minL + maxL) / 2;
-        const testColor = colord({ ...currHsl, l: midL });
-        const testBrightness = getPerceivedBrightness(testColor);
-        
-        if (Math.abs(testBrightness - targetBrightness) < 0.01) {
-          bestL = midL;
-          break;
-        } else if (testBrightness > targetBrightness) {
-          maxL = midL;
-        } else {
-          minL = midL;
-        }
-        
-        bestL = midL;
-      }
-      
-      // Applying adjustment
-      result[i] = colord({ ...currHsl, l: bestL });
-      brightnessValues[i] = getPerceivedBrightness(result[i]);
-    }
-  }
-  
-  return {
-    colors: result.map(color => color.toHex()),
-    baseColorIndex,
-    baseColorClamped
+    return oklchToHex({ L: targetL, C: chroma, h: baseOklch.h });
   };
+
+  // Direct assignment per slot; the base slot keeps the untouched original color.
+  const colors: string[] = new Array(shadeCount);
+  for (let i = 0; i < shadeCount; i++) {
+    colors[i] = i === baseColorIndex ? baseHex : shadeAt(brightnessScale[i]);
+  }
+
+  // Single monotonicity pass: only the inserted base slot can break the strictly
+  // decreasing scale (its real L rarely equals the target); the base is never moved.
+  if (mergedOptions.maintainContrast) {
+    enforceMonotonicOklab(colors, baseColorIndex, shadeAt);
+  }
+
+  return { colors, baseColorIndex, baseColorClamped };
 }
 
+// Minimum OKLab-L separation between adjacent shades — replaces the old WCAG
+// contrast(1.3) + multi-pass corrections. ~0.05 reads as a clear, even step.
+const MIN_DELTA_L = 0.05;
+
 /**
- * Ensures minimum contrast between adjacent shades for A11Y mode
+ * Enforces strictly decreasing OKLab lightness with a minimum gap between
+ * neighbors, walking outward from the base slot so the base color stays fixed.
+ * Adjusted slots are rebuilt via `shadeAt` to keep hue/chroma consistent.
  */
-function ensureContrastBetweenA11yShades(shades: any[], minContrast: number = 1.3, skipIndex: number = -1): void {
-  for (let i = 1; i < shades.length; i++) {
-    // Skip if this is base color or previous color base
-    if (i === skipIndex || i - 1 === skipIndex) {
-      continue;
+function enforceMonotonicOklab(
+  colors: string[],
+  baseIndex: number,
+  shadeAt: (targetL: number) => string
+): void {
+  // Lighter side: base -> shade 50, each must be lighter than its darker neighbor.
+  for (let i = baseIndex - 1; i >= 0; i--) {
+    const minL = oklabLightness(colors[i + 1]) + MIN_DELTA_L;
+    if (oklabLightness(colors[i]) < minL) {
+      colors[i] = shadeAt(Math.min(0.99, minL));
     }
-    
-    const currentShade = shades[i];
-    const previousShade = shades[i - 1];
-    
-    // Checking current contrast
-    let contrast = currentShade.contrast(previousShade);
-    
-    // If contrast less than required, adjust current shade
-    if (contrast < minContrast) {
-      const currentHsl = currentShade.toHsl();
-      
-      // Increasing or decreasing brightness of current shade
-      // depending on its position relative to previous
-      const prevBrightness = getPerceivedBrightness(previousShade);
-      const currBrightness = getPerceivedBrightness(currentShade);
-      
-      if (currBrightness > prevBrightness) {
-        // Current brighter than previous - increase brightness
-        const newL = Math.min(currentHsl.l + 5, 98);
-        shades[i] = colord({ ...currentHsl, l: newL });
-      } else {
-        // Current darker than previous - decrease brightness
-        const newL = Math.max(currentHsl.l - 5, 2);
-        shades[i] = colord({ ...currentHsl, l: newL });
-      }
+  }
+  // Darker side: base -> shade 900, each must be darker than its lighter neighbor.
+  for (let i = baseIndex + 1; i < colors.length; i++) {
+    const maxL = oklabLightness(colors[i - 1]) - MIN_DELTA_L;
+    if (oklabLightness(colors[i]) > maxL) {
+      colors[i] = shadeAt(Math.max(0.02, maxL));
     }
   }
 }
@@ -941,156 +679,6 @@ export function updateShadesCount(
   return {
     colors: colors.map(color => color.toHex()),
     baseColorIndex: newBaseIndex,
-    baseColorClamped: false
-  };
-}
-
-/**
- * Function for updating stretch when shade count changes in A11Y mode
- * Completely rewritten to ensure strict monotonicity
- */
-export function updateA11yShadesCount(
-  baseColor: string,
-  oldShades: string[],
-  newCount: number,
-  baseIndex: number,
-  options: Partial<ShadeGeneratorOptions> = {}
-): GeneratorResult {
-  // Converting base color to colord object
-  const baseColorObj = colord(baseColor);
-  const baseColorHsl = baseColorObj.toHsl();
-  const baseBrightness = getPerceivedBrightness(baseColorObj);
-  
-  // Setting options for generation
-  const mergedOptions: ShadeGeneratorOptions = {
-    clampBaseColor: options.clampBaseColor ?? true,
-    preserveBaseHue: options.preserveBaseHue ?? true,
-    maintainContrast: options.maintainContrast ?? true,
-    saturationPattern: options.saturationPattern ?? 'gradual',
-    ...options
-  };
-
-  // 1. Creating monotonic brightness scale (from light to dark)
-  const minBrightness = 0.15; // Minimum brightness for the darkest shade (900)
-  const maxBrightness = 0.95; // Maximum brightness for the lightest shade (50)
-  const brightnessRange = maxBrightness - minBrightness;
-  
-  // Creating strictly monotonic scale
-  const brightnessScale: number[] = [];
-  for (let i = 0; i < newCount; i++) {
-    // Linear distribution from light to dark
-    const position = i / (newCount - 1);
-    const brightness = maxBrightness - position * brightnessRange;
-    brightnessScale.push(brightness);
-  }
-  
-  // 2. Generating shades STRICTLY in accordance with brightness scale
-  const result: any[] = new Array(newCount);
-  
-  for (let i = 0; i < newCount; i++) {
-    // Target brightness for this position
-    const targetBrightness = brightnessScale[i];
-    
-    // Using HSL of base color as basis for all shades
-    const h = baseColorHsl.h;
-    let s = baseColorHsl.s;
-    
-    // Adjusting saturation depending on position on scale
-    if (mergedOptions.saturationPattern === 'gradual') {
-      if (i < newCount * 0.3) { // Light shades (first 30%)
-        s = Math.max(5, baseColorHsl.s * SATURATION_CORRECTION.light);
-      } else if (i > newCount * 0.7) { // Dark shades (last 30%)
-        s = Math.min(100, baseColorHsl.s * SATURATION_CORRECTION.dark);
-      }
-    }
-    
-    // Using binary search for precise brightness L in HSL selection
-    let minL = 0;
-    let maxL = 100;
-    let currentL = 50;
-    let bestL = currentL;
-    let bestDiff = Number.MAX_VALUE;
-    
-    for (let attempt = 0; attempt < 10; attempt++) {
-      currentL = (minL + maxL) / 2;
-      
-      // Checking current perceived brightness
-      const currentColor = colord({ h, s, l: currentL });
-      const currentBrightness = getPerceivedBrightness(currentColor);
-      
-      const diff = Math.abs(currentBrightness - targetBrightness);
-      if (diff < bestDiff) {
-        bestDiff = diff;
-        bestL = currentL;
-      }
-      
-      // Refining search range
-      if (Math.abs(currentBrightness - targetBrightness) < 0.01) {
-        break; // Enough close
-      } else if (currentBrightness > targetBrightness) {
-        maxL = currentL; // Too light
-      } else {
-        minL = currentL; // Too dark
-      }
-    }
-    
-    // Creating shade with found brightness
-    result[i] = colord({ h, s, l: bestL });
-  }
-  
-  // 3. Now we need to find index most suitable for base color
-  let closestIndex = 0;
-  let minDifference = Number.MAX_VALUE;
-  
-  for (let i = 0; i < newCount; i++) {
-    const diff = Math.abs(baseBrightness - getPerceivedBrightness(result[i]));
-    if (diff < minDifference) {
-      minDifference = diff;
-      closestIndex = i;
-    }
-  }
-  
-  // 4. Replace shade on this position with original base color
-  result[closestIndex] = baseColorObj;
-  
-  // 5. Additional check for brightness monotonicity of all shades
-  const brightnessValues = result.map(color => getPerceivedBrightness(color));
-  let isMonotonic = true;
-  
-  for (let i = 1; i < brightnessValues.length; i++) {
-    if (brightnessValues[i] >= brightnessValues[i-1]) {
-      isMonotonic = false;
-      break;
-    }
-  }
-  
-  // If monotonicity violated (usually due to base color insertion)
-  if (!isMonotonic) {
-    // Sort shades by brightness (from light to dark)
-    const sortedIndices = Array.from(Array(result.length).keys())
-      .sort((a, b) => brightnessValues[b] - brightnessValues[a]);
-    
-    const sortedResult = sortedIndices.map(i => result[i]);
-    
-    // Finding new base color index after sorting
-    const baseHex = baseColorObj.toHex();
-    const newBaseIndex = sortedResult.findIndex(color => color.toHex() === baseHex);
-    
-    return {
-      colors: sortedResult.map(color => color.toHex()),
-      baseColorIndex: newBaseIndex,
-      baseColorClamped: false
-    };
-  }
-  
-  // 6. Checking and adjusting contrast between adjacent shades
-  if (mergedOptions.maintainContrast) {
-    ensureContrastBetweenA11yShades(result, 1.3, closestIndex);
-  }
-  
-  return {
-    colors: result.map(color => color.toHex()),
-    baseColorIndex: closestIndex,
     baseColorClamped: false
   };
 }

@@ -5,7 +5,9 @@
       "Bash(git commit *)",
       "Bash(rm .git/COMMIT_EDITMSG_TMP)",
       "Bash(rm -f /c/Users/creoo/.claude/plans/slider-proto.html)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "WebFetch(domain:huetone.ardov.me)",
+      "WebFetch(domain:www.genomecolor.space)"
     ]
   }
 }

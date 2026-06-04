@@ -3,9 +3,6 @@ import { ColorPalette, SemanticCategory, Component, GlobalTokens, TokenData, Col
 import { colord } from 'colord';
 import { generateDarkTheme } from './utils/darkThemeGenerator';
 import { generateA11yColorShades } from './utils/colorShadeGenerator';
-import {
-  updateA11yShadesCount
-} from './utils/colorShadeGenerator';
 import { applyLockedShades } from './utils/shadeLocks';
 import { 
   convertGlobalToFigmaVariables as convertGlobalToFigma, 

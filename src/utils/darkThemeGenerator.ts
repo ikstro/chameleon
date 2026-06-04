@@ -5,6 +5,7 @@ import { useTokensStore } from '../store';
 import { GlobalTokens, ColorPalette, ColorShade } from '../types';
 import { generateColorShades, ShadeGeneratorOptions } from './colorShadeGenerator';
 import { applyLockedShades } from './shadeLocks';
+import { hexToOklch, oklchToHex, oklabLightness } from './oklab';
 
 // Extending colord with plugins
 extend([mixPlugin, a11yPlugin]);
@@ -192,217 +193,66 @@ export function generateDarkTheme(
   // Save custom theme name if it exists
   const darkThemeName = currentDarkTheme.themeName || 'Dark';
   
-  // For A11Y mode, use a special algorithm
+  // For A11Y mode, build the dark ramp directly in OKLab (mirror of the light path).
   if (isA11yMode) {
-    // 1. Get reference lightness values for each shade from the light A11Y theme
-    const referenceShades = lightTheme.palettes[0].shades;
-    const lightShadeValues: number[] = [];
-    const lightShadePerceptualBrightness: number[] = [];
-    
-    // Save lightness and perceptual brightness of each shade
-    for (let i = 0; i < referenceShades.length; i++) {
-      const refColor = colord(referenceShades[i].value);
-      const lightness = refColor.toHsl().l;
-      const perceptualBrightness = refColor.brightness();
-      lightShadeValues.push(lightness);
-      lightShadePerceptualBrightness.push(perceptualBrightness);
+    const shadeCount = lightTheme.palettes[0]?.shades.length || 10;
+
+    // Dark-theme target OKLab L per array index: shade 50 (index 0) is darkest,
+    // shade 900 (last index) is lightest — the inverse of the light ramp. Linear,
+    // because OKLab L is perceptually uniform (no need for the old non-linear easing).
+    const DARK_MIN_L = 0.20; // OKLab L of the darkest dark-theme shade (index 0 / "50")
+    const DARK_MAX_L = 0.92; // OKLab L of the lightest dark-theme shade (last / "900")
+    const darkTargetL: number[] = [];
+    for (let i = 0; i < shadeCount; i++) {
+      const t = shadeCount > 1 ? i / (shadeCount - 1) : 0;
+      darkTargetL.push(DARK_MIN_L + t * (DARK_MAX_L - DARK_MIN_L));
     }
-    
-    // 2. Create an inverted perceptual brightness scale for the dark theme
-    const darkShadePerceptualBrightness: number[] = [];
-    
-    // Inverted scale for dark theme
-    // For dark theme, we need to invert the lightness scale
-    const minBrightness = 0.15; // Minimum brightness for dark theme
-    const maxBrightness = 0.85; // Maximum brightness for dark theme (increased from 0.75)
-    const brightnessRange = maxBrightness - minBrightness;
-    
-    // Create an inverted scale for the dark theme
-    for (let i = 0; i < referenceShades.length; i++) {
-      // In the dark theme, we reverse the order: index 0 (shade 50) becomes dark,
-      // and the last index (shade 900) becomes light
-      const invertedPosition = (referenceShades.length - 1 - i) / (referenceShades.length - 1);
-      
-      // Используем нелинейную функцию вместо линейной
-      const brightness = calculateDarkThemeBrightness(invertedPosition, minBrightness, maxBrightness);
-      darkShadePerceptualBrightness.push(brightness);
-    }
-    
-    // 3. Create a dark theme by applying the new brightness scale to ALL palettes
+
+    // Each dark shade keeps its own hue/chroma at the dark target L, with a slight
+    // chroma boost (dark UIs read better with a touch more saturation).
+    const buildDarkShade = (sourceHex: string, targetL: number): string => {
+      const { C, h } = hexToOklch(sourceHex);
+      return oklchToHex({ L: targetL, C: C * 1.1, h });
+    };
+
     const darkPalettes = lightTheme.palettes.map(palette => {
-      // Find the base color and its index in the original palette
       const baseShadeIndex = palette.shades.findIndex(shade => shade.isBase);
       const baseShade = baseShadeIndex >= 0 ? palette.shades[baseShadeIndex] : null;
-      
-      // If we couldn't find a base shade, use default processing
-      if (!baseShade) {
-        // Create shades for dark theme without considering base color
-        const darkShades = palette.shades.map((shade, index) => {
-          const originalColor = colord(shade.value);
-          const hsl = originalColor.toHsl();
-          const newSaturation = Math.min(100, hsl.s * 1.1);
-          
-          const invertedIndex = darkShadePerceptualBrightness.length - 1 - index;
-          let targetBrightness = darkShadePerceptualBrightness[invertedIndex];
-          
-          let minL = 0;
-          let maxL = 100;
-          let currentL = 50;
-          let bestL = currentL;
-          let bestDiff = Number.MAX_VALUE;
-          
-          for (let i = 0; i < 10; i++) {
-            currentL = (minL + maxL) / 2;
-            const testColor = colord({ h: hsl.h, s: newSaturation, l: currentL });
-            const testBrightness = testColor.brightness();
-            const diff = Math.abs(testBrightness - targetBrightness);
-            
-            if (diff < bestDiff) {
-              bestDiff = diff;
-              bestL = currentL;
-            }
-            
-            if (Math.abs(testBrightness - targetBrightness) < 0.001) {
-              break;
-            } else if (testBrightness > targetBrightness) {
-              maxL = currentL;
-            } else {
-              minL = currentL;
-            }
-          }
-          
-          const newColor = colord({
-            h: hsl.h,
-            s: newSaturation,
-            l: bestL
-          }).toHex();
-          
-          return {
-            ...shade,
-            value: newColor,
-            isBase: false
-          };
-        });
-        
-        return {
-          ...palette,
-          shades: darkShades
-        };
-      }
-      
-      // NEW ALGORITHM 
-      // 1. First create all shades for the palette in dark theme
-      const baseColor = colord(baseShade.value);
-      const tempDarkShades: { color: Colord, index: number }[] = [];
-      
-      // Create temporary shade colors for dark theme
-      for (let i = 0; i < palette.shades.length; i++) {
-        const originalColor = colord(palette.shades[i].value);
-        const hsl = originalColor.toHsl();
-        const newSaturation = Math.min(100, hsl.s * 1.1);
-        
-        const invertedIndex = darkShadePerceptualBrightness.length - 1 - i;
-        let targetBrightness = darkShadePerceptualBrightness[invertedIndex];
-        
-        let minL = 0;
-        let maxL = 100;
-        let currentL = 50;
-        let bestL = currentL;
-        let bestDiff = Number.MAX_VALUE;
-        
-        for (let j = 0; j < 10; j++) {
-          currentL = (minL + maxL) / 2;
-          const testColor = colord({ h: hsl.h, s: newSaturation, l: currentL });
-          const testBrightness = testColor.brightness();
-          const diff = Math.abs(testBrightness - targetBrightness);
-          
-          if (diff < bestDiff) {
-            bestDiff = diff;
-            bestL = currentL;
-          }
-          
-          if (Math.abs(testBrightness - targetBrightness) < 0.001) {
-            break;
-          } else if (testBrightness > targetBrightness) {
-            maxL = currentL;
-          } else {
-            minL = currentL;
-          }
-        }
-        
-        const darkColor = colord({ h: hsl.h, s: newSaturation, l: bestL });
-        tempDarkShades.push({ color: darkColor, index: i });
-      }
-      
-      // 2. Find the shade closest to the base color
-      // For this we calculate the "distance" between the base color and each shade
+
+      const darkHexes = palette.shades.map((shade, i) =>
+        buildDarkShade(shade.value, darkTargetL[i])
+      );
+
+      // Place the base verbatim at the dark slot whose target L is nearest the base's own L.
       let closestIndex = 0;
-      let minColorDistance = Number.MAX_VALUE;
-      
-      // Function to calculate color distance (using a complex approach)
-      function calculateColorDistance(c1: Colord, c2: Colord): number {
-        // Account for brightness difference
-        const b1 = c1.brightness();
-        const b2 = c2.brightness();
-        const brightnessDiff = Math.abs(b1 - b2);
-        
-        // Account for difference in RGB space
-        const rgb1 = c1.toRgb();
-        const rgb2 = c2.toRgb();
-        const rgbDiff = Math.sqrt(
-          Math.pow(rgb1.r - rgb2.r, 2) +
-          Math.pow(rgb1.g - rgb2.g, 2) +
-          Math.pow(rgb1.b - rgb2.b, 2)
-        ) / 441.7; // Normalization to 0-1
-        
-        // Weighted sum of differences (brightness is more important)
-        return brightnessDiff * 0.7 + rgbDiff * 0.3;
-      }
-      
-      for (let i = 0; i < tempDarkShades.length; i++) {
-        const distance = calculateColorDistance(baseColor, tempDarkShades[i].color);
-        
-        if (distance < minColorDistance) {
-          minColorDistance = distance;
-          closestIndex = tempDarkShades[i].index;
+      if (baseShade) {
+        const baseL = oklabLightness(baseShade.value);
+        let minDiff = Number.MAX_VALUE;
+        for (let i = 0; i < shadeCount; i++) {
+          const diff = Math.abs(baseL - darkTargetL[i]);
+          if (diff < minDiff) {
+            minDiff = diff;
+            closestIndex = i;
+          }
         }
       }
-      
-      // 3. Create final shades using the found index for the base color
-      const finalDarkShades = palette.shades.map((shade, index) => {
-        if (index === closestIndex) {
-          // This is the place for the base color
-          return {
-            ...shade,
-            value: baseShade.value, // Use the original base color
-            isBase: true
-          };
-        } else {
-          // Regular shade
-          const tempShade = tempDarkShades.find(s => s.index === index);
-          if (!tempShade) return shade; // Protection against errors
-          
-          return {
-            ...shade,
-            value: tempShade.color.toHex(),
-            isBase: false
-          };
+
+      const finalDarkShades: ColorShade[] = palette.shades.map((shade, index) => {
+        if (baseShade && index === closestIndex) {
+          return { ...shade, value: baseShade.value, isBase: true };
         }
+        return { ...shade, value: darkHexes[index], isBase: false };
       });
-      
-      return {
-        ...palette,
-        shades: finalDarkShades
-      };
+
+      return { ...palette, shades: finalDarkShades };
     });
-    
-    // 4. Preserve any per-shade dark locks across regeneration (no-op if none).
+
+    // Preserve any per-shade dark locks across regeneration (no-op if none).
     const darkPalettesWithLocks = darkPalettes.map(palette => {
       const previous = currentDarkTheme.palettes.find(p => p.name === palette.name);
       return { ...palette, shades: applyLockedShades(palette.shades, previous?.shades) };
     });
 
-    // 5. Create a new dark theme
     const darkTheme: GlobalTokens = {
       ...lightTheme,
       name: lightTheme.name,
@@ -410,7 +260,6 @@ export function generateDarkTheme(
       palettes: darkPalettesWithLocks
     };
 
-    // 6. Update dark theme in store
     useTokensStore.setState({
       global: {
         ...store.global,
